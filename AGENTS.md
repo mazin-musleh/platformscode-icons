@@ -99,6 +99,7 @@ The Skia path library merges a few shapes wrong. `verify` names them.
 ## The Font
 
 - One font per look, each in slices of 25 icons (`SIZE`), plus one full file. A site loads one stylesheet: `pci.min.css` for the slices, where a page downloads only those it needs, or `pci-full.min.css` for the full files. `build.py` writes both, minified and readable, in one run: never minify by hand.
+- Each font link in the CSS ends in a hash of its file, `?v=`: a file name never changes, so without it a browser keeps an old font after an update.
 - Both looks of an icon share one code. The look class, `pci-stroke` or `pci-solid`, picks the font.
 - The icon box is 1em square. The invisible `pci-blank` font in the CSS keeps it so: the icon fonts have no space, and without one the browser takes a text font's height. `verify` checks the box.
 - The em box is 1000 up and 0 down, as in the HGI font of NDS, so the icons align the same way.

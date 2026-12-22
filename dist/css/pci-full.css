@@ -10,10 +10,10 @@
  */
 @font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAI7EOEbyRCje4uH7td+5+/aLohHvNIZkoTKEIiLJG7EQKtM1kcRCFOtFSOF6646/w/Fg/v27XfxJSBmVBZgWafPE0hu2h/JIkCS3fshDRFS351YG70B0Xvvoymrhqv2yTRZRbMl6WUGcS+alr6OmuaWU3kMFOYLxIfr+/9M7KLOHPpBJAp2SKobk+pDLRRfFd/8PAjRAFyC0oOX/FyEQXBTv76ZaRi6n9A4vhytn/BAgyUAwKQWKyB6eIENuWIBQQYBMSUUSeUVo1+rXTNPApu2N1IJtc1YMmrVuxqY1kxYsOYg17EoA") format("woff2"); }
 .pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; line-height: 1; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-@font-face { font-family: "pci-stroke"; font-display: swap; src: url("../fonts/pci-stroke.woff2") format("woff2"); }
+@font-face { font-family: "pci-stroke"; font-display: swap; src: url("../fonts/pci-stroke.woff2?v=dfbede13") format("woff2"); }
 @font-face { font-family: "pci-stroke"; unicode-range: U+20; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAI7EOEbyRCje4uH7td+5+/aLohHvNIZkoTKEIiLJG7EQKtM1kcRCFOtFSOF6646/w/Fg/v27XfxJSBmVBZgWafPE0hu2h/JIkCS3fshDRFS351YG70B0Xvvoymrhqv2yTRZRbMl6WUGcS+alr6OmuaWU3kMFOYLxIfr+/9M7KLOHPpBJAp2SKobk+pDLRRfFd/8PAjRAFyC0oOX/FyEQXBTv76ZaRi6n9A4vhytn/BAgyUAwKQWKyB6eIENuWIBQQYBMSUUSeUVo1+rXTNPApu2N1IJtc1YMmrVuxqY1kxYsOYg17EoA") format("woff2"); }
 .pci-stroke { font-family: "pci-stroke", "pci-blank" !important; }
-@font-face { font-family: "pci-solid"; font-display: swap; src: url("../fonts/pci-solid.woff2") format("woff2"); }
+@font-face { font-family: "pci-solid"; font-display: swap; src: url("../fonts/pci-solid.woff2?v=039ac1d0") format("woff2"); }
 @font-face { font-family: "pci-solid"; unicode-range: U+20; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAI7EOEbyRCje4uH7td+5+/aLohHvNIZkoTKEIiLJG7EQKtM1kcRCFOtFSOF6646/w/Fg/v27XfxJSBmVBZgWafPE0hu2h/JIkCS3fshDRFS351YG70B0Xvvoymrhqv2yTRZRbMl6WUGcS+alr6OmuaWU3kMFOYLxIfr+/9M7KLOHPpBJAp2SKobk+pDLRRfFd/8PAjRAFyC0oOX/FyEQXBTv76ZaRi6n9A4vhytn/BAgyUAwKQWKyB6eIENuWIBQQYBMSUUSeUVo1+rXTNPApu2N1IJtc1YMmrVuxqY1kxYsOYg17EoA") format("woff2"); }
 .pci-solid { font-family: "pci-solid", "pci-blank" !important; }
 .pci-1st-bracket::before { content: "\f0000"; }

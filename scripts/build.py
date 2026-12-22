@@ -10,6 +10,7 @@ Run `npm run verify` after it: that compares every glyph with its SVG.
 import base64
 import datetime
 import glob
+import hashlib
 import html
 import io
 import json
@@ -143,6 +144,12 @@ def save(path, family, icons):
     fb.font.flavor = 'woff2'
     fb.save(path)
     return len(order) - 1
+
+
+def tag(path):
+    """The query of a font link. It changes with the file, so a browser never keeps an old font beside new CSS."""
+    with open(path, 'rb') as f:
+        return '?v=' + hashlib.sha256(f.read()).hexdigest()[:8]
 
 
 def blank():
@@ -308,10 +315,10 @@ def main():
             path = os.path.join(DIST, 'fonts', look, '%d.woff2' % (i // SIZE))
             save(path, family, part)
             total += os.path.getsize(path)
-            faces.append('@font-face { font-family: "%s"; font-display: swap; unicode-range: U+%X-%X; src: url("../fonts/%s/%d.woff2") format("woff2"); }\n'
-                         % (family, part[0][0], part[-1][0], look, i // SIZE))
+            faces.append('@font-face { font-family: "%s"; font-display: swap; unicode-range: U+%X-%X; src: url("../fonts/%s/%d.woff2%s") format("woff2"); }\n'
+                         % (family, part[0][0], part[-1][0], look, i // SIZE, tag(path)))
         sliced += ''.join(faces) + rule
-        whole += '@font-face { font-family: "%s"; font-display: swap; src: url("../fonts/%s.woff2") format("woff2"); }\n' % (family, family) + rule
+        whole += '@font-face { font-family: "%s"; font-display: swap; src: url("../fonts/%s.woff2%s") format("woff2"); }\n' % (family, family, tag(full)) + rule
         print('%s: %d names, %d drawings; full %d KB; %d slices, %d KB in all'
               % (look, len(glyphs), n, os.path.getsize(full) // 1024, len(faces), total // 1024))
     version = json.load(open(os.path.join(ROOT, 'package.json')))['version']

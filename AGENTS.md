@@ -114,8 +114,8 @@ It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
 ## Releases
 
-- `package.json` holds the version. `build.py` writes it into the CSS, and into the tags and the download link of the page, so build again after a version change.
-- **Never make the zip by hand.** `scripts/release.py` checks the release, then packs it from the commit with `git archive`, which stamps the commit in the zip.
+- `package.json` holds the version. `build.py` writes it into the CSS, and into the tags and the download links of the page, so build again after a version change.
+- **Never make the zip by hand.** `scripts/release.py` checks the release, then packs the font zip and the SVG zip from the commit with `git archive`, which stamps the commit in each. The SVG zip has a folder for each Figma group. `src/svg/` stays one folder: DGA moves icons between groups, and the tools and the page link to the files there.
 - The script never tags, pushes or publishes. It prints those commands: each needs its own yes from the owner.
 - Never move a tag or replace the zip of a published version. Release a new version.
 - A beta is `1.0.0-beta.1`, then `-beta.2`. A class name can still change in a beta, never after 1.0.0 without a major version.

@@ -187,13 +187,17 @@ def write(name, css):
 
 
 def stamp_page(version):
-    """The version tags and the download link of the page, between its <!-- release: ... --> comments."""
+    """The version tags and the download links of the page, between its <!-- release: ... --> comments."""
     number, _, beta = version.partition('-beta.')
     parts = {
         'download': """<a class="nds-btn nds-primary" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
   <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
   <span class="nds-label">Download the font</span>
-</a>""" % (REPO, version, version),
+</a>
+<a class="nds-btn nds-secondary-outline" data-no-external href="%s/releases/download/v%s/platformscode-icons-svg-v%s.zip">
+  <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+  <span class="nds-label">Download all SVGs</span>
+</a>""" % (REPO, version, version, REPO, version, version),
         'tags': """<span class="nds-tag nds-blue nds-sm">
   <span class="nds-label">v%s</span>
 </span>""" % number + ("""

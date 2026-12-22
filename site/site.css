@@ -7,8 +7,10 @@
 .icon-preview > .pci { font-size: 96px; }
 #icon-modal-names { margin-block-start: var(--spacing-3xl); }
 #icon-modal-names .nds-chips { margin-block-start: var(--spacing-lg); }
-/* Below 960px the Groups button opens the menu: the tab at the screen edge would cover the icons. */
-@media (max-width: 959px) { .icon-layout .nds-sidemenu-toggle { display: none; } }
 /* In dark mode the tag's own fill on top of the active row leaves its number below AA contrast. */
 [data-theme~="dark"] #icon-groups [data-state~="active"] .nds-tag { background: transparent; }
 [data-theme~="dark"] #icon-groups [data-state~="active"] .nds-tag .nds-label { color: var(--text-oncolor-primary); }
+/* The Groups button shares the row of the Line and Solid switcher. */
+.icon-views { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.icon-views > .nds-tabs { grid-area: 1 / 1 / 2 / 3; }
+.icon-views > .nds-btn { grid-area: 1 / 2; align-self: start; z-index: 1; }

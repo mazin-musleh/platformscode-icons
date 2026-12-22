@@ -19,7 +19,9 @@ You may use, change and share both, also in commercial work. When you share the 
 
 ## Use
 
-Copy the `dist` folder into your project, `css` and `fonts` together, and load one stylesheet:
+Each release has two downloads: the font, and all the SVG files. The SVG files are in a folder for each group, such as `saudi-culture/dallah-01-stroke.svg` and `saudi-culture/dallah-01-solid.svg`.
+
+For the font, copy the `dist` folder into your project, `css` and `fonts` together, and load one stylesheet:
 
 ```html
 <link rel="stylesheet" href="dist/css/pci.min.css">
@@ -68,7 +70,7 @@ npm run verify   # compares every glyph with its SVG, in Chrome. ENGINE=webkit o
    .venv/Scripts/python scripts/release.py
    ```
 
-   The script stops unless everything is committed, `dist` matches a fresh build, and every icon matches its drawing. It writes `releases/platformscode-icons-font-v{version}.zip` and prints the SHA-256 and the commands that publish it.
+   The script stops unless everything is committed, `dist` matches a fresh build, and every icon matches its drawing. It writes two zips in `releases/`, `platformscode-icons-font-v{version}.zip` and `platformscode-icons-svg-v{version}.zip`, and prints the SHA-256 of each and the commands that publish it.
 
 Every zip carries the commit it was made from. To trace one, and compare each file in it with that commit:
 

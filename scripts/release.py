@@ -1,6 +1,6 @@
 """Check and pack a release, or trace a zip back to its commit.
 
-    .venv/Scripts/python scripts/release.py          # writes releases/platformscode-icons-font-v{version}.zip
+    .venv/Scripts/python scripts/release.py          # writes the font and the SVG zip in releases/
     python scripts/release.py --trace file.zip       # finds the commit and compares every file with it
 
 git archive packs the commit, never the working folder, and stamps the commit id in the zip.
@@ -17,16 +17,38 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = 'platformscode-icons-font'  # the zip: the repo, platformscode-icons, can ship more than the font
-SHIPPED = ['dist', 'LICENSE', 'README.md', 'CHANGELOG.md']
+DOCS = ['LICENSE', 'README.md', 'CHANGELOG.md']
+ZIPS = {'platformscode-icons-font': ['dist', *DOCS], 'platformscode-icons-svg': ['src/svg', *DOCS]}
 
 
 def git(*args, text=True):
     return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True, text=text).stdout
 
 
-def pack(commit, version):
-    return git('archive', '--format=zip', '--prefix=%s-v%s/' % (NAME, version), commit, *SHIPPED, text=False)
+def pack(name, commit, version):
+    data = git('archive', '--format=zip', '--prefix=%s-v%s/' % (name, version), commit, *ZIPS[name], text=False)
+    return by_group(data, commit) if name == 'platformscode-icons-svg' else data
+
+
+def by_group(data, commit):
+    """The same zip, commit id included, with src/svg/x.svg moved to {group}/x.svg: one folder of 8,814 files helps nobody."""
+    icons = json.loads(git('show', commit + ':icons.json', text=False))['icons']
+    out = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(data)) as old, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as new:
+        new.comment = old.comment
+        files = []
+        for i in old.infolist():
+            top, _, file = i.filename.partition('/src/svg/')
+            if file:
+                group = icons[file[:-4].rsplit('-', 1)[0]]['group']
+                files.append(('%s/%s/%s' % (top, re.sub('[^a-z0-9]+', '-', group.lower().replace('&', 'and')), file), i))
+            elif not i.is_dir():
+                files.append((i.filename, i))
+        for path, i in sorted(files, key=lambda f: f[0]):
+            entry = zipfile.ZipInfo(path, i.date_time)  # the date of the commit: same commit, same zip
+            entry.compress_type, entry.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
+            new.writestr(entry, old.read(i))
+    return out.getvalue()
 
 
 def trace(path):
@@ -38,7 +60,11 @@ def trace(path):
         version = json.loads(git('show', commit + ':package.json'))['version']
     except subprocess.CalledProcessError:
         sys.exit('It names commit %s, which this repo does not have. Run git fetch first.' % commit)
-    with zipfile.ZipFile(io.BytesIO(pack(commit, version))) as z:
+    top = next(iter(files), '').split('/')[0]
+    name = next((n for n in ZIPS if top.startswith(n + '-v')), None)
+    if not name:
+        sys.exit('The folder in this zip, %r, is none that release.py writes.' % top)
+    with zipfile.ZipFile(io.BytesIO(pack(name, commit, version))) as z:
         real = {i.filename: i.CRC for i in z.infolist()}
     changed = sorted(f for f in files.keys() | real.keys() if files.get(f) != real.get(f))
     print('Version %s, commit %s' % (version, git('log', '-1', '--format=%h %ad %s', '--date=short', commit).strip()))
@@ -75,16 +101,17 @@ def release():
     if subprocess.run([shutil.which('node') or 'node', os.path.join(scripts, 'verify.mjs')], cwd=ROOT).returncode:
         sys.exit('Not packed: verify found a wrong icon.')
 
-    data = pack('HEAD', version)
     os.makedirs(os.path.join(ROOT, 'releases'), exist_ok=True)
-    out = 'releases/%s-%s.zip' % (NAME, tag)
-    with open(os.path.join(ROOT, out), 'wb') as f:
-        f.write(data)
-    print('\n%s  %.1f MB' % (out, len(data) / 1e6))
-    print('Commit   %s' % git('rev-parse', 'HEAD').strip())
-    print('SHA-256  %s' % hashlib.sha256(data).hexdigest())
-    print('\nTo publish, one step at a time:\n  git tag -a %s -m "%s"\n  git push origin main %s\n  gh release create %s "%s" --verify-tag --title "%s" --notes-file <notes.md>%s'
-          % (tag, tag, tag, tag, out, tag, ' --prerelease' if '-' in version else ''))
+    print('\nCommit   %s' % git('rev-parse', 'HEAD').strip())
+    made = []
+    for name in ZIPS:
+        data, out = pack(name, 'HEAD', version), 'releases/%s-%s.zip' % (name, tag)
+        with open(os.path.join(ROOT, out), 'wb') as f:
+            f.write(data)
+        made.append('"%s"' % out)
+        print('%s  %.1f MB\n  SHA-256  %s' % (out, len(data) / 1e6, hashlib.sha256(data).hexdigest()))
+    print('\nTo publish, one step at a time:\n  git tag -a %s -m "%s"\n  git push origin main %s\n  gh release create %s %s --verify-tag --title "%s" --notes-file <notes.md>%s'
+          % (tag, tag, tag, tag, ' '.join(made), tag, ' --prerelease' if '-' in version else ''))
 
 
 if __name__ == '__main__':

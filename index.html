@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-cookies-no-auto-open>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -560,6 +560,10 @@
               <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
               <span class="nds-label">Download the font</span>
             </a>
+            <a class="nds-btn nds-secondary-outline" data-no-external href="https://github.com/mazin-musleh/platformscode-icons/releases/download/v1.0.0-beta.1/platformscode-icons-svg-v1.0.0-beta.1.zip">
+              <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+              <span class="nds-label">Download all SVGs</span>
+            </a>
             <!-- /release -->
             <div class="nds-share nds-dropmenu">
               <button class="nds-btn nds-secondary-outline nds-dropmenu-trigger" aria-label="Share Page" data-i18n-aria-label="share.share_page">
@@ -630,29 +634,29 @@
                   <div class="nds-toolbar-start">
                     <span class="nds-toolbar-text" id="icon-count" role="status"></span>
                   </div>
-                  <div class="nds-toolbar-end">
-                    <button type="button" class="nds-btn nds-secondary-outline" id="icon-groups-open" data-hidden="lg">
-                      <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
-                      <span class="nds-label">Groups</span>
-                    </button>
-                  </div>
                 </div>
               </div>
-              <div class="nds-tabs nds-content-switcher" id="icon-style">
-                <div class="nds-tab-list" role="tablist" aria-label="Icon style">
-                  <button type="button" class="nds-btn nds-secondary nds-tab" role="tab" aria-selected="true" aria-controls="icons-stroke" id="tab-stroke" tabindex="0">
-                    <span class="nds-label">Line</span>
-                  </button>
-                  <button type="button" class="nds-btn nds-secondary nds-tab" role="tab" aria-selected="false" aria-controls="icons-solid" id="tab-solid" tabindex="-1">
-                    <span class="nds-label">Solid</span>
-                  </button>
-                </div>
-                <div class="nds-tab-content">
-                  <div class="nds-tab-panel" role="tabpanel" id="icons-stroke" aria-labelledby="tab-stroke" tabindex="0">
-                    <div class="nds-grid icon-grid nds-empty" data-empty-message="No icons match. Try another name or group." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+              <div class="icon-views">
+                <button type="button" class="nds-btn nds-secondary-outline" id="icon-groups-open" data-hidden="lg">
+                  <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
+                  <span class="nds-label">Groups</span>
+                </button>
+                <div class="nds-tabs nds-content-switcher" id="icon-style">
+                  <div class="nds-tab-list" role="tablist" aria-label="Icon style">
+                    <button type="button" class="nds-btn nds-secondary nds-tab" role="tab" aria-selected="true" aria-controls="icons-stroke" id="tab-stroke" tabindex="0">
+                      <span class="nds-label">Line</span>
+                    </button>
+                    <button type="button" class="nds-btn nds-secondary nds-tab" role="tab" aria-selected="false" aria-controls="icons-solid" id="tab-solid" tabindex="-1">
+                      <span class="nds-label">Solid</span>
+                    </button>
                   </div>
-                  <div class="nds-tab-panel" role="tabpanel" id="icons-solid" aria-labelledby="tab-solid" tabindex="-1" hidden>
-                    <div class="nds-grid icon-grid nds-empty" data-empty-message="No icons match. Try another name or group." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+                  <div class="nds-tab-content">
+                    <div class="nds-tab-panel" role="tabpanel" id="icons-stroke" aria-labelledby="tab-stroke" tabindex="0">
+                      <div class="nds-grid icon-grid nds-empty" data-empty-message="No icons match. Try another name or group." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+                    </div>
+                    <div class="nds-tab-panel" role="tabpanel" id="icons-solid" aria-labelledby="tab-solid" tabindex="-1" hidden>
+                      <div class="nds-grid icon-grid nds-empty" data-empty-message="No icons match. Try another name or group." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -858,11 +862,6 @@
         <div class="nds-footer-legal">
           <div class="nds-footer-copyright">
             <span>Icons by the Digital Government Authority, <a class="nds-link nds-underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank"><span class="nds-label">CC BY 4.0</span></a>. Font and website by <a class="nds-link nds-underline" href="https://www.linkedin.com/in/mazin-musleh/" target="_blank"><span class="nds-label">Mazin Musleh</span></a>, NDS Vanilla.</span>
-          </div>
-          <div class="nds-footer-policy">
-            <button type="button" class="nds-link" data-cookies-toggle>
-              <span class="nds-label">Cookie settings</span>
-            </button>
           </div>
         </div>
       </div>

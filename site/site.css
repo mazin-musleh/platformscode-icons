@@ -1,4 +1,4 @@
-.icon-grid { --min-width: 150px; --gap: var(--spacing-lg); min-height: 480px; align-content: start; }
+.icon-grid { --min-width: 150px; --gap: var(--spacing-lg); }
 .icon-grid .nds-btn { --btn-icon-size: 32px; --btn-width: 100%; --btn-height: auto; --btn-gap: var(--spacing-md); --btn-FS: var(--typo-text-xs-FS); flex-direction: column; white-space: normal; padding-block: var(--spacing-2xl); word-break: break-word; }
 .icon-grid .nds-label { text-align: center; white-space: normal; }
 #usage .nds-code { margin-block-start: var(--spacing-lg); }

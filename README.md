@@ -7,7 +7,7 @@ The Platforms Code (كود المنصات) icon set as a web font and SVG files:
 ## Credits
 
 - **Icons:** the [Digital Government Authority (DGA)](https://dga.gov.sa/) of Saudi Arabia, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: this project builds the drawings into a font, sets their color to the text color, and adjusts the few names listed under Use.
-- **Font, build tools and site:** [Mazin Musleh](https://www.linkedin.com/in/mazin-musleh/), [NDS Vanilla](https://ndsvanilla.dev/).
+- **Font, build tools and site:** Mazin Musleh, [NDS Vanilla](https://ndsvanilla.dev/).
 
 **This is not an official DGA project.** The source of the names and the shapes is DGA's Figma file [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), Major Update 2.0 of 25 October 2026, exported 2026-12-22. The npm package `@platformscode/icons` 0.0.11 is older.
 

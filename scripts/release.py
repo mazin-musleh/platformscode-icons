@@ -17,8 +17,8 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = ['LICENSE', 'README.md', 'CHANGELOG.md']
-ZIPS = {'platformscode-icons-font': ['dist', *DOCS], 'platformscode-icons-svg': ['src/svg', *DOCS]}
+# Each zip has its own README and LICENSE from downloads/, on what is inside it. The ones of the repo are for people who work on it.
+ZIPS = {'platformscode-icons-font': ['dist', 'downloads/font'], 'platformscode-icons-svg': ['src/svg', 'downloads/svg']}
 
 
 def git(*args, text=True):
@@ -26,24 +26,27 @@ def git(*args, text=True):
 
 
 def pack(name, commit, version):
+    """git archive of the commit, its id included, with the files moved to where a user looks for them."""
     data = git('archive', '--format=zip', '--prefix=%s-v%s/' % (name, version), commit, *ZIPS[name], text=False)
-    return by_group(data, commit) if name == 'platformscode-icons-svg' else data
-
-
-def by_group(data, commit):
-    """The same zip, commit id included, with src/svg/x.svg moved to {group}/x.svg: one folder of 8,814 files helps nobody."""
     icons = json.loads(git('show', commit + ':icons.json', text=False))['icons']
+
+    def place(path):
+        if path.startswith('downloads/'):
+            return path.split('/')[-1]
+        if path.startswith('src/svg/'):  # a folder for each group: one folder of 8,814 files helps nobody
+            file = path[len('src/svg/'):]
+            group = icons[file[:-4].rsplit('-', 1)[0]]['group'].lower().replace('&', 'and')
+            return '%s/%s' % (re.sub('[^a-z0-9]+', '-', group), file)
+        return path
+
     out = io.BytesIO()
     with zipfile.ZipFile(io.BytesIO(data)) as old, zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as new:
         new.comment = old.comment
         files = []
         for i in old.infolist():
-            top, _, file = i.filename.partition('/src/svg/')
-            if file:
-                group = icons[file[:-4].rsplit('-', 1)[0]]['group']
-                files.append(('%s/%s/%s' % (top, re.sub('[^a-z0-9]+', '-', group.lower().replace('&', 'and')), file), i))
-            elif not i.is_dir():
-                files.append((i.filename, i))
+            if not i.is_dir():
+                top, path = i.filename.split('/', 1)
+                files.append((top + '/' + place(path), i))
         for path, i in sorted(files, key=lambda f: f[0]):
             entry = zipfile.ZipInfo(path, i.date_time)  # the date of the commit: same commit, same zip
             entry.compress_type, entry.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16

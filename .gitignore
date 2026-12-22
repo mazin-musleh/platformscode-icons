@@ -5,3 +5,8 @@ tmp/
 releases/
 changes.html
 pci-figma.json
+# npm run pages writes these; GitHub does it at each push
+/icons/
+/ar/icons/
+/sitemap.xml
+/_site/

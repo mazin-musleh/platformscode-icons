@@ -5,7 +5,8 @@
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
-    "gaps": "node scripts/gaps.mjs",
+    "gaps": "node scripts/gaps.mjs && node scripts/pages.mjs",
+    "pages": "node scripts/pages.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {

@@ -60,6 +60,7 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Windows path
 .venv/Scripts/python scripts/build.py
 npm install
+npm run pages    # writes the page of each icon group, which git ignores
 npm run verify   # compares every glyph with its SVG, in Chrome. ENGINE=webkit or ENGINE=firefox runs it there
 ```
 
@@ -100,7 +101,7 @@ DGA's Figma file is the source. Its [Community page](https://www.figma.com/commu
    ```bash
    python scripts/update.py pci-figma.json --apply
    .venv/Scripts/python scripts/build.py
-   npm run gaps            # lists the copies and other gaps in GAPS.md
+   npm run gaps            # lists the copies and other gaps in GAPS.md, and writes the group pages
    npm run verify          # every icon at up to 192px
    npm run verify -- 480   # a closer look
    ```

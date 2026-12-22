@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Platforms Code Icons**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, in English (`index.html`) and Arabic (`ar/index.html`), searches the icons and copies their markup. No framework and no site build step.
+**Platforms Code Icons**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, in English (`index.html`) and Arabic (`ar/index.html`), searches the icons and copies their markup. No framework. The one build step writes a page for each icon group.
 
 **DGA's Figma file, [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), is the only source of names and shapes.** Its page lists each update. The npm package `@platformscode/icons` is older: never take a name or a drawing from it.
 
@@ -29,7 +29,7 @@ By hand, with no scheduled job (owner, 2026-12-22): when the owner asks, and at 
 1. Ask the owner for a new copy of the file. An old copy never changes.
 2. Open it in the owner's Chrome on the ICONS page, and run `scripts/figma-export.js` there. It reads only, and takes about 3 minutes. The download needs the owner's yes. Move `pci-figma.json` to the repo root, where git ignores it.
 3. Run the report of `update.py`, and look at `changes.html` yourself. Tell the owner the new, renamed, reshaped and removed icons.
-4. After a yes: `update.py --apply`, `build.py`, `npm run gaps`, `npm run verify`, `npm run verify -- 480`, then `verify` with `ENGINE=webkit` and `ENGINE=firefox`. Fix a wrong drawing as Glyph Problems says.
+4. After a yes: `update.py --apply`, `build.py`, `npm run gaps`, which also writes the group pages, `npm run verify`, `npm run verify -- 480`, then `verify` with `ENGINE=webkit` and `ENGINE=firefox`. Fix a wrong drawing as Glyph Problems says.
 5. Compare the new History row in `GAPS.md` with the row before it, and report which gaps closed.
 6. Add the changes to `CHANGELOG.md`, check the page, and propose the commit.
 
@@ -50,6 +50,7 @@ python scripts/update.py pci-figma.json                     # report what change
 python scripts/update.py pci-figma.json --apply             # write src/svg and icons.json
 .venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json, CHANGELOG.md or build.py
 npm run gaps                                                # REQUIRED after a change to src/svg: writes GAPS.md and same.json
+npm run pages                                               # writes the group pages and sitemap.xml, to look at them here. gaps runs it too
 npm run verify                                              # REQUIRED after every build: each glyph against its SVG. Needs Chrome
 ENGINE=webkit npm run verify                                # the same in Safari's engine. ENGINE=firefox: the installed Firefox. Run both before a release
 npm run verify -- 480                                       # the same at 480px, for the edges
@@ -69,9 +70,11 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
 | `scripts/` | Export, update, build, verify | Yes |
 | `index.html`, `ar/index.html`, `site/site.css`, `site/site.js` | The preview page, in English and Arabic | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
-| `site/groups.json` | The menu icon and the Arabic name of each Figma group. `npm run gaps` stops on a new group with no entry | Yes |
+| `site/groups.json` | The menu icon and the Arabic name of each Figma group, and `arTitle` when "أيقونات" plus the name is no good title. `npm run gaps` stops on a new group with no entry | Yes |
 | `downloads/font/`, `downloads/svg/` | The README and LICENSE inside each zip: only what its user needs. No build steps | Yes |
-| `robots.txt`, `sitemap.xml` | What search engines read. Add each new page to the sitemap | Yes |
+| `icons/`, `ar/icons/`, `sitemap.xml` | A page for each group, so that search engines find its icons by name. Not in git | Never: `pages.mjs` writes them from the two main pages |
+| `.github/workflows/pages.yml` | Runs `pages.mjs` and publishes the site at each push. A new file that the site serves goes in its list | Yes |
+| `robots.txt` | Where search engines find the sitemap | Yes |
 | `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
 
@@ -108,11 +111,12 @@ The Skia path library merges a few shapes wrong. `verify` names them.
 
 ## The Preview Page
 
-GitHub Pages serves the repo root of `main` at https://icons.ndsvanilla.dev/: a push changes the live page. `CNAME` holds the address, and `.nojekyll` makes Pages serve the files as they are. The page is about `pci` only: no other icon set goes on it.
+A push to `main` publishes the site at https://icons.ndsvanilla.dev/ with `.github/workflows/pages.yml`: the Pages source is GitHub Actions. `CNAME` holds the address. The page is about `pci` only: no other icon set goes on it.
 
 It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
 - **Change both pages together**, `index.html` and `ar/index.html`: the same sections, ids and markup. Only the changelog is in English alone, and the Arabic page links to it.
+- A group page is a main page with less in it. It keeps the Disclaimer and the credits. Its address comes from the Figma group name, so a renamed group gets a new address.
 - Text that `site.js` writes is in its `TEXT`, in both languages. `build.py` writes the version parts of both pages, and `gaps.mjs` their menu and counts.
 - Icon and class names stay in English and left to right: give the element that shows one `dir="ltr"`.
 - **Never guess a component's markup.** Copy it from the component's page on ndsvanilla.dev. `site/site.css` holds only what NDS has no option for.
@@ -152,4 +156,4 @@ Put temporary files in `tmp/`, which git ignores. Anything in it can be deleted 
 
 - Propose the commit message and wait for a clear yes before you commit. A yes to commit is not a yes to push, tag or release.
 - Keep the message short, and do not add `Co-Authored-By` lines.
-- Stage files by name. One Figma update is one commit: `src/svg`, `icons.json`, `same.json`, `GAPS.md` and `dist` together.
+- Stage files by name. One Figma update is one commit: `src/svg`, `icons.json`, `same.json`, `GAPS.md`, `dist` and the two pages together.

@@ -13,6 +13,9 @@ const { exported, icons } = JSON.parse(readFileSync(join(ROOT, 'icons.json'), 'u
 const names = Object.keys(icons).sort();
 const svg = (name, look) => readFileSync(join(ROOT, 'src/svg', `${name}-${look}.svg`), 'utf8');
 
+// The folder of a group page. release.py names the folders of the SVG zip the same way.
+export const slug = (group) => group.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
+
 export function drawingsHash() {
   const hash = createHash('sha256');
   for (const n of names) for (const l of LOOKS) hash.update(n + l + svg(n, l));
@@ -79,8 +82,8 @@ function writeMenu(sets) {
   const lost = groups.filter((g) => !icons[menu[g]?.icon] || !menu[g].ar);
   if (lost.length) throw new Error(`site/groups.json: pick an icon and an Arabic name for ${lost.join(', ')}`);
   const text = (t) => t.replace(/&/g, '&amp;');
-  const item = (label, href, name, count, active) => `<li${active ? ' data-state="active"' : ''}>
-  <a class="nds-btn nds-subtle nds-indicator" href="${href}">
+  const item = (label, href, name, count, active, group) => `<li${active ? ' data-state="active"' : ''}>
+  <a class="nds-btn nds-subtle nds-indicator" href="${href}"${group ? ` data-group="${text(group)}"` : ''}>
     <i class="pci pci-stroke pci-${name}" aria-hidden="true"></i>
     <span class="nds-label">${text(label)}</span>
     <span class="nds-tag nds-gray nds-xs nds-rounded"><span class="nds-label">${count.toLocaleString('en')}</span></span>
@@ -88,7 +91,7 @@ function writeMenu(sets) {
 </li>`;
   for (const [path, all, label] of [['index.html', 'All Icons', (g) => g], ['ar/index.html', 'جميع الأيقونات', (g) => menu[g].ar]]) {
     const items = [item(all, './', 'grid-view', live.length, true),
-      ...groups.map((g) => item(label(g), `?group=${encodeURIComponent(g)}`, menu[g].icon, live.filter((s) => s.some((n) => icons[n].group === g)).length))];
+      ...groups.map((g) => item(label(g), `icons/${slug(g)}/`, menu[g].icon, live.filter((s) => s.some((n) => icons[n].group === g)).length, false, g))];
     const file = join(ROOT, path), page = readFileSync(file, 'utf8');
     const next = page.replace(/( *)(<!-- groups -->\n)[\s\S]*?( *<!-- \/groups -->)/, (_, pad, open, close) => pad + open + items.join('\n').split('\n').map((l) => pad + l + '\n').join('') + close);
     if (!/<!-- groups -->/.test(page)) throw new Error(`${path}: no groups part to fill`);

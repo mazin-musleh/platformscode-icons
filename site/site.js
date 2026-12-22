@@ -18,7 +18,8 @@ for (const set of (await (await fetch(new URL('same.json', ROOT))).json()).sets)
 }
 const [pages, count, search, menu, tabs, modal] = ['icon-pages', 'icon-count', 'icon-search', 'icon-groups', 'icon-style', 'icon-modal'].map((id) => document.getElementById(id));
 const grids = document.querySelectorAll('.icon-grid');
-let found = names, page = 1, style = 'stroke', group = '';
+let found = names, page = 1, style = 'stroke';
+const group = document.body.dataset.group || '';  // a group page shows its own icons only
 
 const markup = (name, look) => `<i class="pci pci-${look} pci-${name}" aria-hidden="true"></i>`;
 const others = (name) => (same.get(name) || []).filter((n) => n !== name);
@@ -45,7 +46,7 @@ function draw() {
     : TEXT.none;
   // The address holds the search, so a shared link opens the same list.
   const url = new URL(location);
-  for (const [key, value] of [['q', search.value.trim()], ['group', group], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
+  for (const [key, value] of [['q', search.value.trim()], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
     if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
   }
   // Analytics wraps history.replaceState and counts each search as a page view; the prototype's own does not.
@@ -68,7 +69,7 @@ function filter(first = 1) {
 function show(name) {
   document.getElementById('icon-modal-title').textContent = name;
   document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}`;
-  document.getElementById('icon-modal-group').textContent = label(linkOf(groups[name]));
+  document.getElementById('icon-modal-group').textContent = menu.querySelector(`a[data-group="${groups[name]}"] .nds-label`).textContent;
   for (const look of STYLES) {
     modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}`;
     modal.querySelector(`[data-copy-html="${look}"]`).dataset.copy = markup(name, look);
@@ -88,35 +89,18 @@ function show(name) {
   }));
 }
 
-const groupOf = (link) => new URL(link.href).searchParams.get('group') || '';
-const linkOf = (name) => [...menu.querySelectorAll('a')].find((a) => groupOf(a) === name) || menu.querySelector('a');
-const label = (link) => link.querySelector('.nds-label').textContent;
-
-function pick(name) {
-  const link = linkOf(name);
-  group = groupOf(link);
-  for (const a of menu.querySelectorAll('a')) {
-    if (a === link) a.parentElement.dataset.state = 'active';
-    else if (a.parentElement.dataset.state === 'active') a.parentElement.removeAttribute('data-state');
-  }
-  document.getElementById('icon-title').textContent = label(link);
-}
-
 const asked = new URLSearchParams(location.search);
 search.value = asked.get('q') || '';
-pick(asked.get('group') || '');
+// A link from before the group pages: ?group=Saudi+Culture
+const old = asked.get('group') && menu.querySelector(`a[data-group="${CSS.escape(asked.get('group'))}"]`);
+if (old) location.replace(old.href);
 
 search.addEventListener('input', () => filter());
+// The search and the style go along to the next group.
 menu.addEventListener('click', (e) => {
-  const link = e.target.closest('a');
-  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;  // a new tab opens the group's own address
-  e.preventDefault();
-  pick(groupOf(link));
-  filter();
-  const toggle = document.querySelector('.nds-sidemenu-toggle');
-  if (matchMedia('(max-width: 959px)').matches && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
-  document.getElementById('icons').scrollIntoView();
-});
+  const link = e.target.closest('a'), { search: query } = location;
+  if (link) link.search = query.replace(/[?&]page=\d+/, '').replace(/^&/, '?');
+}, true);
 document.getElementById('icon-groups-open').addEventListener('click', () => document.querySelector('.nds-sidemenu-toggle').click());
 tabs.addEventListener('nds:tabs:change', (e) => { style = STYLES[e.detail.tabIndex]; draw(); });
 grids.forEach((grid) => grid.addEventListener('click', (e) => {

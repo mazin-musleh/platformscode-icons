@@ -1,19 +1,35 @@
-// Compares every glyph with its SVG, in Chrome, through the real CSS: the full font at 192px,
+// Compares every glyph with its SVG, in a real browser, through the real CSS: the full font at 192px,
 // where a small break shows, and the slices, cut from the same glyphs, at 96px.
+//   ENGINE=webkit npm run verify    in Safari's engine, from Playwright's cache; ENGINE=firefox in the installed Firefox
 //   npm run verify            exits 1 on a missing or wrong drawing
 //   npm run verify -- 480     the full fonts only, at that size: a closer look at the edges
+import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TYPE = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+let onResult;
 const server = createServer(async (req, res) => {
   const path = normalize(join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
-  if (req.url === '/blank') return res.setHeader('content-type', 'text/html').end('<!doctype html>');
+  const html = (body) => res.setHeader('content-type', 'text/html').end('<!doctype html>' + body);
+  const [, page, i] = req.url.match(/^\/(blank|frames|frame|result)(?:\/(\d+))?$/) || [];
+  if (page === 'blank') return html('');
+  if (page === 'frames') return html(runs.map((_, n) => `<iframe src="/frame/${n}" width="600" height="300"></iframe>`).join(''));
+  if (page === 'frame') return html(`<body><script>${compare}
+    compare(${JSON.stringify(runs[i])}).catch((e) => ({ error: String(e) }))
+      .then((r) => fetch('/result/${i}', { method: 'POST', body: JSON.stringify({ ...r, agent: navigator.userAgent }) }));</script>`);
+  if (page === 'result') {
+    let body = '';
+    for await (const part of req) body += part;
+    onResult(i, JSON.parse(body));
+    return res.end();
+  }
   if (!path.startsWith(ROOT)) return res.writeHead(403).end();
   try {
     const body = await readFile(path);
@@ -38,65 +54,103 @@ for (const css of ['pci.css', 'pci.min.css', 'pci-full.css', 'pci-full.min.css']
   console.log(`${css}: ${classes.size} names, ${wrong.length} wrong ${wrong.slice(0, 20).join(', ')}`);
 }
 
-const browser = await chromium.launch({ channel: 'chrome' });
-
-async function check(look, css, size) {
-  const page = await browser.newPage();
-  await page.goto(base + '/blank');
-  const drawings = Object.entries(codes).map(([n, c]) => [`${n}-${look}`, c]);
-  const { bad, near } = await page.evaluate(async ({ icons, look, css, S }) => {
-    const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `/dist/css/${css}` });
-    await new Promise((ok, no) => { link.onload = ok; link.onerror = no; document.head.append(link); });
-    const font = `${S}px "pci-${look}"`;
-    const ctx = () => Object.assign(document.createElement('canvas'), { width: S, height: S }).getContext('2d', { willReadFrequently: true });
-    const a = ctx(), b = ctx(), bad = [], near = [];
-    b.font = font;
-    const one = async ([name, code]) => {
-      const text = String.fromCodePoint(code);
-      const [svg, faces] = await Promise.all([fetch(`/src/svg/${name}.svg`).then((r) => r.text()), document.fonts.load(font, text)]);
-      const img = new Image();
-      img.src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', `<svg width="${S}" height="${S}" `));
-      await img.decode();
-      if (faces.length !== 1) return bad.push({ name, why: `${faces.length} font faces` });
-      a.clearRect(0, 0, S, S); a.drawImage(img, 0, 0);
-      b.clearRect(0, 0, S, S); b.fillText(text, 0, S);
-      const p = a.getImageData(0, 0, S, S).data, q = b.getImageData(0, 0, S, S).data;
-      const off = (i) => Math.abs(p[i * 4 + 3] - q[i * 4 + 3]);
-      let ink = 0, diff = 0, blob = 0;
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const i = y * S + x;
-        ink += p[i * 4 + 3]; diff += off(i);
-        // Edge smoothing differs by one pixel at most; a 2x2 block that differs is a wrong shape.
-        if (x < S - 1 && y < S - 1 && [i, i + 1, i + S, i + S + 1].every((j) => off(j) > 110)) blob++;
-      }
-      if (!ink || blob || diff / ink > 0.12) bad.push({ name, blob, diff: +(diff / (ink || 1)).toFixed(3), why: ink ? 'shape differs' : 'SVG is empty' });
-      else near.push([+(diff / ink).toFixed(3), name]);
-    };
-    // The icon box is 1em square and stands on the baseline, inside any text font and line height. The drawing
-    // is compared from the baseline too, so it sits in the box where it sits in its Figma frame.
-    for (const text of ['font: 24px/1.5 Arial', 'font: 24px/normal Times New Roman', 'font: 24px/3 Tahoma']) {
-      const p = Object.assign(document.createElement('p'), { style: text, innerHTML: `Text <i class="pci pci-${look} pci-home-01"></i><b style="display:inline-block"></b>` });
-      document.body.append(p);
-      await document.fonts.ready;
-      const { width, height, bottom } = p.querySelector('i').getBoundingClientRect();
-      const sink = bottom - p.lastChild.getBoundingClientRect().bottom;  // an empty inline-block marks the baseline
-      if (width !== 24 || height !== 24 || Math.abs(sink) > 0.01) bad.push({ name: `box in "${text}"`, why: `${width} x ${height}, not 24 x 24, or ${sink}px off the baseline` });
+// Runs in the page.
+async function compare({ icons, look, css, S }) {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `/dist/css/${css}` });
+  await new Promise((ok, no) => { link.onload = ok; link.onerror = no; document.head.append(link); });
+  const font = `${S}px "pci-${look}"`;
+  const ctx = () => Object.assign(document.createElement('canvas'), { width: S, height: S }).getContext('2d', { willReadFrequently: true });
+  const a = ctx(), b = ctx(), bad = [], near = [];
+  b.font = font;
+  const one = async ([name, code]) => {
+    const text = String.fromCodePoint(code);
+    const [svg, faces] = await Promise.all([fetch(`/src/svg/${name}.svg`).then((r) => r.text()), document.fonts.load(font, text)]);
+    const img = new Image();
+    img.src = 'data:image/svg+xml,' + encodeURIComponent(svg.replace('<svg ', `<svg width="${S}" height="${S}" `));
+    await img.decode();
+    if (faces.length !== 1) return bad.push({ name, why: `${faces.length} font faces` });
+    a.clearRect(0, 0, S, S); a.drawImage(img, 0, 0);
+    b.clearRect(0, 0, S, S); b.fillText(text, 0, S);
+    const p = a.getImageData(0, 0, S, S).data, q = b.getImageData(0, 0, S, S).data;
+    const off = (i) => Math.abs(p[i * 4 + 3] - q[i * 4 + 3]);
+    let ink = 0, diff = 0, blob = 0;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = y * S + x;
+      ink += p[i * 4 + 3]; diff += off(i);
+      // Edge smoothing differs by one pixel at most; a 2x2 block that differs is a wrong shape.
+      if (x < S - 1 && y < S - 1 && [i, i + 1, i + S, i + S + 1].every((j) => off(j) > 110)) blob++;
     }
-    for (let i = 0; i < icons.length; i += 50) await Promise.all(icons.slice(i, i + 50).map(one));
-    return { bad, near: near.sort((x, y) => y[0] - x[0]).slice(0, 5) };
-  }, { icons: drawings, look, css, S: size });
-  await page.close();
-  return { css: `${css} ${look}`, checked: drawings.length, bad, near };
+    if (!ink || blob || diff / ink > 0.12) bad.push({ name, blob, diff: +(diff / (ink || 1)).toFixed(3), why: ink ? 'shape differs' : 'SVG is empty' });
+    else near.push([+(diff / ink).toFixed(3), name]);
+  };
+  // The icon box is 1em square and stands on the baseline, inside any text font and line height. The drawing
+  // is compared from the baseline too, so it sits in the box where it sits in its Figma frame.
+  for (const text of ['font: 24px/1.5 Arial', 'font: 24px/normal Times New Roman', 'font: 24px/3 Tahoma']) {
+    const p = Object.assign(document.createElement('p'), { style: text, innerHTML: `Text <i class="pci pci-${look} pci-home-01"></i><b style="display:inline-block"></b>` });
+    document.body.append(p);
+    // The first use starts the font, and WebKit takes a moment even for one inside the CSS.
+    await Promise.all([document.fonts.load('24px "pci-blank"', ' '), document.fonts.load(`24px "pci-${look}"`, String.fromCodePoint(icons.find(([n]) => n.startsWith('home-01-'))[1]) + ' ')]);
+    await new Promise((r) => setTimeout(r, 50));
+    const { width, height, bottom } = p.querySelector('i').getBoundingClientRect();
+    const sink = bottom - p.lastChild.getBoundingClientRect().bottom;  // an empty inline-block marks the baseline
+    if (width !== 24 || height !== 24 || Math.abs(sink) > 0.01) bad.push({ name: `box in "${text}"`, why: `${width} x ${height}, not 24 x 24, or ${sink}px off the baseline` });
+  }
+  for (let i = 0; i < icons.length; i += 50) await Promise.all(icons.slice(i, i + 50).map(one));
+  return { bad, near: near.sort((x, y) => y[0] - x[0]).slice(0, 5) };
 }
 
 const close = Number(process.argv[2]);
-const runs = await Promise.all(['stroke', 'solid'].flatMap((l) => close
-  ? [check(l, 'pci-full.min.css', close)]
-  : [check(l, 'pci.min.css', 96), check(l, 'pci-full.min.css', 192)]));
-await browser.close();
-server.close();
-for (const { css, checked, bad, near } of runs) {
-  console.log(`${css}: ${checked} checked, ${bad.length} wrong; closest calls ${near.map(([d, n]) => `${n} ${d}`).join(', ')}`);
-  bad.sort((x, y) => (y.blob || 0) - (x.blob || 0)).slice(0, 40).forEach((b) => console.log('  ', JSON.stringify(b)));
+const runs = ['stroke', 'solid'].flatMap((look) => (close ? [['pci-full.min.css', close]] : [['pci.min.css', 96], ['pci-full.min.css', 192]])
+  .map(([css, S]) => ({ look, css, S, icons: Object.entries(codes).map(([n, c]) => [`${n}-${look}`, c]) })));
+
+async function inPlaywright(browser) {
+  console.log(browser.version());
+  const results = await Promise.all(runs.map(async (run) => {
+    const page = await browser.newPage();
+    await page.goto(base + '/blank');
+    return page.evaluate(compare, run);
+  }));
+  await browser.close();
+  return results;
 }
-process.exit(lost || runs.some((r) => r.bad.length) ? 1 : 0);
+
+// The installed Firefox opens one page with a frame for each run, and each frame posts its result.
+async function inFirefox() {
+  const exe = [process.env.FIREFOX_PATH, 'C:/Program Files/Mozilla Firefox/firefox.exe', '/Applications/Firefox.app/Contents/MacOS/firefox', '/usr/bin/firefox']
+    .find((f) => f && existsSync(f));
+  if (!exe) throw new Error('Firefox not found: set FIREFOX_PATH');
+  const profile = mkdtempSync(join(tmpdir(), 'pci-firefox-'));
+  const results = [];
+  const all = new Promise((ok, no) => {
+    onResult = (i, result) => {
+      if (result.error) no(new Error(result.error));
+      results[i] = result;
+      if (Object.keys(results).length === runs.length) ok();
+    };
+    setTimeout(() => no(new Error('Firefox sent no result in 3 minutes')), 180000).unref();
+  });
+  const child = spawn(exe, ['--headless', '--no-remote', '--profile', profile, base + '/frames'], { stdio: 'ignore' });
+  try { await all; } finally {
+    const closed = new Promise((r) => child.once('exit', r));
+    child.kill();
+    await closed;
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+  }
+  console.log(results[0].agent);
+  return results;
+}
+
+const engine = process.env.ENGINE || 'chrome';
+process.stdout.write(engine + ' ');
+const results = await {
+  chrome: async () => inPlaywright(await chromium.launch({ channel: 'chrome' })),
+  webkit: async () => inPlaywright(await webkit.launch()),
+  firefox: inFirefox,
+}[engine]();
+server.close();
+runs.forEach(({ css, look, icons: { length } }, i) => {
+  const { bad, near } = results[i];
+  console.log(`${css} ${look}: ${length} checked, ${bad.length} wrong; closest calls ${near.map(([d, n]) => `${n} ${d}`).join(', ')}`);
+  bad.sort((x, y) => (y.blob || 0) - (x.blob || 0)).slice(0, 40).forEach((b) => console.log('  ', JSON.stringify(b)));
+});
+process.exit(lost || results.some((r) => r.bad.length) ? 1 : 0);

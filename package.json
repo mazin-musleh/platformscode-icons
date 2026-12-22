@@ -1,5 +1,6 @@
 {
   "name": "platformscode-icons-font",
+  "version": "1.0.0-beta.1",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
@@ -7,6 +8,6 @@
     "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {
-    "playwright-core": "^1.66.1"
+    "playwright-core": "^1.63.0"
   }
 }

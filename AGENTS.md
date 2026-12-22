@@ -17,8 +17,10 @@ python scripts/update.py pci-figma.json               # report what changed in F
 python scripts/update.py pci-figma.json --apply       # write src/svg and icons.json
 .venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json or build.py
 npm run verify                                              # REQUIRED after every build: each glyph against its SVG. Needs Chrome
+ENGINE=webkit npm run verify                                # the same in Safari's engine. ENGINE=firefox: the installed Firefox. Run both before a release
 npm run verify -- 480                                       # the same at 480px, for the edges
 python scripts/test_update.py                               # REQUIRED after an edit to update.py
+.venv/Scripts/python scripts/release.py                     # check and pack a release. --trace <zip> finds a zip's commit
 ```
 
 Done means `verify` prints `0 wrong` on every line. The Figma update steps are in `README.md`, Update from Figma.
@@ -72,9 +74,20 @@ It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 - Check a change in light and dark, at desktop and phone width.
 - Serve the folder over HTTP. The page fetches `icons.json`, so `file://` does not work.
 
+## Releases
+
+- `package.json` holds the version. `build.py` writes it into the CSS, so build again after a version change.
+- **Never make the zip by hand.** `scripts/release.py` checks the release, then packs it from the commit with `git archive`, which stamps the commit in the zip.
+- The script never tags, pushes or publishes. It prints those commands: each needs its own yes from the owner.
+- Never move a tag or replace the zip of a published version. Release a new version.
+- A beta is `1.0.0-beta.1`, then `-beta.2`. A class name can still change in a beta, never after 1.0.0 without a major version.
+- Patch: a corrected drawing or a build fix. Minor: new icons, new names or new shapes from Figma. Major: anything that breaks a page that uses the font.
+- Each version has a section in `CHANGELOG.md`: one short line per change, in plain words.
+
 ## Credits and License
 
-- The icons belong to DGA. The font, the tools and the page are by Mazin Musleh, NDS Vanilla, under MIT. Keep both credits on the page, in the README, in the CSS banner and in the font's name table.
+- The icons are by DGA, under CC BY 4.0, as shown on the file's Figma Community page (checked 2026-12-22). That license requires the credit, the license link and a note of the changes: never remove them. Check the license again at each Figma update.
+- The font build, the tools and the page are by Mazin Musleh, NDS Vanilla, under MIT. Keep both credits on the page, in the README, in the CSS banner and in the font's name table.
 - Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. Never add the government digital stamp, the DGA logo or a state emblem to the page.
 
 ## Writing and Comments

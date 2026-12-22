@@ -130,7 +130,7 @@ def save(path, family, icons):
     fb.setupHorizontalHeader(ascent=EM, descent=0)
     fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0)
     fb.setupNameTable({'familyName': family, 'styleName': 'Regular',
-                       'copyright': 'Icons by the Digital Government Authority (DGA), Saudi Arabia. Font built by NDS Vanilla, not an official DGA font.',
+                       'copyright': 'Icons by the Digital Government Authority (DGA), CC BY 4.0. Font built by NDS Vanilla, not an official DGA font.',
                        'manufacturer': 'NDS Vanilla', 'vendorURL': 'https://ndsvanilla.dev/'})
     fb.setupPost(keepGlyphNames=False)
     fb.font['head'].created = fb.font['head'].modified = 3850070400  # fixed (2026-01-01): same input, same bytes
@@ -227,8 +227,14 @@ def main():
         whole += '@font-face { font-family: "%s"; font-display: swap; src: url("../fonts/%s.woff2") format("woff2"); }\n' % (family, family) + rule
         print('%s: %d names, %d drawings; full %d KB; %d slices, %d KB in all'
               % (look, len(glyphs), n, os.path.getsize(full) // 1024, len(faces), total // 1024))
-    top = ('/* Platforms Code Icons Font. Icons: Digital Government Authority (DGA), Saudi Arabia.\n'
-           '   Font: Mazin Musleh, NDS Vanilla (https://ndsvanilla.dev/). Not an official DGA font. */\n'
+    version = json.load(open(os.path.join(ROOT, 'package.json')))['version']
+    exported = json.load(open(LOCK, encoding='utf-8'))['exported']
+    top = ('/*!\n * Platforms Code Icons Font\n * Version: ' + version + '\n * Figma export: ' + exported + '\n'
+           ' * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font\n'
+           ' *        https://creativecommons.org/licenses/by/4.0/\n'
+           ' * Font: Mazin Musleh, NDS Vanilla, MIT. Not an official DGA font\n'
+           ' *       https://ndsvanilla.dev/\n'
+           ' */\n'
            '@font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: url("' + empty + '") format("woff2"); }\n'
            '.pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; line-height: 1; '
            'text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }\n')

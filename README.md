@@ -2,16 +2,20 @@
 
 The 4,407 icons of Platforms Code (كود المنصات) as an icon font, in line and solid.
 
+**This is a beta.** Test it before you use it on a live site: class names can still change before version 1.0.0.
+
 ## Credits
 
-- **Icons:** the [Digital Government Authority (DGA)](https://dga.gov.sa/) of Saudi Arabia. All rights to the icons stay with DGA.
+- **Icons:** the [Digital Government Authority (DGA)](https://dga.gov.sa/) of Saudi Arabia, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: this project builds the drawings into a font, sets their color to the text color, and adjusts the few names listed under Use.
 - **Font, build tools and site:** [Mazin Musleh](https://www.linkedin.com/in/mazin-musleh/), [NDS Vanilla](https://ndsvanilla.dev/).
 
 **This is not an official DGA project.** The source of the names and the shapes is DGA's Figma file "Icons - Platforms Code" ([figma.com/@sdga](https://www.figma.com/@sdga)), exported 2026-12-22. The npm package `@platformscode/icons` 0.0.11 is older.
 
 ## License
 
-The scripts, the page, the CSS and the font build are under the [MIT License](LICENSE). The icon drawings are not: they belong to DGA.
+The scripts, the page, the CSS and the font build are under the [MIT License](LICENSE). The icon drawings, in `src/svg` and inside the font files, are the work of DGA under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+You may use, change and share both, also in commercial work. When you share the font or the icons, keep the credit to DGA and the link to CC BY 4.0. The comment at the top of each CSS file has both.
 
 ## Use
 
@@ -48,7 +52,26 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Windows path
 .venv/Scripts/python scripts/build.py
 npm install
-npm run verify   # compares every glyph with its SVG, in Chrome
+npm run verify   # compares every glyph with its SVG, in Chrome. ENGINE=webkit or ENGINE=firefox runs it there
+```
+
+## Releases
+
+`package.json` holds the version, and `build.py` writes it at the top of each CSS file with the date of the Figma export.
+
+1. Set the new version in `package.json`, add its section to `CHANGELOG.md`, run `build.py`, and commit.
+2. Pack it:
+
+   ```bash
+   .venv/Scripts/python scripts/release.py
+   ```
+
+   The script stops unless everything is committed, `dist` matches a fresh build, and every icon matches its drawing. It writes `releases/platformscode-icons-font-v{version}.zip` and prints the SHA-256 and the commands that publish it.
+
+Every zip carries the commit it was made from. To trace one, and compare each file in it with that commit:
+
+```bash
+python scripts/release.py --trace platformscode-icons-font-v1.0.0.zip
 ```
 
 ## Update from Figma

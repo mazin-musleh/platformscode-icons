@@ -1,5 +1,12 @@
-/* Platforms Code Icons Font. Icons: Digital Government Authority (DGA), Saudi Arabia.
-   Font: Mazin Musleh, NDS Vanilla (https://ndsvanilla.dev/). Not an official DGA font. */
+/*!
+ * Platforms Code Icons Font
+ * Version: 1.0.0-beta.1
+ * Figma export: 2026-12-22
+ * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font
+ *        https://creativecommons.org/licenses/by/4.0/
+ * Font: Mazin Musleh, NDS Vanilla, MIT. Not an official DGA font
+ *       https://ndsvanilla.dev/
+ */
 @font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADqAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAI7EOEbyRCje4uH7td+5+/aLohHvNIZkoTKEIiLJG7EQKtM1kcRCFOtFSOF6646/w/Fg/v27XfxJSBmVBZgWafPE0hu2h/JIkCS3fshDRFS351YG70B0Xvvoymrhqv2yTRZRbMl6WUGcS+alr6OmuaWU3kMFOYLxIfr+/9M7KLOHPpBJAp2SKobk+pDLRRfFd/8PAjRAFyC0oOX/FyEQXBTv76ZaRi6n9A4vhytn/BAgyUAwKQWKyB6eIENuWIBQQYBMSUUSeUVo1+rXTNPApu2N1IJtc1YMmrVuxqY1kxYsOYg17EoA") format("woff2"); }
 .pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; line-height: 1; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 @font-face { font-family: "pci-stroke"; font-display: swap; src: url("../fonts/pci-stroke.woff2") format("woff2"); }

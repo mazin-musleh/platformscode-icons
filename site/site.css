@@ -6,6 +6,8 @@
 .icon-grid[aria-busy="true"] > * { visibility: hidden; }
 /* A group page has all its tiles in the HTML, and site.js shows 96 at a time. */
 .icon-grid > :nth-child(n + 97) { display: none; }
+/* Arabic page: a typed name reads left to right, so 3-d-view is not d-view-3, but stays on the right side. */
+[dir="rtl"] #icon-search { unicode-bidi: plaintext; text-align: right; }
 #icon-count:empty::before { content: "\200b"; }
 .icon-grid .nds-btn { --btn-icon-size: 32px; --btn-width: 100%; --btn-height: auto; --btn-gap: var(--spacing-md); --btn-FS: var(--typo-text-xs-FS); flex-direction: column; white-space: normal; padding-block: var(--spacing-2xl); word-break: break-word; }
 .icon-grid .nds-label { text-align: center; white-space: normal; }

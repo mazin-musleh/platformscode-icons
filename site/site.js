@@ -19,7 +19,7 @@ for (const set of (await (await fetch(new URL('same.json', ROOT))).json()).sets)
 const [pages, count, search, menu, tabs, modal] = ['icon-pages', 'icon-count', 'icon-search', 'icon-groups', 'icon-style', 'icon-modal'].map((id) => document.getElementById(id));
 const grids = document.querySelectorAll('.icon-grid');
 let found = names, page = 1, style = 'stroke';
-const group = document.body.dataset.group || '';  // a group page shows its own icons only
+const group = document.body.dataset.group || '';  // a group page shows its own icons; a search looks in all of them
 
 const markup = (name, look) => `<i class="pci pci-${look} pci-${name}" aria-hidden="true"></i>`;
 const others = (name) => (same.get(name) || []).filter((n) => n !== name);
@@ -56,10 +56,9 @@ function draw() {
 const setPages = () => window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), page);
 
 function filter(first = 1) {
-  search.dir = search.value ? 'auto' : '';  // the names are English: 3-d-view must not turn into d-view-3
   const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
   const seen = new Set();  // one tile a picture, under the first name that matches
-  found = names.filter((n) => (!group || groups[n] === group) && words.every((w) => n.includes(w) || icons[n].figma?.toLowerCase().includes(w)))
+  found = names.filter((n) => (!group || words.length || groups[n] === group) && words.every((w) => n.includes(w) || icons[n].figma?.toLowerCase().includes(w)))
     .filter((n) => !seen.has(same.get(n)) && (!same.has(n) || seen.add(same.get(n))));
   page = Math.min(Math.max(1, first), Math.max(1, Math.ceil(found.length / PER_PAGE)));
   draw();
@@ -96,10 +95,10 @@ const old = asked.get('group') && menu.querySelector(`a[data-group="${CSS.escape
 if (old) location.replace(old.href);
 
 search.addEventListener('input', () => filter());
-// The search and the style go along to the next group.
+// The style goes along to the next group. The search does not: it would hide the group.
 menu.addEventListener('click', (e) => {
-  const link = e.target.closest('a'), { search: query } = location;
-  if (link) link.search = query.replace(/[?&]page=\d+/, '').replace(/^&/, '?');
+  const link = e.target.closest('a');
+  if (link) link.search = style === 'solid' ? 'style=solid' : '';
 }, true);
 document.getElementById('icon-groups-open').addEventListener('click', () => document.querySelector('.nds-sidemenu-toggle').click());
 tabs.addEventListener('nds:tabs:change', (e) => { style = STYLES[e.detail.tabIndex]; draw(); });

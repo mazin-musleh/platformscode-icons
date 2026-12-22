@@ -47,7 +47,6 @@ function write(lang, group) {
   const note = page.match(/<div class="nds-alert nds-card nds-inline"[\s\S]*?<\/p>\s*<\/div>\s*<\/div>\s*<\/div>/)[0];
   for (const id of ['usage', 'changelog']) page = page.replace(new RegExp(` *<section id="${id}"[\\s\\S]*?</section>\n`), '');
   page = cut(page, / *<section id="about"[\s\S]*?<\/section>\n/, `        <section class="nds-content-section">\n          <div class="nds-section-wrapper">\n            <div class="nds-section-body">\n                ${note}\n            </div>\n          </div>\n        </section>\n`);
-  page = cut(page, / *<div class="nds-section-action nds-wrap">[\s\S]*?(?= *<h1)/);
   page = cut(page, / *<div class="nds-section-meta">[\s\S]*?(?= *<p class="nds-section-description">)/);
   page = cut(page, /(?<=<section id="icons"[\s\S]*?) *<div class="nds-section-head">[\s\S]*?<\/div>\n/);
 
@@ -76,7 +75,7 @@ function write(lang, group) {
   page = page.replace(/(href|src)="(?!https?:|#|data:)([^"]*)"/g, (_, a, href) => `${a}="${move(href)}"`)
     .replace(/link\.href = '([^']*)'/, (_, href) => `link.href = '${move(href)}'`)
     .replace(/href="#(usage|changelog|about)"/g, (_, id) => `href="${up}${dir}#${id}"`);
-  page = cut(page, /(?<=<li class="nds-nav-item nds-icon-only lang">\s*<a href=")[^"]*/, `${up}${dir ? '' : 'ar/'}icons/${slug(group)}/`);
+  page = cut(page, /(?<=<li class="nds-nav-item nds-icon-only nds-pinned lang">\s*<a href=")[^"]*/, `${up}${dir ? '' : 'ar/'}icons/${slug(group)}/`);
 
   mkdirSync(join(ROOT, path), { recursive: true });
   writeFileSync(join(ROOT, path, 'index.html'), page.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Written by scripts/pages.mjs: do not edit -->\n'));

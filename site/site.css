@@ -1,3 +1,5 @@
+/* An icon's box before pci.min.css arrives, so nothing moves when it does. */
+.pci { display: inline-block; width: 1em; height: 1em; line-height: 1; }
 .icon-grid { --min-width: 150px; --gap: var(--spacing-lg); }
 /* Until the first icons are drawn: room for them, so the page below does not jump, and no "No icons match". */
 .icon-grid[aria-busy="true"] { min-height: 100vh; }

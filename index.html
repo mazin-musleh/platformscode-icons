@@ -44,8 +44,25 @@
           });
       })();
     </script>
-    <link rel="stylesheet" href="dist/css/pci.min.css">
     <link rel="stylesheet" href="site/site.css">
+    <script>
+      // The icon CSS comes after the NDS main CSS, as NDS does with its own icon font: the page shows first,
+      // and the many small font files do not hold it back. site.css keeps each icon's box until then.
+      (function () {
+          var main = document.querySelector('link[data-nds-defer="main"]');
+          function add() {
+              if (document.getElementById('pci-css')) return;
+              var link = document.createElement('link');
+              link.id = 'pci-css';
+              link.rel = 'stylesheet';
+              link.href = 'dist/css/pci.min.css';
+              document.head.appendChild(link);
+          }
+          main.addEventListener('load', add);
+          main.addEventListener('error', add);
+          addEventListener('load', add);
+      })();
+    </script>
     <script>
       // Counts every visit, with ad signals off. A local or copied page counts nothing.
       // gtag stays private and the cookies are pci_ga*: the NDS consent script would deny and clear the usual names.

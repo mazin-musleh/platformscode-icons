@@ -80,7 +80,7 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 
 Sites use the class names in their markup, and CSS files in caches hold the codes.
 
-- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons", never "PCI" alone.
+- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons", never "PCI" alone. Only the page header says "PCI", with the full name under it.
 - **Never change an icon's code, and never reuse one.**
 - **Never remove a class.** A renamed icon keeps its old name in `was`. An icon that Figma removed stays, as `retired`.
 - A class is the Figma name. It differs only when the Figma name is no safe class name, or is used twice: add it to `RENAME` or `BY_ID` in `update.py`, and to the table in `README.md`.

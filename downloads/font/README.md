@@ -4,11 +4,11 @@ The Platforms Code (كود المنصات) icons as a web font, in a line and a 
 
 ## Use
 
-1. Copy the `dist` folder into your project. Keep `css` and `fonts` together.
-2. Link the stylesheet in the head of the page:
+1. Copy the `css` and `fonts` folders from `dist` into your project, and keep them side by side.
+2. Link the stylesheet in the head of the page, with your own path:
 
    ```html
-   <link rel="stylesheet" href="dist/css/pci.min.css">
+   <link rel="stylesheet" href="css/pci.min.css">
    ```
 
 3. Add an icon:

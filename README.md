@@ -23,10 +23,10 @@ You may use, change and share both, also in commercial work. When you share the 
 
 Each release has two downloads: the font, and all the SVG files. The SVG files are in a folder for each group, such as `saudi-culture/dallah-01-stroke.svg` and `saudi-culture/dallah-01-solid.svg`.
 
-For the font, copy the `dist` folder into your project, `css` and `fonts` together, and load one stylesheet:
+For the font, copy the `css` and `fonts` folders from `dist` into your project, and keep them side by side. Then load one stylesheet, with your own path:
 
 ```html
-<link rel="stylesheet" href="dist/css/pci.min.css">
+<link rel="stylesheet" href="css/pci.min.css">
 
 <i class="pci pci-stroke pci-home-01" aria-hidden="true"></i>
 <i class="pci pci-solid pci-home-01" aria-hidden="true"></i>

@@ -21,7 +21,7 @@ const LANGS = [{
 }, {
   dir: 'ar/', site: 'أيقونات كود المنصات', more: (n) => `أسماء أخرى: ${n}`,
   title: (g) => menu[g].arTitle || `أيقونات ${menu[g].ar}`,
-  about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}، ومنها: ${some.join('، ')}.`,
+  about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الموحد الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}، ومنها: ${some.join('، ')}.`,
 }];
 
 /** Replaces the one match, or stops: a page must not go out half written. */

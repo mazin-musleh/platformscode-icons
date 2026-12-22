@@ -1,6 +1,6 @@
 // Finds the gaps in DGA's set. Run it after each Figma update.
 //   npm run gaps      writes GAPS.md, the list to check, with one history row for each Figma export
-//                     the counts in README.md and index.html, and the side menu of the page, and same.json, the icons that look the same, so the preview page shows each picture once
+//                     the counts in README.md and both pages, and the side menu of both pages, and same.json, the icons that look the same, so the preview page shows each picture once
 // Every name stays in the font: a copy is a placeholder until DGA draws it. verify fails when same.json is older than src/svg.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -73,11 +73,11 @@ async function main() {
 
 // The groups in the side menu of the page, each with the number of tiles it shows.
 function writeMenu(sets) {
-  const icon = JSON.parse(readFileSync(join(ROOT, 'site/groups.json'), 'utf8'));
+  const menu = JSON.parse(readFileSync(join(ROOT, 'site/groups.json'), 'utf8'));
   const live = sets.map((s) => s.map((i) => names[i]).filter((n) => !icons[n].retired)).filter((s) => s.length);
   const groups = [...new Set(live.flat().map((n) => icons[n].group))].sort();
-  const lost = groups.filter((g) => !icons[icon[g]]);
-  if (lost.length) throw new Error(`site/groups.json: pick an icon for ${lost.join(', ')}`);
+  const lost = groups.filter((g) => !icons[menu[g]?.icon] || !menu[g].ar);
+  if (lost.length) throw new Error(`site/groups.json: pick an icon and an Arabic name for ${lost.join(', ')}`);
   const text = (t) => t.replace(/&/g, '&amp;');
   const item = (label, href, name, count, active) => `<li${active ? ' data-state="active"' : ''}>
   <a class="nds-btn nds-subtle nds-indicator" href="${href}">
@@ -86,12 +86,14 @@ function writeMenu(sets) {
     <span class="nds-tag nds-gray nds-xs nds-rounded"><span class="nds-label">${count.toLocaleString('en')}</span></span>
   </a>
 </li>`;
-  const items = [item('All Icons', './', 'grid-view', live.length, true),
-    ...groups.map((g) => item(g, `?group=${encodeURIComponent(g)}`, icon[g], live.filter((s) => s.some((n) => icons[n].group === g)).length))];
-  const file = join(ROOT, 'index.html'), page = readFileSync(file, 'utf8');
-  const next = page.replace(/( *)(<!-- groups -->\n)[\s\S]*?( *<!-- \/groups -->)/, (_, pad, open, close) => pad + open + items.join('\n').split('\n').map((l) => pad + l + '\n').join('') + close);
-  if (!/<!-- groups -->/.test(page)) throw new Error('index.html: no groups part to fill');
-  writeFileSync(file, next);
+  for (const [path, all, label] of [['index.html', 'All Icons', (g) => g], ['ar/index.html', 'جميع الأيقونات', (g) => menu[g].ar]]) {
+    const items = [item(all, './', 'grid-view', live.length, true),
+      ...groups.map((g) => item(label(g), `?group=${encodeURIComponent(g)}`, menu[g].icon, live.filter((s) => s.some((n) => icons[n].group === g)).length))];
+    const file = join(ROOT, path), page = readFileSync(file, 'utf8');
+    const next = page.replace(/( *)(<!-- groups -->\n)[\s\S]*?( *<!-- \/groups -->)/, (_, pad, open, close) => pad + open + items.join('\n').split('\n').map((l) => pad + l + '\n').join('') + close);
+    if (!/<!-- groups -->/.test(page)) throw new Error(`${path}: no groups part to fill`);
+    writeFileSync(file, next);
+  }
 }
 
 // How far the middle of the drawing is from the middle of its 24px frame, in px of that frame.
@@ -166,6 +168,8 @@ ${[...renamed.map((n) => `- \`${n}\`, before: ${icons[n].was.map((w) => `\`${w}\
     writeFileSync(join(ROOT, f), text.replace(/<!-- release: changelog -->.*?<!-- \/release -->|[\d,]+ icons under [\d,]+ names/gs,
       (m) => m.startsWith('<') ? m : `${count(livePictures)} icons under ${count(liveNames)} names`));  // an old version keeps its own count
   }
+  const ar = join(ROOT, 'ar/index.html');  // worded so that the grammar holds for any number
+  writeFileSync(ar, readFileSync(ar, 'utf8').replace(/عدد الأيقونات [\d,]+ وعدد الأسماء [\d,]+/g, `عدد الأيقونات ${count(livePictures)} وعدد الأسماء ${count(liveNames)}`));
   console.log(`${names.length} names, ${pictures} pictures. Copies: ${extra(mixed)} under another word, ${extra(numbered)} under another number. ${slips.length} names adjusted, ${off.length} drawings off center. See GAPS.md`);
 }
 

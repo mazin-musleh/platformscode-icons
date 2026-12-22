@@ -1,10 +1,18 @@
 const PER_PAGE = 96, STYLES = ['stroke', 'solid'];
-const { icons } = await (await fetch('icons.json')).json();
+const ROOT = new URL('../', import.meta.url);  // the Arabic page is one folder down
+const TEXT = document.documentElement.lang === 'ar' ? {
+  range: (a, b, all) => `عرض ${a} إلى ${b} من أصل ${all}`, none: 'لا توجد نتائج', more: (n) => `أسماء أخرى: ${n}`,
+  svg: (look, name) => `تنزيل الأيقونة ${name} بالنمط ${look === 'stroke' ? 'الخطي' : 'الممتلئ'} بصيغة SVG`,
+} : {
+  range: (a, b, all) => `Icons ${a} to ${b} of ${all}`, none: '0 icons', more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
+  svg: (look, name) => `Download the ${look === 'stroke' ? 'line' : 'solid'} SVG of ${name}`,
+};
+const { icons } = await (await fetch(new URL('icons.json', ROOT))).json();
 const groups = Object.fromEntries(Object.entries(icons).filter(([, i]) => !i.retired).map(([n, i]) => [n, i.group]));
 const names = Object.keys(groups);
 // Icons that look the same share one tile. Each name still works in the font.
 const same = new Map();
-for (const set of (await (await fetch('same.json')).json()).sets) {
+for (const set of (await (await fetch(new URL('same.json', ROOT))).json()).sets) {
   const live = set.filter((n) => n in groups);
   for (const n of live) same.set(n, live);
 }
@@ -20,9 +28,9 @@ function tile(name) {
   button.type = 'button';
   button.className = 'nds-btn nds-subtle';
   button.dataset.icon = name;
-  button.innerHTML = `${markup(name, style)}<span class="nds-label">${name}</span>`;
+  button.innerHTML = `${markup(name, style)}<span class="nds-label" dir="ltr">${name}</span>`;
   const more = others(name).length;
-  if (more) button.insertAdjacentHTML('beforeend', `<span class="icon-same">+${more} ${more === 1 ? 'name' : 'names'}</span>`);
+  if (more) button.insertAdjacentHTML('beforeend', `<span class="icon-same">${TEXT.more(more)}</span>`);
   return button;
 }
 
@@ -33,8 +41,8 @@ function draw() {
     grid.removeAttribute('aria-busy');
   });
   count.textContent = shown.length
-    ? `Icons ${(start + 1).toLocaleString('en')} to ${(start + shown.length).toLocaleString('en')} of ${found.length.toLocaleString('en')}`
-    : '0 icons';
+    ? TEXT.range(...[start + 1, start + shown.length, found.length].map((n) => n.toLocaleString('en')))
+    : TEXT.none;
   // The address holds the search, so a shared link opens the same list.
   const url = new URL(location);
   for (const [key, value] of [['q', search.value.trim()], ['group', group], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
@@ -47,6 +55,7 @@ function draw() {
 const setPages = () => window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), page);
 
 function filter(first = 1) {
+  search.dir = search.value ? 'auto' : '';  // the names are English: 3-d-view must not turn into d-view-3
   const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
   const seen = new Set();  // one tile a picture, under the first name that matches
   found = names.filter((n) => (!group || groups[n] === group) && words.every((w) => n.includes(w) || icons[n].figma?.toLowerCase().includes(w)))
@@ -59,13 +68,13 @@ function filter(first = 1) {
 function show(name) {
   document.getElementById('icon-modal-title').textContent = name;
   document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}`;
-  document.getElementById('icon-modal-group').textContent = groups[name];
+  document.getElementById('icon-modal-group').textContent = label(linkOf(groups[name]));
   for (const look of STYLES) {
     modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}`;
     modal.querySelector(`[data-copy-html="${look}"]`).dataset.copy = markup(name, look);
     const svg = modal.querySelector(`[data-svg="${look}"]`);
-    svg.href = `src/svg/${name}-${look}.svg`;
-    svg.setAttribute('aria-label', `Download the ${look === 'stroke' ? 'line' : 'solid'} SVG of ${name}`);
+    svg.href = new URL(`src/svg/${name}-${look}.svg`, ROOT);
+    svg.setAttribute('aria-label', TEXT.svg(look, name));
   }
   const box = document.getElementById('icon-modal-names');
   box.hidden = !others(name).length;
@@ -73,22 +82,24 @@ function show(name) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'nds-chip nds-neutral nds-rounded';
-    chip.innerHTML = `<span class="nds-label">${n}</span>`;
+    chip.innerHTML = `<span class="nds-label" dir="ltr">${n}</span>`;
     chip.addEventListener('click', () => { show(n); modal.querySelector('.nds-modal-close').focus(); });
     return chip;
   }));
 }
 
 const groupOf = (link) => new URL(link.href).searchParams.get('group') || '';
+const linkOf = (name) => [...menu.querySelectorAll('a')].find((a) => groupOf(a) === name) || menu.querySelector('a');
+const label = (link) => link.querySelector('.nds-label').textContent;
 
 function pick(name) {
-  const links = [...menu.querySelectorAll('a')], link = links.find((a) => groupOf(a) === name) || links[0];
+  const link = linkOf(name);
   group = groupOf(link);
-  for (const a of links) {
+  for (const a of menu.querySelectorAll('a')) {
     if (a === link) a.parentElement.dataset.state = 'active';
     else if (a.parentElement.dataset.state === 'active') a.parentElement.removeAttribute('data-state');
   }
-  document.getElementById('icon-title').textContent = group || 'All Icons';
+  document.getElementById('icon-title').textContent = label(link);
 }
 
 const asked = new URLSearchParams(location.search);

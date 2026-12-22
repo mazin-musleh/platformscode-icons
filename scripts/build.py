@@ -32,6 +32,7 @@ from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSIONS = 5  # in the page's changelog; the full list is on GitHub
 MONTHS = 'January February March April May June July August September October November December'.split()
+MONTHS_AR = 'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split()
 SRC, DIST = os.path.join(ROOT, 'src', 'svg'), os.path.join(ROOT, 'dist')
 LOCK = os.path.join(ROOT, 'icons.json')
 LOOKS = ('stroke', 'solid')
@@ -236,18 +237,18 @@ def changelog(log):
     return '\n'.join(items)
 
 
-def long_date(iso):
+def long_date(iso, months=MONTHS):
     d = datetime.date.fromisoformat(iso)
-    return '<time datetime="%s">%d %s %d</time>' % (iso, d.day, MONTHS[d.month - 1], d.year)
+    return '<time datetime="%s">%d %s %d</time>' % (iso, d.day, months[d.month - 1], d.year)
 
 
 def stamp_page(version, exported):
-    """The version, the dates and the download links of the page, between its <!-- release: ... --> comments."""
+    """The version, the dates and the download links of both pages, between their <!-- release: ... --> comments."""
     number, _, beta = version.partition('-beta.')
     with open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8') as f:
         log = f.read()
     released = re.search(r'^## \[.+?\] - (\d{4}-\d\d-\d\d)$', log, re.M)[1]  # the newest dated section
-    parts = {
+    en = {
         'download': """<a class="nds-btn nds-primary" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
   <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
   <span class="nds-label">Download the font</span>
@@ -265,16 +266,31 @@ def stamp_page(version, exported):
         'updated': 'Last Modified Date: <time datetime="%s">%s</time>' % (released, '/'.join(released.split('-')[::-1])),
         'icons': '<p>This project builds the drawings into a web font, so a website can use any icon with one line of HTML. '
                  'The names and shapes follow the Figma file of %s, and each icon is checked against its drawing.</p>' % long_date(exported),
-        'changelog': changelog(log),
     }
-    path = os.path.join(ROOT, 'index.html')
+    ar = {name: translate(text) for name, text in en.items()}
+    ar['icons'] = ('<p>يحوّل هذا المشروع رسومات الأيقونات إلى خط ويب، ليصبح استخدام أي أيقونة في الموقع بسطر HTML واحد. '
+                   'وتطابق الأسماء والأشكال ملف Figma بتاريخ %s، وتخضع كل أيقونة لفحص يؤكد مطابقتها للرسم الأصلي.</p>' % long_date(exported, MONTHS_AR))
+    fill('index.html', {**en, 'changelog': changelog(log)})
+    fill('ar/index.html', ar)
+
+
+def translate(text):
+    """The buttons, tags and date of a release part in Arabic."""
+    for a, b in (('Download the font', 'تنزيل الخط'), ('Download all SVGs', 'تنزيل جميع ملفات SVG'), ('Last Modified Date', 'تاريخ آخر تعديل'),
+                 ('Test it before you use it on a live site. Class names can still change before version ', 'إصدار Beta، ينصح باختباره قبل استخدامه في موقع فعلي. وقد يتغير اسم الـ class لبعض الأيقونات قبل الإصدار ')):
+        text = text.replace(a, b)
+    return text
+
+
+def fill(file, parts):
+    path = os.path.join(ROOT, *file.split('/'))
     with open(path, encoding='utf-8', newline='') as f:
         page = f.read()
     for name, text in parts.items():
         page, n = re.subn(r'( *)(<!-- release: %s -->\n).*?( *<!-- /release -->)' % name,
                           lambda m: m[1] + m[2] + ''.join(m[1] + line + '\n' for line in text.split('\n')) + m[3], page, flags=re.S)
         if n != 1:
-            raise SystemExit('index.html: no "release: %s" part to fill.' % name)
+            raise SystemExit('%s: no "release: %s" part to fill.' % (file, name))
     with open(path, 'w', encoding='utf-8', newline='') as f:
         f.write(page)
 

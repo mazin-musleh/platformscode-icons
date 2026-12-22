@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Platforms Code Icons**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, `index.html`, searches the icons and copies their markup. No framework and no site build step.
+**Platforms Code Icons**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, in English (`index.html`) and Arabic (`ar/index.html`), searches the icons and copies their markup. No framework and no site build step.
 
 **DGA's Figma file, [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), is the only source of names and shapes.** Its page lists each update. The npm package `@platformscode/icons` is older: never take a name or a drawing from it.
 
@@ -68,8 +68,8 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `GAPS.md`, `same.json` | What to check in DGA's file, and the names that share one picture | Never: `gaps.mjs` writes them |
 | `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
 | `scripts/` | Export, update, build, verify | Yes |
-| `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
-| `site/groups.json` | The menu icon of each Figma group. `npm run gaps` stops on a new group with no icon | Yes |
+| `index.html`, `ar/index.html`, `site/site.css`, `site/site.js` | The preview page, in English and Arabic | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
+| `site/groups.json` | The menu icon and the Arabic name of each Figma group. `npm run gaps` stops on a new group with no entry | Yes |
 | `downloads/font/`, `downloads/svg/` | The README and LICENSE inside each zip: only what its user needs. No build steps | Yes |
 | `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
@@ -111,9 +111,12 @@ GitHub Pages serves the repo root of `main` at https://icons.ndsvanilla.dev/: a 
 
 It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
+- **Change both pages together**, `index.html` and `ar/index.html`: the same sections, ids and markup. Only the changelog is in English alone, and the Arabic page links to it.
+- Text that `site.js` writes is in its `TEXT`, in both languages. `build.py` writes the version parts of both pages, and `gaps.mjs` their menu and counts.
+- Icon and class names stay in English and left to right: give the element that shows one `dir="ltr"`.
 - **Never guess a component's markup.** Copy it from the component's page on ndsvanilla.dev. `site/site.css` holds only what NDS has no option for.
 - Use NDS tokens for color, space and type, so dark mode keeps working.
-- Check a change in light and dark, at desktop and phone width.
+- Check a change in both languages, in light and dark, at desktop and phone width.
 - Serve the folder over HTTP. The page fetches `icons.json`, so `file://` does not work.
 
 ## Releases

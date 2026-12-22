@@ -2,7 +2,7 @@
 
 The Platforms Code (كود المنصات) icon set as a web font and SVG files: 3,223 icons under 4,407 names, each in a line and a solid style.
 
-**Search and download: https://icons.ndsvanilla.dev/**
+**Search and download: https://icons.ndsvanilla.dev/** ([بالعربية](https://icons.ndsvanilla.dev/ar/))
 
 **This is a beta.** Test it before you use it on a live site: class names can still change before version 1.0.0.
 

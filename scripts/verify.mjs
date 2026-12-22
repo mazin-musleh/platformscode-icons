@@ -3,12 +3,12 @@
 //   ENGINE=webkit npm run verify    in Safari's engine, from Playwright's cache; ENGINE=firefox in the installed Firefox
 //   npm run verify            exits 1 on a missing or wrong drawing
 //   npm run verify -- 480     the full fonts only, at that size: a closer look at the edges
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { extname, join, normalize } from 'node:path';
+import { basename, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright-core';
 import { drawingsHash } from './gaps.mjs';
@@ -135,11 +135,12 @@ async function inFirefox() {
     };
     setTimeout(() => no(new Error('Firefox sent no result in 3 minutes')), 180000).unref();
   });
-  const child = spawn(exe, ['--headless', '--no-remote', '--profile', profile, base + '/frames'], { stdio: 'ignore' });
+  // Firefox can restart itself: it then drops --headless and gets a new process id. The variable stays, and the profile name finds it.
+  spawn(exe, ['--headless', '--no-remote', '--profile', profile, base + '/frames'], { stdio: 'ignore', env: { ...process.env, MOZ_HEADLESS: '1' } });
   try { await all; } finally {
-    const closed = new Promise((r) => child.once('exit', r));
-    child.kill();
-    await closed;
+    const id = basename(profile);
+    if (process.platform === 'win32') spawnSync('powershell', ['-NoProfile', '-Command', `Get-CimInstance Win32_Process -Filter "Name='firefox.exe'" | Where-Object { $_.CommandLine -like '*${id}*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`]);
+    else spawnSync('pkill', ['-f', id]);
     rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   }
   console.log(results[0].agent);

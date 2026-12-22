@@ -19,6 +19,8 @@ The scripts, the page, the CSS and the font build are under the [MIT License](LI
 
 You may use, change and share both, also in commercial work. When you share the font or the icons, keep the credit to DGA and the link to CC BY 4.0. The comment at the top of each CSS file has both.
 
+Brand logos, such as those in the Brands group, are trademarks of their owners. CC BY 4.0 does not cover trademarks: check the owner's rules before you use a logo.
+
 ## Use
 
 Each release has two downloads: the font, and all the SVG files. The SVG files are in a folder for each group, such as `saudi-culture/dallah-01-stroke.svg` and `saudi-culture/dallah-01-solid.svg`.

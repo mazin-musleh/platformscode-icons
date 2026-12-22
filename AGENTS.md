@@ -130,6 +130,7 @@ It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
 - The icons are by DGA, under CC BY 4.0, as shown on the file's Figma Community page (checked 2026-12-22). That license requires the credit, the license link and a note of the changes: never remove them. Check the license again at each Figma update.
 - The font build, the tools and the page are by Mazin Musleh, NDS Vanilla, under MIT. Keep both credits on the page, in the README, in the CSS banner and in the font's name table.
+- Keep the note that brand logos are trademarks of their owners: on the page, in the README files and in the LICENSE files. CC BY 4.0 does not cover trademarks.
 - Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. The brand uses the palm and swords mark, as the NDS Vanilla site does (owner, 2026-12-22). Never add the government digital stamp or the DGA logo.
 
 ## Writing and Comments

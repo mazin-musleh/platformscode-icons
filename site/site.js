@@ -49,7 +49,7 @@ const setPages = () => window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(fo
 function filter(first = 1) {
   const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
   const seen = new Set();  // one tile a picture, under the first name that matches
-  found = names.filter((n) => (!group || groups[n] === group) && words.every((w) => n.includes(w)))
+  found = names.filter((n) => (!group || groups[n] === group) && words.every((w) => n.includes(w) || icons[n].figma?.toLowerCase().includes(w)))
     .filter((n) => !seen.has(same.get(n)) && (!same.has(n) || seen.add(same.get(n))));
   page = Math.min(Math.max(1, first), Math.max(1, Math.ceil(found.length / PER_PAGE)));
   draw();

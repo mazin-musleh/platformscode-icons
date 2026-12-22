@@ -82,7 +82,8 @@ def compare(icons, old_svg, found):
     for n in new:
         code += 1
         icons[n] = {'code': code}
-        for i in icons.values():  # an old name that Figma gives to another icon now belongs to that icon
+    for n in [*renamed, *new]:  # an old name that Figma uses again now belongs to the icon that has it
+        for i in icons.values():
             if n in i.get('was', []):
                 i['was'].remove(n)
     for n, f in found.items():

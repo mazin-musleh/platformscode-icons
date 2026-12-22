@@ -37,6 +37,8 @@ Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0. Font by Mazi
 
 Keep the comment at the top of the CSS file: it holds both credits. See `LICENSE`.
 
+Brand logos, such as those in the Brands group, are trademarks of their owners. CC BY 4.0 does not cover trademarks: check the owner's rules before you use a logo.
+
 This is not an official DGA project.
 
 Changes, updates and issues: https://github.com/mazin-musleh/platformscode-icons

@@ -53,4 +53,12 @@ with tempfile.TemporaryDirectory() as root:
         else:
             raise AssertionError('must stop: %s' % bad)
     assert run(root, first)[1] == three, 'a stopped update changes nothing'
+
+with tempfile.TemporaryDirectory() as root:  # a renamed icon takes the old name of another, then its own back
+    run(root, [('home', 1, 'A'), ('mail', 2, 'B')], '--apply')
+    run(root, [('home', 1, 'A'), ('letter', 2, 'B')], '--apply')
+    _, icons = run(root, [('mail', 1, 'A'), ('letter', 2, 'B')], '--apply')
+    assert icons['mail']['was'] == ['home'] and 'was' not in icons['letter'], icons
+    _, icons = run(root, [('home', 1, 'A'), ('letter', 2, 'B')], '--apply')
+    assert icons['home']['was'] == ['mail'], icons
 print('update.py: all checks passed')

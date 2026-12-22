@@ -16,7 +16,7 @@
 .icon-preview { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); }
 .icon-preview > .pci { font-size: 96px; }
 #icon-modal-names { margin-block-start: var(--spacing-3xl); }
-#icon-modal-names .nds-chips { margin-block-start: var(--spacing-lg); }
+#icon-modal-names .nds-tags { margin-block-start: var(--spacing-lg); }
 /* In dark mode the tag's own fill on top of the active row leaves its number below AA contrast. */
 [data-theme~="dark"] #icon-groups [data-state~="active"] .nds-tag { background: transparent; }
 [data-theme~="dark"] #icon-groups [data-state~="active"] .nds-tag .nds-label { color: var(--text-oncolor-primary); }

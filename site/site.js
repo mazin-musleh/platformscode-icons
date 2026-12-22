@@ -78,14 +78,8 @@ function show(name) {
   }
   const box = document.getElementById('icon-modal-names');
   box.hidden = !others(name).length;
-  box.querySelector('.nds-chips').replaceChildren(...others(name).map((n) => {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'nds-chip nds-neutral nds-rounded';
-    chip.innerHTML = `<span class="nds-label" dir="ltr">${n}</span>`;
-    chip.addEventListener('click', () => { show(n); modal.querySelector('.nds-modal-close').focus(); });
-    return chip;
-  }));
+  // Info for sites that use one already, not a choice to make: tags, no buttons.
+  box.querySelector('.nds-tags').innerHTML = others(name).map((n) => `<span class="nds-tag nds-gray nds-sm"><span class="nds-label" dir="ltr">${n}</span></span>`).join('');
 }
 
 const asked = new URLSearchParams(location.search);

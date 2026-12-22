@@ -249,11 +249,11 @@ def stamp_page(version, exported):
         log = f.read()
     released = re.search(r'^## \[.+?\] - (\d{4}-\d\d-\d\d)$', log, re.M)[1]  # the newest dated section
     en = {
-        'download': """<a class="nds-btn nds-primary" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
+        'download': """<a class="nds-btn nds-primary nds-md" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
   <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
   <span class="nds-label">Download the font</span>
 </a>
-<a class="nds-btn nds-secondary-outline" data-no-external href="%s/releases/download/v%s/platformscode-icons-svg-v%s.zip">
+<a class="nds-btn nds-secondary-outline nds-md" data-no-external href="%s/releases/download/v%s/platformscode-icons-svg-v%s.zip">
   <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
   <span class="nds-label">Download all SVGs</span>
 </a>""" % (REPO, version, version, REPO, version, version),

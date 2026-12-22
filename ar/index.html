@@ -607,22 +607,11 @@
     <section class="nds-hero-section nds-sub">
       <div class="nds-section-wrapper">
         <div class="nds-section-head">
-          <div class="nds-section-action nds-wrap">
-            <!-- build.py writes the release parts -->
-            <!-- release: download -->
-            <a class="nds-btn nds-primary" data-no-external href="https://github.com/mazin-musleh/platformscode-icons/releases/download/v1.0.0-beta.1/platformscode-icons-font-v1.0.0-beta.1.zip">
-              <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
-              <span class="nds-label">تنزيل الخط</span>
-            </a>
-            <a class="nds-btn nds-secondary-outline" data-no-external href="https://github.com/mazin-musleh/platformscode-icons/releases/download/v1.0.0-beta.1/platformscode-icons-svg-v1.0.0-beta.1.zip">
-              <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
-              <span class="nds-label">تنزيل جميع ملفات SVG</span>
-            </a>
-            <!-- /release -->
+          <div class="nds-section-action">
             <div class="nds-share nds-dropmenu">
               <button class="nds-btn nds-secondary-outline nds-dropmenu-trigger" aria-label="مشاركة الصفحة" data-i18n-aria-label="share.share_page">
                 <i class="nds-icon nds-hgi-share-01" aria-hidden="true"></i>
-                <span class="nds-label" data-i18n="share.share_page">مشاركة الصفحة</span>
+                <span class="nds-label" data-hidden="sm sr" data-i18n="share.share_page">مشاركة الصفحة</span>
               </button>
               <div class="nds-dropmenu-menu" hidden>
                 <button class="nds-btn nds-subtle nds-dropmenu-item nds-share-x" type="button" aria-label="المشاركة على X" data-i18n-aria-label="share.share_on_x">
@@ -644,7 +633,7 @@
               </div>
             </div>
           </div>
-          <h1 class="nds-section-title">أيقونات كود المنصات</h1>
+          <h1 class="nds-section-title">خط أيقونات كود المنصات</h1>
           <div class="nds-section-meta">
             <div class="nds-section-tags">
             <!-- release: tags -->
@@ -659,13 +648,26 @@
           </div>
           <p class="nds-section-description">أيقونات كود المنصات الصادرة عن هيئة الحكومة الرقمية، في خط ويب جاهز للاستخدام وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات 3,223 وعدد الأسماء 4,407.</p>
         </div>
+        <div class="nds-section-action">
+          <!-- build.py writes the release parts -->
+          <!-- release: download -->
+          <a class="nds-btn nds-primary nds-md" data-no-external href="https://github.com/mazin-musleh/platformscode-icons/releases/download/v1.0.0-beta.1/platformscode-icons-font-v1.0.0-beta.1.zip">
+            <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+            <span class="nds-label">تنزيل الخط</span>
+          </a>
+          <a class="nds-btn nds-secondary-outline nds-md" data-no-external href="https://github.com/mazin-musleh/platformscode-icons/releases/download/v1.0.0-beta.1/platformscode-icons-svg-v1.0.0-beta.1.zip">
+            <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+            <span class="nds-label">تنزيل جميع ملفات SVG</span>
+          </a>
+          <!-- /release -->
+        </div>
       </div>
     </section>
         <section id="icons" class="nds-content-section">
           <div class="nds-section-wrapper">
             <div class="nds-section-head">
               <h2 class="nds-section-title" id="icon-title">جميع الأيقونات</h2>
-              <p class="nds-section-description">يمكن البحث عن الأيقونة باسمها الإنجليزي أو تصفح المجموعات. وعند اختيارها، يظهر خيارا نسخ كود HTML وتنزيل ملف SVG. وقد تحمل الأيقونة الواحدة أكثر من اسم، فتظهر مرة واحدة هنا، وتعمل بأي اسم من أسمائها.</p>
+              <p class="nds-section-description">ابحث عن الأيقونة باسمها الإنجليزي أو تصفّح المجموعات، ثم اضغط عليها لنسخ كود HTML أو تنزيل ملف SVG.</p>
             </div>
             <div class="nds-section-body">
               <div class="nds-toolbar">
@@ -857,8 +859,8 @@
         </div>
         </div>
         <div id="icon-modal-names" hidden>
-          <p>لهذه الأيقونة أسماء أخرى، ويمكن استخدام أي منها:</p>
-          <div class="nds-chips"></div>
+          <p>تعمل هذه الأيقونة أيضاً بالأسماء التالية:</p>
+          <div class="nds-tags"></div>
         </div>
       </div>
       <button type="button" class="nds-btn nds-subtle nds-md nds-show-more">

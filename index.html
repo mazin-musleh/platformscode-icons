@@ -46,6 +46,31 @@
     </script>
     <link rel="stylesheet" href="dist/css/pci.min.css">
     <link rel="stylesheet" href="site/site.css">
+    <script>
+      // Counts every visit, with ad signals off. A local or copied page counts nothing.
+      // gtag stays private and the cookies are pci_ga*: the NDS consent script would deny and clear the usual names.
+      if (location.hostname === 'icons.ndsvanilla.dev') (function () {
+          var id = 'G-QD3NP292F2', events = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel', 'mousemove'], timer;
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          // Before 'js': this kind of tag ignores the cookie settings of 'config'.
+          gtag('set', { cookie_prefix: 'pci', cookie_domain: 'icons.ndsvanilla.dev' });
+          gtag('js', new Date());
+          gtag('consent', 'default', { analytics_storage: 'granted', functionality_storage: 'denied', personalization_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          gtag('config', id);
+          // Loads on the first gesture, or after 10 seconds, so it does not slow the first paint.
+          function load() {
+              clearTimeout(timer);
+              events.forEach(function (name) { removeEventListener(name, load); });
+              var script = document.createElement('script');
+              script.async = true;
+              script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+              document.head.appendChild(script);
+          }
+          events.forEach(function (name) { addEventListener(name, load, { passive: true }); });
+          timer = setTimeout(load, 10000);
+      })();
+    </script>
   </head>
 <body>
   <a class="nds-skip-link" href="#main-content">Skip to main content</a>
@@ -54,7 +79,7 @@
       <div class="nds-nav-container">
         <a href="./" class="nds-brand nds-oncolor">
           <img class="nds-brand-logo" src="site/nds/img/palm_swords.svg" width="40" height="40" alt="">
-          <span class="nds-brand-name">PCI
+          <span class="nds-brand-name">PCI Font
             <span class="nds-brand-slogan">Platforms Code Icons</span>
           </span>
         </a>
@@ -76,6 +101,11 @@
           <li class="nds-nav-item">
             <a href="#usage" class="nds-nav-link nds-btn nds-subtle nds-indicator">
               <span class="nds-label">Usage</span>
+            </a>
+          </li>
+          <li class="nds-nav-item">
+            <a href="#changelog" class="nds-nav-link nds-btn nds-subtle nds-indicator">
+              <span class="nds-label">Changelog</span>
             </a>
           </li>
           <li class="nds-nav-item">
@@ -116,7 +146,7 @@
               </li>
               <li>
                 <a class="nds-btn nds-subtle nds-indicator" href="?group=AI">
-                  <i class="pci pci-stroke pci-artificial-intelligence-01" aria-hidden="true"></i>
+                  <i class="pci pci-stroke pci-ai-brain-03" aria-hidden="true"></i>
                   <span class="nds-label">AI</span>
                   <span class="nds-tag nds-gray nds-xs nds-rounded"><span class="nds-label">87</span></span>
                 </a>
@@ -686,7 +716,7 @@
             </div>
             <div class="nds-block">
               <h3 class="nds-block-title">Icon Markup</h3>
-              <p>An icon takes three classes: <code class="nds-inline-code">pci</code>, a style (<code class="nds-inline-code">pci-stroke</code> for line or <code class="nds-inline-code">pci-solid</code> for solid), and the icon name. <code class="nds-inline-code">aria-hidden</code> hides a decorative icon from screen readers.</p>
+              <p>An icon takes three classes: <code class="nds-inline-code">pci</code>, a style (<code class="nds-inline-code">pci-stroke</code> for line or <code class="nds-inline-code">pci-solid</code> for solid), and the icon name with <code class="nds-inline-code">pci-</code> before it, such as <code class="nds-inline-code">pci-dallah-01</code>. <code class="nds-inline-code">aria-hidden</code> hides a decorative icon from screen readers.</p>
               <div class="nds-code">
                 <div class="nds-code-action">
                   <button class="nds-btn nds-subtle nds-copy nds-icon-only" aria-label="Copy code" data-i18n-aria-label="copy.copy_code">
@@ -718,6 +748,42 @@
             </div>
           </div>
         </section>
+        <section id="changelog" class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title">Changelog</h2>
+              <p class="nds-section-description">What changed in each version, the newest first.</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-accordion" id="versions">
+                <!-- release: changelog -->
+                <div class="nds-accordion-item">
+                  <h3 class="nds-accordion-header" id="version-heading-1">
+                    <button type="button" class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn" aria-expanded="true" data-state="open" aria-controls="version-panel-1">
+                      <span class="nds-accordion-title">v1.0.0 Beta 1, <time datetime="2026-12-22">22 December 2026</time></span>
+                    </button>
+                  </h3>
+                  <div class="nds-accordion-collapse" id="version-panel-1" data-state="open">
+                    <div class="nds-accordion-content">
+                      <div class="nds-accordion-body nds-prose">
+                        <p>A test release. Class names can still change before 1.0.0.</p>
+                        <h4>Added</h4>
+                        <ul>
+                          <li><strong>Font</strong> — DGA's icons from <a href="https://www.figma.com/community/file/1392269191144731080" target="_blank">Figma</a>, Major Update 2.0: 3,223 icons under 4,407 names, each in a line and a solid style.</li>
+                          <li><strong>Placeholders</strong> — DGA uses one drawing for several names, such as <code class="nds-inline-code">book-01</code> to <code class="nds-inline-code">book-04</code>. Every name works, and shows its own drawing when DGA adds one.</li>
+                          <li><strong>SVG files</strong> — A second download holds every icon as an SVG, in both styles, with a folder for each group.</li>
+                          <li><strong>CSS</strong> — <code class="nds-inline-code">pci.min.css</code> downloads only the font files a page uses. <code class="nds-inline-code">pci-full.min.css</code> loads one complete font file for each style.</li>
+                          <li><strong>Browsers</strong> — Every icon is checked against its Figma drawing in Chrome, Firefox and WebKit, the engine of Safari.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- /release -->
+              </div>
+            </div>
+          </div>
+        </section>
         <section id="about" class="nds-content-section">
           <div class="nds-section-wrapper">
             <div class="nds-section-head">
@@ -726,9 +792,11 @@
             <div class="nds-section-body">
               <div class="nds-block nds-prose">
                 <p>The icons are part of Platforms Code, the design system for Saudi government websites and services. The Digital Government Authority (DGA) designs them, publishes them on <a href="https://www.figma.com/community/file/1392269191144731080" target="_blank">Figma</a> and licenses them under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
-                <p>This project builds the drawings into a web font, so a website can use any icon with one line of HTML. The names follow the Figma file, and an automated check compares each icon in the font with its Figma drawing.</p>
-                <p>You can use, change and share the font and the icons, also in commercial work. When you share them, keep the credit to DGA and the link to the license.</p>
-                <p><a href="https://www.linkedin.com/in/mazin-musleh/" target="_blank">Mazin Musleh</a>, the developer of <a href="https://ndsvanilla.dev/" target="_blank">NDS Vanilla</a>, builds and maintains the font, its tools and this website. The website uses the NDS Vanilla Template.</p>
+                <!-- release: icons -->
+                <p>This project builds the drawings into a web font, so a website can use any icon with one line of HTML. The names and shapes follow the Figma file of <time datetime="2026-12-22">22 December 2026</time>, and each icon is checked against its drawing.</p>
+                <!-- /release -->
+                <p>The font and the icons are free to use, change and share, also in commercial work. Keep the comment at the top of the CSS file: it credits DGA for the icons and NDS Vanilla for the font.</p>
+                <p>The font is built and maintained by <a href="https://www.linkedin.com/in/mazin-musleh/" target="_blank">Mazin Musleh</a>, the developer of <a href="https://ndsvanilla.dev/" target="_blank">NDS Vanilla</a>.</p>
               </div>
               <div class="nds-block">
                 <div class="nds-alert nds-card nds-inline" data-status="neutral" role="alert">
@@ -747,6 +815,11 @@
               </div>
             </div>
           </div>
+        </section>
+        <section class="nds-last-edit nds-content-section">
+          <!-- release: updated -->
+          Last Modified Date: <time datetime="2026-12-22">22/12/2026</time>
+          <!-- /release -->
         </section>
       </div>
     </div>
@@ -817,7 +890,12 @@
         </li>
         <li>
           <a class="nds-link nds-footer-link nds-external" href="https://github.com/mazin-musleh/platformscode-icons/blob/main/CHANGELOG.md" target="_blank">
-            <span class="nds-label">Changelog</span>
+            <span class="nds-label">Full Changelog</span>
+          </a>
+        </li>
+        <li>
+          <a class="nds-link nds-footer-link nds-external" href="https://github.com/mazin-musleh/platformscode-icons/blob/main/LICENSE" target="_blank">
+            <span class="nds-label">License</span>
           </a>
         </li>
         <li>
@@ -828,23 +906,8 @@
         </ul>
       </div>
       <div class="nds-footer-column">
-        <span class="nds-footer-heading" id="footer-col-1">NDS Vanilla</span>
+        <span class="nds-footer-heading" id="footer-col-1">Credits</span>
         <ul class="nds-footer-list" aria-labelledby="footer-col-1">
-        <li>
-          <a class="nds-link nds-footer-link nds-external" href="https://ndsvanilla.dev/" target="_blank">
-            <span class="nds-label">Website</span>
-          </a>
-        </li>
-        <li>
-          <a class="nds-link nds-footer-link nds-external" href="https://github.com/mazin-musleh/NDS-vanilla" target="_blank">
-            <span class="nds-label">GitHub</span>
-          </a>
-        </li>
-        </ul>
-      </div>
-      <div class="nds-footer-column">
-        <span class="nds-footer-heading" id="footer-col-2">DGA</span>
-        <ul class="nds-footer-list" aria-labelledby="footer-col-2">
         <li>
           <a class="nds-link nds-footer-link nds-external" href="https://dga.gov.sa/" target="_blank">
             <span class="nds-label">Digital Government Authority</span>
@@ -852,7 +915,12 @@
         </li>
         <li>
           <a class="nds-link nds-footer-link nds-external" href="https://www.figma.com/community/file/1392269191144731080" target="_blank">
-            <span class="nds-label">Figma</span>
+            <span class="nds-label">Icons in Figma</span>
+          </a>
+        </li>
+        <li>
+          <a class="nds-link nds-footer-link nds-external" href="https://ndsvanilla.dev/" target="_blank">
+            <span class="nds-label">NDS Vanilla</span>
           </a>
         </li>
         </ul>

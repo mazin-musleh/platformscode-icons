@@ -8,7 +8,9 @@ fonts), each with a .min.css beside it. The names and codes come from icons.json
 Run `npm run verify` after it: that compares every glyph with its SVG.
 """
 import base64
+import datetime
 import glob
+import html
 import io
 import json
 import os
@@ -27,6 +29,8 @@ from fontTools.svgLib.path import parse_path
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSIONS = 5  # in the page's changelog; the full list is on GitHub
+MONTHS = 'January February March April May June July August September October November December'.split()
 SRC, DIST = os.path.join(ROOT, 'src', 'svg'), os.path.join(ROOT, 'dist')
 LOCK = os.path.join(ROOT, 'icons.json')
 LOOKS = ('stroke', 'solid')
@@ -186,9 +190,56 @@ def write(name, css):
             f.write(text)
 
 
-def stamp_page(version):
-    """The version tags and the download links of the page, between its <!-- release: ... --> comments."""
+def inline(text):
+    """The Markdown that CHANGELOG.md uses in a line, as HTML."""
+    text = html.escape(text, quote=False)
+    text = re.sub(r'`(.+?)`', r'<code class="nds-inline-code">\1</code>', text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    return re.sub(r'\[(.+?)\]\((.+?)\)', lambda m: '<a href="%s" target="_blank">%s</a>'
+                  % (m[2] if '://' in m[2] else REPO + '/blob/main/' + m[2], m[1]), text)
+
+
+def changelog(log):
+    """The newest versions of CHANGELOG.md as accordion items, the first one open."""
+    items = []
+    for version, date, body in re.findall(r'^## \[(\d.*?)\] - (\S+)\n(.*?)(?=^## |\Z)', log, re.M | re.S)[:VERSIONS]:
+        rows, listed = [], False
+        for line in filter(None, map(str.strip, body.split('\n'))):
+            item = line.startswith('- ')
+            if item != listed:
+                rows.append('<ul>' if item else '</ul>')
+                listed = item
+            rows.append('  <li>%s</li>' % inline(line[2:]) if item else '<h4>%s</h4>' % inline(line[4:]) if line.startswith('### ') else '<p>%s</p>' % inline(line))
+        n, state = len(items) + 1, '' if items else ' data-state="open"'
+        items.append("""<div class="nds-accordion-item">
+  <h3 class="nds-accordion-header" id="version-heading-%d">
+    <button type="button" class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn" aria-expanded="%s"%s aria-controls="version-panel-%d">
+      <span class="nds-accordion-title">v%s, %s</span>
+    </button>
+  </h3>
+  <div class="nds-accordion-collapse" id="version-panel-%d"%s>
+    <div class="nds-accordion-content">
+      <div class="nds-accordion-body nds-prose">
+%s
+      </div>
+    </div>
+  </div>
+</div>""" % (n, 'false' if items else 'true', state, n, version.replace('-beta.', ' Beta '), long_date(date), n, state,
+             '\n'.join('        ' + r for r in rows + ['</ul>'] * listed)))
+    return '\n'.join(items)
+
+
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return '<time datetime="%s">%d %s %d</time>' % (iso, d.day, MONTHS[d.month - 1], d.year)
+
+
+def stamp_page(version, exported):
+    """The version, the dates and the download links of the page, between its <!-- release: ... --> comments."""
     number, _, beta = version.partition('-beta.')
+    with open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8') as f:
+        log = f.read()
+    released = re.search(r'^## \[.+?\] - (\d{4}-\d\d-\d\d)$', log, re.M)[1]  # the newest dated section
     parts = {
         'download': """<a class="nds-btn nds-primary" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
   <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
@@ -204,6 +255,10 @@ def stamp_page(version):
 <span class="nds-tag nds-yellow nds-sm nds-tooltip nds-term" data-tooltip-hover="500" data-tooltip-message="Test it before you use it on a live site. Class names can still change before version %s.">
   <span class="nds-label">Beta %s</span>
 </span>""" % (number, beta) if beta else ''),
+        'updated': 'Last Modified Date: <time datetime="%s">%s</time>' % (released, '/'.join(released.split('-')[::-1])),
+        'icons': '<p>This project builds the drawings into a web font, so a website can use any icon with one line of HTML. '
+                 'The names and shapes follow the Figma file of %s, and each icon is checked against its drawing.</p>' % long_date(exported),
+        'changelog': changelog(log),
     }
     path = os.path.join(ROOT, 'index.html')
     with open(path, encoding='utf-8', newline='') as f:
@@ -273,7 +328,7 @@ def main():
            'text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }\n')
     names = ''.join('%s { content: "\\%x"; }\n' % (', '.join('.pci-%s::before' % x for x in [n, *i.get('was', [])]), i['code'])
                     for n, i in sorted(icons.items()))
-    stamp_page(version)
+    stamp_page(version, exported)
     write('pci', top + sliced + names)
     write('pci-full', top + whole + names)
 

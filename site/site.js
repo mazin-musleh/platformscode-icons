@@ -37,7 +37,8 @@ function draw() {
   for (const [key, value] of [['q', search.value.trim()], ['group', group], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
     if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
   }
-  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  // Analytics wraps history.replaceState and counts each search as a page view; the prototype's own does not.
+  if (url.href !== location.href) History.prototype.replaceState.call(history, history.state, '', url);
 }
 
 const setPages = () => window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), page);

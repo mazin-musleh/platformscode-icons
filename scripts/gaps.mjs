@@ -163,7 +163,8 @@ ${[...renamed.map((n) => `- \`${n}\`, before: ${icons[n].was.map((w) => `\`${w}\
   const liveNames = names.filter((n) => !icons[n].retired).length, count = (n) => n.toLocaleString('en');
   for (const f of ['README.md', 'index.html']) {
     const text = readFileSync(join(ROOT, f), 'utf8');
-    writeFileSync(join(ROOT, f), text.replace(/[\d,]+ icons under [\d,]+ names/g, `${count(livePictures)} icons under ${count(liveNames)} names`));
+    writeFileSync(join(ROOT, f), text.replace(/<!-- release: changelog -->.*?<!-- \/release -->|[\d,]+ icons under [\d,]+ names/gs,
+      (m) => m.startsWith('<') ? m : `${count(livePictures)} icons under ${count(liveNames)} names`));  // an old version keeps its own count
   }
   console.log(`${names.length} names, ${pictures} pictures. Copies: ${extra(mixed)} under another word, ${extra(numbered)} under another number. ${slips.length} names adjusted, ${off.length} drawings off center. See GAPS.md`);
 }

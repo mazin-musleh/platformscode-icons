@@ -28,7 +28,10 @@ function tile(name) {
 
 function draw() {
   const start = (page - 1) * PER_PAGE, shown = found.slice(start, start + PER_PAGE);
-  grids.forEach((grid, i) => grid.replaceChildren(...(STYLES[i] === style ? shown.map(tile) : [])));
+  grids.forEach((grid, i) => {
+    grid.replaceChildren(...(STYLES[i] === style ? shown.map(tile) : []));
+    grid.removeAttribute('aria-busy');
+  });
   count.textContent = shown.length
     ? `Icons ${(start + 1).toLocaleString('en')} to ${(start + shown.length).toLocaleString('en')} of ${found.length.toLocaleString('en')}`
     : '0 icons';

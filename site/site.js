@@ -8,9 +8,9 @@ for (const set of (await (await fetch('same.json')).json()).sets) {
   const live = set.filter((n) => n in groups);
   for (const n of live) same.set(n, live);
 }
-const [pages, count, search, group, tabs, modal] = ['icon-pages', 'icon-count', 'icon-search', 'icon-group', 'icon-style', 'icon-modal'].map((id) => document.getElementById(id));
+const [pages, count, search, menu, tabs, modal] = ['icon-pages', 'icon-count', 'icon-search', 'icon-groups', 'icon-style', 'icon-modal'].map((id) => document.getElementById(id));
 const grids = document.querySelectorAll('.icon-grid');
-let found = names, page = 1, style = 'stroke';
+let found = names, page = 1, style = 'stroke', group = '';
 
 const markup = (name, look) => `<i class="pci pci-${look} pci-${name}" aria-hidden="true"></i>`;
 const others = (name) => (same.get(name) || []).filter((n) => n !== name);
@@ -34,7 +34,7 @@ function draw() {
     : '0 icons';
   // The address holds the search, so a shared link opens the same list.
   const url = new URL(location);
-  for (const [key, value] of [['q', search.value.trim()], ['group', group.value], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
+  for (const [key, value] of [['q', search.value.trim()], ['group', group], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
     if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
   }
   if (url.href !== location.href) history.replaceState(history.state, '', url);
@@ -45,7 +45,7 @@ const setPages = () => window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(fo
 function filter(first = 1) {
   const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
   const seen = new Set();  // one tile a picture, under the first name that matches
-  found = names.filter((n) => (!group.value || groups[n] === group.value) && words.every((w) => n.includes(w)))
+  found = names.filter((n) => (!group || groups[n] === group) && words.every((w) => n.includes(w)))
     .filter((n) => !seen.has(same.get(n)) && (!same.has(n) || seen.add(same.get(n))));
   page = Math.min(Math.max(1, first), Math.max(1, Math.ceil(found.length / PER_PAGE)));
   draw();
@@ -54,6 +54,7 @@ function filter(first = 1) {
 
 function show(name) {
   document.getElementById('icon-modal-title').textContent = name;
+  document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}`;
   document.getElementById('icon-modal-group').textContent = groups[name];
   for (const look of STYLES) {
     modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}`;
@@ -74,14 +75,34 @@ function show(name) {
   }));
 }
 
-group.append(...[...new Set(Object.values(groups))].sort().map((g) => new Option(g, g)));
+const groupOf = (link) => new URL(link.href).searchParams.get('group') || '';
+
+function pick(name) {
+  const links = [...menu.querySelectorAll('a')], link = links.find((a) => groupOf(a) === name) || links[0];
+  group = groupOf(link);
+  for (const a of links) {
+    if (a === link) a.parentElement.dataset.state = 'active';
+    else if (a.parentElement.dataset.state === 'active') a.parentElement.removeAttribute('data-state');
+  }
+  document.getElementById('icon-title').textContent = group || 'All Icons';
+}
+
 const asked = new URLSearchParams(location.search);
 search.value = asked.get('q') || '';
-group.value = asked.get('group') || '';
-if (group.selectedIndex < 0) group.value = '';
+pick(asked.get('group') || '');
 
 search.addEventListener('input', () => filter());
-group.addEventListener('change', () => filter());
+menu.addEventListener('click', (e) => {
+  const link = e.target.closest('a');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;  // a new tab opens the group's own address
+  e.preventDefault();
+  pick(groupOf(link));
+  filter();
+  const toggle = document.querySelector('.nds-sidemenu-toggle');
+  if (matchMedia('(max-width: 959px)').matches && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+  document.getElementById('icons').scrollIntoView();
+});
+document.getElementById('icon-groups-open').addEventListener('click', () => document.querySelector('.nds-sidemenu-toggle').click());
 tabs.addEventListener('nds:tabs:change', (e) => { style = STYLES[e.detail.tabIndex]; draw(); });
 grids.forEach((grid) => grid.addEventListener('click', (e) => {
   const name = e.target.closest('[data-icon]')?.dataset.icon;

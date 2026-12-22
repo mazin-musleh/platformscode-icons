@@ -1,6 +1,6 @@
 // Finds the gaps in DGA's set. Run it after each Figma update.
 //   npm run gaps      writes GAPS.md, the list to check, with one history row for each Figma export
-//                     and the counts in README.md and index.html, and same.json, the icons that look the same, so the preview page shows each picture once
+//                     the counts in README.md and index.html, and the side menu of the page, and same.json, the icons that look the same, so the preview page shows each picture once
 // Every name stays in the font: a copy is a placeholder until DGA draws it. verify fails when same.json is older than src/svg.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -68,6 +68,30 @@ async function main() {
   writeFileSync(join(ROOT, 'same.json'), `{\n"drawings": "${drawingsHash()}",\n"sets": [\n${shared.map((s) => JSON.stringify(s)).join(',\n')}\n]\n}\n`);
   const live = sets.filter((s) => s.some((i) => !icons[names[i]].retired)).length;  // what the page shows
   writeGaps(shared, sets.length, live, offCenter(pixels));
+  writeMenu(sets);
+}
+
+// The groups in the side menu of the page, each with the number of tiles it shows.
+function writeMenu(sets) {
+  const icon = JSON.parse(readFileSync(join(ROOT, 'site/groups.json'), 'utf8'));
+  const live = sets.map((s) => s.map((i) => names[i]).filter((n) => !icons[n].retired)).filter((s) => s.length);
+  const groups = [...new Set(live.flat().map((n) => icons[n].group))].sort();
+  const lost = groups.filter((g) => !icons[icon[g]]);
+  if (lost.length) throw new Error(`site/groups.json: pick an icon for ${lost.join(', ')}`);
+  const text = (t) => t.replace(/&/g, '&amp;');
+  const item = (label, href, name, count, active) => `<li${active ? ' data-state="active"' : ''}>
+  <a class="nds-btn nds-subtle nds-indicator" href="${href}">
+    <i class="pci pci-stroke pci-${name}" aria-hidden="true"></i>
+    <span class="nds-label">${text(label)}</span>
+    <span class="nds-tag nds-gray nds-xs nds-rounded"><span class="nds-label">${count.toLocaleString('en')}</span></span>
+  </a>
+</li>`;
+  const items = [item('All Icons', './', 'grid-view', live.length, true),
+    ...groups.map((g) => item(g, `?group=${encodeURIComponent(g)}`, icon[g], live.filter((s) => s.some((n) => icons[n].group === g)).length))];
+  const file = join(ROOT, 'index.html'), page = readFileSync(file, 'utf8');
+  const next = page.replace(/( *)(<!-- groups -->\n)[\s\S]*?( *<!-- \/groups -->)/, (_, pad, open, close) => pad + open + items.join('\n').split('\n').map((l) => pad + l + '\n').join('') + close);
+  if (!/<!-- groups -->/.test(page)) throw new Error('index.html: no groups part to fill');
+  writeFileSync(file, next);
 }
 
 // How far the middle of the drawing is from the middle of its 24px frame, in px of that frame.

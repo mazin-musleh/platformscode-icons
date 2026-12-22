@@ -68,7 +68,8 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `GAPS.md`, `same.json` | What to check in DGA's file, and the names that share one picture | Never: `gaps.mjs` writes them |
 | `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
 | `scripts/` | Export, update, build, verify | Yes |
-| `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes, but not between its `release` comments: `build.py` writes those |
+| `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
+| `site/groups.json` | The menu icon of each Figma group. `npm run gaps` stops on a new group with no icon | Yes |
 | `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
 

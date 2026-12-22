@@ -9,7 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 A test release. Class names can still change before 1.0.0.
 
 ### Added
-- **Font** — The 4,407 icons of the Platforms Code Figma file, exported 2026-12-22, each in a line and a solid style.
+- **Font** — DGA's [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080) Figma file, Major Update 2.0, exported 2026-12-22: 3,223 icons under 4,407 names, each in a line and a solid style.
+- **Placeholders** — DGA uses one drawing for several names, such as `book-01` to `book-04`. Every name works, and shows its own drawing when DGA adds one.
 - **CSS** — `pci.min.css` downloads only the font files a page uses. `pci-full.min.css` loads one complete font file for each style.
-- **Preview page** — Search by name, filter by group, and copy an icon's HTML.
-- **Tools** — Update from Figma with a before and after report, build, verify each icon against its Figma drawing, and pack a release.
+- **Browsers** — Every icon is checked against its Figma drawing in Chrome, Firefox and WebKit, the engine of Safari.
+- **Preview page** — Search by name, filter by group, and copy an icon's HTML. Icons that look the same share one tile.
+- **Gaps** — [GAPS.md](GAPS.md) lists what to check in the Figma set, with one history row for each export.
+- **Tools** — Update from Figma with a before and after report, build, verify, and pack a release zip that can be traced to its commit.

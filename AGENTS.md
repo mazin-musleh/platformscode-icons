@@ -4,7 +4,38 @@
 
 **Platforms Code Icons Font**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, `index.html`, searches the icons and copies their markup. No framework and no site build step.
 
-**DGA's Figma file is the only source of names and shapes.** The npm package `@platformscode/icons` is older: never take a name or a drawing from it.
+**DGA's Figma file, [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), is the only source of names and shapes.** Its page lists each update. The npm package `@platformscode/icons` is older: never take a name or a drawing from it.
+
+## Who Does What
+
+**The agent runs this repo. The owner asks for a result and decides.** Never hand the owner a command to run: run it, read the output, and report the result in plain words.
+
+The owner does only this:
+
+- says yes to each commit, push, tag and release, one at a time
+- makes the new copy of the Figma file, and gives its link
+- answers a choice that changes names, the license, the credits or the public page
+
+### "Check for updates"
+
+1. Open DGA's Community page, linked above, and read its Updates list and its license.
+2. Compare the newest date with `exported` in `icons.json`. Report: nothing new, or what changed.
+3. Stop and tell the owner if the license is no longer CC BY 4.0.
+
+### "Update from Figma"
+
+1. Ask the owner for a new copy of the file. An old copy never changes.
+2. Open it in the owner's Chrome on the ICONS page, and run `scripts/figma-export.js` there. It reads only, and takes about 3 minutes. The download needs the owner's yes. Move `pci-figma.json` to the repo root, where git ignores it.
+3. Run the report of `update.py`, and look at `changes.html` yourself. Tell the owner the new, renamed, reshaped and removed icons.
+4. After a yes: `update.py --apply`, `build.py`, `npm run gaps`, `npm run verify`, `npm run verify -- 480`, then `verify` with `ENGINE=webkit` and `ENGINE=firefox`. Fix a wrong drawing as Glyph Problems says.
+5. Compare the new History row in `GAPS.md` with the row before it, and report which gaps closed.
+6. Add the changes to `CHANGELOG.md`, check the page, and propose the commit.
+
+### "Release"
+
+1. Set the version, date its section in `CHANGELOG.md`, build, and propose the commit.
+2. Run `release.py`. Then ask for a yes before each command that it prints.
+3. After it is online, open the page and the release, download the zip, and run `release.py --trace` on it.
 
 ## Commands
 
@@ -13,9 +44,10 @@ python -m venv .venv                                        # once
 .venv/Scripts/python -m pip install -r requirements.txt     # once. On macOS and Linux: .venv/bin/python
 npm install                                                 # once
 
-python scripts/update.py pci-figma.json               # report what changed in Figma, and write changes.html
-python scripts/update.py pci-figma.json --apply       # write src/svg and icons.json
+python scripts/update.py pci-figma.json                     # report what changed in Figma, and write changes.html
+python scripts/update.py pci-figma.json --apply             # write src/svg and icons.json
 .venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json or build.py
+npm run gaps                                                # REQUIRED after a change to src/svg: writes GAPS.md and same.json
 npm run verify                                              # REQUIRED after every build: each glyph against its SVG. Needs Chrome
 ENGINE=webkit npm run verify                                # the same in Safari's engine. ENGINE=firefox: the installed Firefox. Run both before a release
 npm run verify -- 480                                       # the same at 480px, for the edges
@@ -31,9 +63,10 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 |---|---|---|
 | `src/svg/` | The Figma drawings, `{name}-{look}.svg` | Never: `update.py` writes it |
 | `icons.json` | Each icon's code, group, Figma node, old names (`was`) and `retired` | Never: `update.py` writes it |
+| `GAPS.md`, `same.json` | What to check in DGA's file, and the names that share one picture | Never: `gaps.mjs` writes them |
 | `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
 | `scripts/` | Export, update, build, verify | Yes |
-| `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes |
+| `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes, but not between its `release` comments: `build.py` writes those |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
 
 **Do not read into context:** `dist/`, `src/svg/`, `icons.json` or `site/nds/` as a whole. Search them, or read one icon.
@@ -46,7 +79,8 @@ Sites use the class names in their markup, and CSS files in caches hold the code
 - **Never change an icon's code, and never reuse one.**
 - **Never remove a class.** A renamed icon keeps its old name in `was`. An icon that Figma removed stays, as `retired`.
 - A class is the Figma name. It differs only when the Figma name is no safe class name, or is used twice: add it to `RENAME` or `BY_ID` in `update.py`, and to the table in `README.md`.
-- Do not fix an odd DGA drawing or merge icons that look the same. The font copies Figma.
+- Do not fix an odd DGA drawing. The font copies Figma.
+- **Keep every name, also when DGA gives several names one drawing.** A copy is a placeholder until DGA draws it. Only the preview page groups them, one tile a picture, from `same.json`.
 
 ## Glyph Problems
 
@@ -76,24 +110,25 @@ It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
 ## Releases
 
-- `package.json` holds the version. `build.py` writes it into the CSS, so build again after a version change.
+- `package.json` holds the version. `build.py` writes it into the CSS, and into the tags and the download link of the page, so build again after a version change.
 - **Never make the zip by hand.** `scripts/release.py` checks the release, then packs it from the commit with `git archive`, which stamps the commit in the zip.
 - The script never tags, pushes or publishes. It prints those commands: each needs its own yes from the owner.
 - Never move a tag or replace the zip of a published version. Release a new version.
 - A beta is `1.0.0-beta.1`, then `-beta.2`. A class name can still change in a beta, never after 1.0.0 without a major version.
 - Patch: a corrected drawing or a build fix. Minor: new icons, new names or new shapes from Figma. Major: anything that breaks a page that uses the font.
-- Each version has a section in `CHANGELOG.md`: one short line per change, in plain words.
+- `CHANGELOG.md` is for people who use the font. Add a line in the same commit as the change: one short line, in plain words. After a release, new lines go under `## [Unreleased]`, in Added, Changed or Fixed. List each renamed icon with its old name. Leave out changes to the tools or the rules that no user sees.
+- A bug that no release ever had gets no line.
 
 ## Credits and License
 
 - The icons are by DGA, under CC BY 4.0, as shown on the file's Figma Community page (checked 2026-12-22). That license requires the credit, the license link and a note of the changes: never remove them. Check the license again at each Figma update.
 - The font build, the tools and the page are by Mazin Musleh, NDS Vanilla, under MIT. Keep both credits on the page, in the README, in the CSS banner and in the font's name table.
-- Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. Never add the government digital stamp, the DGA logo or a state emblem to the page.
+- Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. The brand uses the palm and swords mark, as the NDS Vanilla site does (owner, 2026-12-22). Never add the government digital stamp or the DGA logo.
 
 ## Writing and Comments
 
 - Plain words, short sentences, active voice. No sales words. American spelling.
-- Count a number before you write it. The icon count is in `README.md` and `index.html`: update both when it changes.
+- Count a number before you write it. Say "N icons under N names": `npm run gaps` keeps that phrase right in `README.md` and `index.html`. In `CHANGELOG.md` it stays as it was at that release.
 - A code comment gives the reason in one line, never what the code does.
 
 ## Files You Create
@@ -104,4 +139,4 @@ Put temporary files in `tmp/`, which git ignores. Anything in it can be deleted 
 
 - Propose the commit message and wait for a clear yes before you commit. A yes to commit is not a yes to push, tag or release.
 - Keep the message short, and do not add `Co-Authored-By` lines.
-- Stage files by name. One Figma update is one commit: `src/svg`, `icons.json` and `dist` together.
+- Stage files by name. One Figma update is one commit: `src/svg`, `icons.json`, `same.json`, `GAPS.md` and `dist` together.

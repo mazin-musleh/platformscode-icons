@@ -3,3 +3,4 @@
 .icon-grid .nds-label { text-align: center; white-space: normal; }
 .nds-toolbar .icon-group { flex: 0 1 200px; width: 200px; }
 #usage .nds-code { margin-block-start: var(--spacing-lg); }
+.icon-same { color: var(--text-secondary-paragraph); font-size: var(--typo-text-xs-FS); font-weight: 400; }

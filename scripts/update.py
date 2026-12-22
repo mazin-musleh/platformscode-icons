@@ -40,7 +40,7 @@ def read_export(path):
             problems.append('%r (%s): no safe class name or look. Add it to RENAME.' % (i['name'], i['look']))
             continue
         section, part = i['group'].split(' / ', 1)  # a group on the page itself has no section
-        icon = found.setdefault(name, {'id': i['id'], 'group': part if 'ICONS' in section else section, 'svg': {}})
+        icon = found.setdefault(name, {'id': i['id'], 'figma': i['name'], 'group': part if 'ICONS' in section else section, 'svg': {}})
         look = look[1].lower()
         if look in icon['svg']:
             problems.append('%s: two icons have this name (%s and %s). Name one in BY_ID.' % (name, icon['id'], i['id']))
@@ -87,6 +87,9 @@ def compare(icons, old_svg, found):
                 i['was'].remove(n)
     for n, f in found.items():
         icons[n].update(id=f['id'], group=f['group'])
+        icons[n].pop('figma', None)
+        if f['figma'] != n:
+            icons[n]['figma'] = f['figma']  # the name as Figma spells it
         icons[n].pop('retired', None)
     for i in icons.values():
         if not i.get('was', True):

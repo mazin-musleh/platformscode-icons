@@ -31,6 +31,7 @@ SRC, DIST = os.path.join(ROOT, 'src', 'svg'), os.path.join(ROOT, 'dist')
 LOCK = os.path.join(ROOT, 'icons.json')
 LOOKS = ('stroke', 'solid')
 SIZE = 25
+REPO = 'https://github.com/mazin-musleh/platformscode-icons-font'
 EM = 1000  # ascent 1000, descent 0, as in the HGI font: same box, same alignment
 # Skia merges these wrong at 1x; verify.mjs finds such icons, and another scale fixes most. No one scale suits all.
 MERGE_AT = {'bookshelf-03-stroke': 5, 'bookshelf-03-solid': 5, 'parabola-02-stroke': 0.7}
@@ -185,6 +186,33 @@ def write(name, css):
             f.write(text)
 
 
+def stamp_page(version):
+    """The version tags and the download link of the page, between its <!-- release: ... --> comments."""
+    number, _, beta = version.partition('-beta.')
+    parts = {
+        'download': """<a class="nds-btn nds-primary" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
+  <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+  <span class="nds-label">Download the font</span>
+</a>""" % (REPO, version, version),
+        'tags': """<span class="nds-tag nds-blue nds-sm">
+  <span class="nds-label">v%s</span>
+</span>""" % number + ("""
+<span class="nds-tag nds-yellow nds-sm nds-tooltip nds-term" data-tooltip-hover="500" data-tooltip-message="Test it before you use it on a live site. Class names can still change before version %s.">
+  <span class="nds-label">Beta %s</span>
+</span>""" % (number, beta) if beta else ''),
+    }
+    path = os.path.join(ROOT, 'index.html')
+    with open(path, encoding='utf-8', newline='') as f:
+        page = f.read()
+    for name, text in parts.items():
+        page, n = re.subn(r'( *)(<!-- release: %s -->\n).*?( *<!-- /release -->)' % name,
+                          lambda m: m[1] + m[2] + ''.join(m[1] + line + '\n' for line in text.split('\n')) + m[3], page, flags=re.S)
+        if n != 1:
+            raise SystemExit('index.html: no "release: %s" part to fill.' % name)
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        f.write(page)
+
+
 def main():
     files = {look: {} for look in LOOKS}
     for f in sorted(glob.glob(os.path.join(SRC, '*.svg'))):
@@ -232,6 +260,7 @@ def main():
     top = ('/*!\n * Platforms Code Icons Font\n * Version: ' + version + '\n * Figma export: ' + exported + '\n'
            ' * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font\n'
            ' *        https://creativecommons.org/licenses/by/4.0/\n'
+           ' *        https://www.figma.com/community/file/1392269191144731080\n'
            ' * Font: Mazin Musleh, NDS Vanilla, MIT. Not an official DGA font\n'
            ' *       https://ndsvanilla.dev/\n'
            ' */\n'
@@ -240,6 +269,7 @@ def main():
            'text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }\n')
     names = ''.join('%s { content: "\\%x"; }\n' % (', '.join('.pci-%s::before' % x for x in [n, *i.get('was', [])]), i['code'])
                     for n, i in sorted(icons.items()))
+    stamp_page(version)
     write('pci', top + sliced + names)
     write('pci-full', top + whole + names)
 

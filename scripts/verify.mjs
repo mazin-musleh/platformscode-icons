@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, webkit } from 'playwright-core';
+import { drawingsHash } from './gaps.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const TYPE = { '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -52,6 +53,11 @@ for (const css of ['pci.css', 'pci.min.css', 'pci-full.css', 'pci-full.min.css']
   const wrong = Object.entries(icons).flatMap(([n, i]) => [n, ...(i.was || [])].filter((x) => classes.get(x) !== i.code));
   lost += wrong.length;
   console.log(`${css}: ${classes.size} names, ${wrong.length} wrong ${wrong.slice(0, 20).join(', ')}`);
+}
+
+if (JSON.parse(readFileSync(join(ROOT, 'same.json'), 'utf8')).drawings !== drawingsHash()) {
+  lost++;
+  console.log('same.json: older than src/svg. Run npm run gaps');
 }
 
 // Runs in the page.

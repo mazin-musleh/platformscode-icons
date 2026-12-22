@@ -2,6 +2,12 @@ const PER_PAGE = 96;
 const { icons } = await (await fetch('icons.json')).json();
 const groups = Object.fromEntries(Object.entries(icons).filter(([, i]) => !i.retired).map(([n, i]) => [n, i.group]));
 const names = Object.keys(groups);
+// Icons that look the same share one tile. Each name still works in the font.
+const same = new Map();
+for (const set of (await (await fetch('same.json')).json()).sets) {
+  const live = set.filter((n) => n in groups);
+  for (const n of live) same.set(n, live);
+}
 const [grid, pages, count, search, group, look] = ['icon-grid', 'icon-pages', 'icon-count', 'icon-search', 'icon-group', 'icon-look'].map((id) => document.getElementById(id));
 let found = names, page = 1, style = 'stroke';
 
@@ -15,6 +21,11 @@ function tile(name) {
   button.dataset.copy = icon;
   button.dataset.copyAnnounce = `${name} icon copied`;
   button.innerHTML = `${icon}<span class="nds-label">${name}</span>`;
+  const others = (same.get(name) || []).filter((n) => n !== name);
+  if (others.length) {
+    button.title = `Same picture: ${others.join(', ')}`;
+    button.insertAdjacentHTML('beforeend', `<span class="icon-same">+${others.length} ${others.length === 1 ? 'name' : 'names'}</span>`);
+  }
   return button;
 }
 
@@ -29,6 +40,8 @@ function draw() {
 function filter() {
   const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
   found = names.filter((n) => (!group.value || groups[n] === group.value) && words.every((w) => n.includes(w)));
+  const seen = new Set();  // one tile a picture, under the first name that matches
+  found = found.filter((n) => !seen.has(same.get(n)) && (!same.has(n) || seen.add(same.get(n))));
   page = 1;
   draw();
   window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), 1);

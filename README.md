@@ -1,6 +1,6 @@
 # Platforms Code Icons Font
 
-The 4,407 icons of Platforms Code (كود المنصات) as an icon font, in line and solid.
+The Platforms Code (كود المنصات) icon set as an icon font: 3,223 icons under 4,407 names, each in a line and a solid style.
 
 **This is a beta.** Test it before you use it on a live site: class names can still change before version 1.0.0.
 
@@ -9,7 +9,7 @@ The 4,407 icons of Platforms Code (كود المنصات) as an icon font, in li
 - **Icons:** the [Digital Government Authority (DGA)](https://dga.gov.sa/) of Saudi Arabia, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: this project builds the drawings into a font, sets their color to the text color, and adjusts the few names listed under Use.
 - **Font, build tools and site:** [Mazin Musleh](https://www.linkedin.com/in/mazin-musleh/), [NDS Vanilla](https://ndsvanilla.dev/).
 
-**This is not an official DGA project.** The source of the names and the shapes is DGA's Figma file "Icons - Platforms Code" ([figma.com/@sdga](https://www.figma.com/@sdga)), exported 2026-12-22. The npm package `@platformscode/icons` 0.0.11 is older.
+**This is not an official DGA project.** The source of the names and the shapes is DGA's Figma file [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), Major Update 2.0 of 25 October 2026, exported 2026-12-22. The npm package `@platformscode/icons` 0.0.11 is older.
 
 ## License
 
@@ -33,6 +33,8 @@ Size and color follow the text: set `font-size` and `color`.
 `pci.min.css` splits the font into files of 25 icons, and a page downloads only the files it needs. For one font file with every icon of a style, load `pci-full.min.css` instead, never both. Each has a readable copy without `.min`.
 
 Open `index.html` through a local server to search the icons and copy their markup. The page uses the NDS Vanilla Template 2.3.1: its files are in `site/nds/`, under their own `LICENSE`.
+
+There are more names than icons: DGA uses one drawing for several names, such as `book-01` to `book-04`. Every name works. A copy is a placeholder until DGA draws it, so your page then shows the new drawing with no change to your code. [GAPS.md](GAPS.md) lists them all.
 
 Names are the Figma names. Only these differ, because the Figma name is no safe class name or is used twice:
 
@@ -76,9 +78,9 @@ python scripts/release.py --trace platformscode-icons-font-v1.0.0.zip
 
 ## Update from Figma
 
-DGA's Figma file is the source. Nothing announces a change in it, so look at its Community page from time to time.
+DGA's Figma file is the source. Its [Community page](https://www.figma.com/community/file/1392269191144731080) lists each update with its date: look at it from time to time.
 
-1. Open the file on [figma.com/@sdga](https://www.figma.com/@sdga) and make a new copy. An old copy never changes.
+1. Open the [Community page](https://www.figma.com/community/file/1392269191144731080), check that the license is still CC BY 4.0, and make a new copy. An old copy never changes.
 2. In the copy, open the ICONS page. Paste `scripts/figma-export.js` in the browser console. It downloads `pci-figma.json` in about 3 minutes.
 3. See what changed. This step writes no icon:
 
@@ -92,6 +94,7 @@ DGA's Figma file is the source. Nothing announces a change in it, so look at its
    ```bash
    python scripts/update.py pci-figma.json --apply
    .venv/Scripts/python scripts/build.py
+   npm run gaps            # lists the copies and other gaps in GAPS.md
    npm run verify          # every icon at up to 192px
    npm run verify -- 480   # a closer look
    ```
@@ -101,6 +104,7 @@ DGA's Figma file is the source. Nothing announces a change in it, so look at its
 | New icon | Adds it with the next free code |
 | New shape | Replaces the drawing. The name and the code stay |
 | New name | Uses the new name. The old class keeps working |
+| A copy gets its own drawing | Replaces the drawing, and the preview page gives it its own tile |
 | Icon removed | Keeps it in the font with its last drawing, and takes it off the preview page |
 | A name used twice, or no safe class name | Stops, writes nothing, and names the icon to add to `RENAME` or `BY_ID` in `update.py` |
 

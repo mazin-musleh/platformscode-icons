@@ -31,7 +31,8 @@ It does not cover the icons. The icon drawings, in src/svg/ and as the shapes
 inside the font files, are the work of the Digital Government Authority (DGA) of
 Saudi Arabia, under the Creative Commons Attribution 4.0 International License
 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
-Source: the Figma Community file "Icons - Platforms Code", https://www.figma.com/@sdga
+Source: the Figma Community file "Icons - Platforms Code",
+https://www.figma.com/community/file/1392269191144731080
 Changes: the drawings are built into a font, their color is set to the text
 color, and a few names are adjusted (listed in README.md).
 This project is not affiliated with or endorsed by DGA.

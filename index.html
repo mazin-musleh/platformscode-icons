@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Platforms Code Icons Font | NDS Vanilla</title>
-    <meta name="description" content="The Platforms Code icon set of the Digital Government Authority (DGA) as a web font: 4,407 icons, each in a line and a solid style.">
+    <meta name="description" content="The Platforms Code icon set of the Digital Government Authority (DGA) as a web font: 3,223 icons under 4,407 names, each in a line and a solid style.">
     <style>
       html :where(header){display:contents}html :where(.nds-topbar){height:40px}html :where(.nds-main-nav){height:var(--nds-nav-height, 72px)}html .nds-swiper.nds-hero:not([data-nds-swiper-initialized],[data-swiper-preset]) .nds-swiper-slide:not(:first-child){display:none}html[data-theme~=dark] :where(.nds-main-nav .nds-brand.nds-oncolor :is(img,svg)){filter:brightness(0) invert(1)}:where(.nds-topbar>*,.nds-main-nav>*,.nds-hero-section .nds-section-action,.nds-hero-section .nds-hero-controls,.nds-content-layout,.nds-user-feedback-section,.nds-footer){visibility:hidden}html:not([data-nds-loaded]) main{overflow-x:clip}.nds-skip-link:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}:root{--nds-icons-opacity: 0}:is(.nds-hidden,[hidden]:not([hidden=until-found]),[data-state~=hidden],[data-filtered]){display:none !important}html{overflow-anchor:none}html{background-color:var(--background-body, #f9fafb)}html[data-theme~=dark]{background-color:var(--background-body, #111927)}:where(.nds-topbar){background-color:var(--background-topbar, #f3f4f6)}html[data-theme~=dark] :where(.nds-topbar){background-color:var(--background-topbar, #111927)}:where(.nds-main-nav){background-color:var(--background-nav, #fff)}html[data-theme~=dark] :where(.nds-main-nav){background-color:var(--background-nav, #1f2a37)}:where(.nds-hero-image-wrapper)::before{content:"";position:absolute;inset:0;background:color-mix(in srgb, var(--hero-overlay-color, var(--background-image-overlay, #092a1e)) calc(var(--hero-overlay-opacity, 0.7) * 100%), transparent);pointer-events:none}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:where(.nds-hero-section){position:relative;height:550px}:where(.nds-hero-section.nds-sub){height:auto;min-height:220px}:where(.nds-hero-image-wrapper){position:absolute;inset:0}:where(.nds-hero-image){width:100%;height:100%;object-fit:cover;display:block}:where(.nds-hero-video){position:absolute;inset:0;opacity:0}:where(.nds-hero-section :is(.nds-section-body,.nds-section-wrapper,.nds-breadcrumb-nav)){visibility:hidden}
     </style>
@@ -40,7 +40,8 @@
   <header>
     <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="Primary navigation" data-i18n-aria-label="main-nav.primary_navigation">
       <div class="nds-nav-container">
-        <a href="./" class="nds-brand">
+        <a href="./" class="nds-brand nds-oncolor">
+          <img class="nds-brand-logo" src="site/nds/img/palm_swords.svg" width="40" height="40" alt="">
           <span class="nds-brand-name">Platforms Code Icons Font
             <span class="nds-brand-slogan">By NDS Vanilla</span>
           </span>
@@ -87,8 +88,53 @@
     <section class="nds-hero-section nds-sub">
       <div class="nds-section-wrapper">
         <div class="nds-section-head">
+          <div class="nds-section-action nds-wrap">
+            <!-- build.py writes the release parts -->
+            <!-- release: download -->
+            <a class="nds-btn nds-primary" data-no-external href="https://github.com/mazin-musleh/platformscode-icons-font/releases/download/v1.0.0-beta.1/platformscode-icons-font-v1.0.0-beta.1.zip">
+              <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+              <span class="nds-label">Download the font</span>
+            </a>
+            <!-- /release -->
+            <div class="nds-share nds-dropmenu">
+              <button class="nds-btn nds-secondary-outline nds-dropmenu-trigger" aria-label="Share Page" data-i18n-aria-label="share.share_page">
+                <i class="nds-icon nds-hgi-share-01" aria-hidden="true"></i>
+                <span class="nds-label" data-i18n="share.share_page">Share Page</span>
+              </button>
+              <div class="nds-dropmenu-menu" hidden>
+                <button class="nds-btn nds-subtle nds-dropmenu-item nds-share-x" type="button" aria-label="Share on X" data-i18n-aria-label="share.share_on_x">
+                  <i class="nds-icon nds-hgi-new-twitter" aria-hidden="true"></i>
+                  <span class="nds-label">X</span>
+                </button>
+                <button class="nds-btn nds-subtle nds-dropmenu-item nds-share-linkedin" type="button" aria-label="Share on LinkedIn" data-i18n-aria-label="share.share_on_linkedin">
+                  <i class="nds-icon nds-hgi-linkedin-02" aria-hidden="true"></i>
+                  <span class="nds-label">LinkedIn</span>
+                </button>
+                <button class="nds-btn nds-subtle nds-dropmenu-item nds-share-whatsapp" type="button" aria-label="Share on WhatsApp" data-i18n-aria-label="share.share_on_whatsapp">
+                  <i class="nds-icon nds-hgi-whatsapp" aria-hidden="true"></i>
+                  <span class="nds-label">WhatsApp</span>
+                </button>
+                <button class="nds-btn nds-subtle nds-dropmenu-item nds-share-copy" type="button" aria-label="Copy Link" data-i18n-aria-label="share.copy_link" data-copy-label data-no-auto-close>
+                  <i class="nds-icon nds-hgi-link-04" aria-hidden="true"></i>
+                  <span class="nds-label" data-i18n="share.copy_link">Copy Link</span>
+                </button>
+              </div>
+            </div>
+          </div>
           <h1 class="nds-section-title">Platforms Code Icons Font</h1>
-          <p class="nds-section-description">The Platforms Code icon set of the Digital Government Authority (DGA) as a web font: 4,407 icons, each in a line and a solid style. This is a beta: class names can still change before version 1.0.0.</p>
+          <div class="nds-section-meta">
+            <div class="nds-section-tags">
+            <!-- release: tags -->
+            <span class="nds-tag nds-blue nds-sm">
+              <span class="nds-label">v1.0.0</span>
+            </span>
+            <span class="nds-tag nds-yellow nds-sm nds-tooltip nds-term" data-tooltip-hover="500" data-tooltip-message="Test it before you use it on a live site. Class names can still change before version 1.0.0.">
+              <span class="nds-label">Beta 1</span>
+            </span>
+            <!-- /release -->
+            </div>
+          </div>
+          <p class="nds-section-description">The Platforms Code icon set of the Digital Government Authority (DGA) as a web font: 3,223 icons under 4,407 names, each in a line and a solid style.</p>
         </div>
       </div>
     </section>
@@ -98,7 +144,7 @@
           <div class="nds-section-wrapper">
             <div class="nds-section-head">
               <h2 class="nds-section-title">Icons</h2>
-              <p class="nds-section-description">Search by name or filter by group, then select an icon to copy its HTML.</p>
+              <p class="nds-section-description">Search by name or filter by group, then select an icon to copy its HTML. Names that share one picture have one tile, and every name works in the font.</p>
             </div>
             <div class="nds-section-body">
               <div class="nds-toolbar">
@@ -141,7 +187,7 @@
                 </div>
               </div>
               <div class="nds-grid icon-grid nds-empty" id="icon-grid" data-empty-message="No icons match. Try another name or group." data-empty-icon="nds-icon nds-hgi-search-01"></div>
-              <nav class="nds-pagination" id="icon-pages" data-total-pages="46" aria-label="Pagination" data-i18n-aria-label="pagination.pagination" data-pagination-no-scroll></nav>
+              <nav class="nds-pagination" id="icon-pages" data-total-pages="34" aria-label="Pagination" data-i18n-aria-label="pagination.pagination" data-pagination-no-scroll></nav>
             </div>
           </div>
         </section>
@@ -203,11 +249,10 @@
           <div class="nds-section-wrapper">
             <div class="nds-section-head">
               <h2 class="nds-section-title">About The Project</h2>
-              <p class="nds-section-description">Where the icons come from, and who maintains the font.</p>
             </div>
             <div class="nds-section-body">
               <div class="nds-block nds-prose">
-                <p>The icons are part of Platforms Code, the design system for Saudi government websites and services. The Digital Government Authority (DGA) designs them, publishes them on <a href="https://www.figma.com/@sdga" target="_blank">Figma</a> and licenses them under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
+                <p>The icons are part of Platforms Code, the design system for Saudi government websites and services. The Digital Government Authority (DGA) designs them, publishes them on <a href="https://www.figma.com/community/file/1392269191144731080" target="_blank">Figma</a> and licenses them under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
                 <p>This project makes the same icons available as a web font. The names follow the Figma file, and an automated check compares each icon in the font with its Figma drawing.</p>
                 <p><a href="https://www.linkedin.com/in/mazin-musleh/" target="_blank">Mazin Musleh</a>, the developer of <a href="https://ndsvanilla.dev/" target="_blank">NDS Vanilla</a>, builds and maintains the font, its tools and this website. The website uses the NDS Vanilla Template.</p>
               </div>
@@ -258,7 +303,7 @@
           </a>
         </li>
         <li>
-          <a class="nds-link nds-footer-link nds-external" href="https://www.figma.com/@sdga" target="_blank">
+          <a class="nds-link nds-footer-link nds-external" href="https://www.figma.com/community/file/1392269191144731080" target="_blank">
             <span class="nds-label">Figma</span>
           </a>
         </li>

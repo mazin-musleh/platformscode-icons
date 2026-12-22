@@ -1,0 +1,94 @@
+# AGENTS.md
+
+## Project Overview
+
+**Platforms Code Icons Font**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, `index.html`, searches the icons and copies their markup. No framework and no site build step.
+
+**DGA's Figma file is the only source of names and shapes.** The npm package `@platformscode/icons` is older: never take a name or a drawing from it.
+
+## Commands
+
+```bash
+python -m venv .venv                                        # once
+.venv/Scripts/python -m pip install -r requirements.txt     # once. On macOS and Linux: .venv/bin/python
+npm install                                                 # once
+
+python scripts/update.py pci-figma.json               # report what changed in Figma, and write changes.html
+python scripts/update.py pci-figma.json --apply       # write src/svg and icons.json
+.venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json or build.py
+npm run verify                                              # REQUIRED after every build: each glyph against its SVG. Needs Chrome
+npm run verify -- 480                                       # the same at 480px, for the edges
+python scripts/test_update.py                               # REQUIRED after an edit to update.py
+```
+
+Done means `verify` prints `0 wrong` on every line. The Figma update steps are in `README.md`, Update from Figma.
+
+## Files
+
+| Path | What it is | Edit by hand |
+|---|---|---|
+| `src/svg/` | The Figma drawings, `{name}-{look}.svg` | Never: `update.py` writes it |
+| `icons.json` | Each icon's code, group, Figma node, old names (`was`) and `retired` | Never: `update.py` writes it |
+| `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
+| `scripts/` | Export, update, build, verify | Yes |
+| `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes |
+| `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
+
+**Do not read into context:** `dist/`, `src/svg/`, `icons.json` or `site/nds/` as a whole. Search them, or read one icon.
+
+## Names and Codes Are a Contract
+
+Sites use the class names in their markup, and CSS files in caches hold the codes.
+
+- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons Font", never "PCI" alone.
+- **Never change an icon's code, and never reuse one.**
+- **Never remove a class.** A renamed icon keeps its old name in `was`. An icon that Figma removed stays, as `retired`.
+- A class is the Figma name. It differs only when the Figma name is no safe class name, or is used twice: add it to `RENAME` or `BY_ID` in `update.py`, and to the table in `README.md`.
+- Do not fix an odd DGA drawing or merge icons that look the same. The font copies Figma.
+
+## Glyph Problems
+
+The Skia path library merges a few shapes wrong. `verify` names them.
+
+- Add the icon to `MERGE_AT` in `build.py` with another scale, such as 0.7 or 5. No one scale suits all icons, so do not change the scale for the whole set.
+- `SOLID` is for an icon with no real holes that fails at every scale.
+- **Never raise a limit in `verify.mjs` to make an icon pass.** Look at the glyph beside its SVG first.
+- `build.py` stops on an SVG feature it does not know. Add support for it: never skip the icon.
+
+## The Font
+
+- One font per look, each in slices of 25 icons (`SIZE`), plus one full file. A site loads one stylesheet: `pci.min.css` for the slices, where a page downloads only those it needs, or `pci-full.min.css` for the full files. `build.py` writes both, minified and readable, in one run: never minify by hand.
+- Both looks of an icon share one code. The look class, `pci-stroke` or `pci-solid`, picks the font.
+- The icon box is 1em square. The invisible `pci-blank` font in the CSS keeps it so: the icon fonts have no space, and without one the browser takes a text font's height. `verify` checks the box.
+- The em box is 1000 up and 0 down, as in the HGI font of NDS, so the icons align the same way.
+- The build has fixed dates and pinned packages: the same input gives the same bytes. An unexpected change in `dist/` is a finding.
+
+## The Preview Page
+
+It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
+
+- **Never guess a component's markup.** Copy it from the component's page on ndsvanilla.dev. `site/site.css` holds only what NDS has no option for.
+- Use NDS tokens for color, space and type, so dark mode keeps working.
+- Check a change in light and dark, at desktop and phone width.
+- Serve the folder over HTTP. The page fetches `icons.json`, so `file://` does not work.
+
+## Credits and License
+
+- The icons belong to DGA. The font, the tools and the page are by Mazin Musleh, NDS Vanilla, under MIT. Keep both credits on the page, in the README, in the CSS banner and in the font's name table.
+- Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. Never add the government digital stamp, the DGA logo or a state emblem to the page.
+
+## Writing and Comments
+
+- Plain words, short sentences, active voice. No sales words. American spelling.
+- Count a number before you write it. The icon count is in `README.md` and `index.html`: update both when it changes.
+- A code comment gives the reason in one line, never what the code does.
+
+## Files You Create
+
+Put temporary files in `tmp/`, which git ignores. Anything in it can be deleted at any time.
+
+## Git
+
+- Propose the commit message and wait for a clear yes before you commit. A yes to commit is not a yes to push, tag or release.
+- Keep the message short, and do not add `Co-Authored-By` lines.
+- Stage files by name. One Figma update is one commit: `src/svg`, `icons.json` and `dist` together.

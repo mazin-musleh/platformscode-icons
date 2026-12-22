@@ -1,0 +1,5 @@
+.icon-grid { --max-col: 6; --mid-col: 4; --min-col: 2; --gap: var(--spacing-lg); min-height: 480px; align-content: start; }
+.icon-grid .nds-btn { --btn-icon-size: 32px; --btn-width: 100%; --btn-height: auto; --btn-gap: var(--spacing-md); --btn-FS: var(--typo-text-xs-FS); flex-direction: column; white-space: normal; padding-block: var(--spacing-2xl); word-break: break-word; }
+.icon-grid .nds-label { text-align: center; white-space: normal; }
+.nds-toolbar .icon-group { flex: 0 1 200px; width: 200px; }
+#usage .nds-code { margin-block-start: var(--spacing-lg); }

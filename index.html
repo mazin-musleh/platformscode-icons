@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Platforms Code Icons Font | NDS Vanilla</title>
+    <meta name="description" content="The Platforms Code icon set of the Digital Government Authority (DGA) as a web font: 4,407 icons, each in a line and a solid style.">
+    <style>
+      html :where(header){display:contents}html :where(.nds-topbar){height:40px}html :where(.nds-main-nav){height:var(--nds-nav-height, 72px)}html .nds-swiper.nds-hero:not([data-nds-swiper-initialized],[data-swiper-preset]) .nds-swiper-slide:not(:first-child){display:none}html[data-theme~=dark] :where(.nds-main-nav .nds-brand.nds-oncolor :is(img,svg)){filter:brightness(0) invert(1)}:where(.nds-topbar>*,.nds-main-nav>*,.nds-hero-section .nds-section-action,.nds-hero-section .nds-hero-controls,.nds-content-layout,.nds-user-feedback-section,.nds-footer){visibility:hidden}html:not([data-nds-loaded]) main{overflow-x:clip}.nds-skip-link:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0}:root{--nds-icons-opacity: 0}:is(.nds-hidden,[hidden]:not([hidden=until-found]),[data-state~=hidden],[data-filtered]){display:none !important}html{overflow-anchor:none}html{background-color:var(--background-body, #f9fafb)}html[data-theme~=dark]{background-color:var(--background-body, #111927)}:where(.nds-topbar){background-color:var(--background-topbar, #f3f4f6)}html[data-theme~=dark] :where(.nds-topbar){background-color:var(--background-topbar, #111927)}:where(.nds-main-nav){background-color:var(--background-nav, #fff)}html[data-theme~=dark] :where(.nds-main-nav){background-color:var(--background-nav, #1f2a37)}:where(.nds-hero-image-wrapper)::before{content:"";position:absolute;inset:0;background:color-mix(in srgb, var(--hero-overlay-color, var(--background-image-overlay, #092a1e)) calc(var(--hero-overlay-opacity, 0.7) * 100%), transparent);pointer-events:none}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}:where(.nds-hero-section){position:relative;height:550px}:where(.nds-hero-section.nds-sub){height:auto;min-height:220px}:where(.nds-hero-image-wrapper){position:absolute;inset:0}:where(.nds-hero-image){width:100%;height:100%;object-fit:cover;display:block}:where(.nds-hero-video){position:absolute;inset:0;opacity:0}:where(.nds-hero-section :is(.nds-section-body,.nds-section-wrapper,.nds-breadcrumb-nav)){visibility:hidden}
+    </style>
+    <link rel="preload" href="site/nds/css/nds.critical.min.css?ver=2.3.1.fb487abf" as="style" fetchpriority="high" data-nds-defer>
+    <link rel="preload" href="site/nds/css/nds-main.min.css?ver=2.3.1.fb487abf" as="style" fetchpriority="low" data-nds-defer="main">
+    <link rel="icon" type="image/svg+xml" href="site/nds/img/favicon.svg" fetchpriority="low">
+    <script>
+      (function() {
+          var saved; try { saved = localStorage.getItem('nds-theme'); } catch (e) {}
+          if (saved) {
+              var root = document.documentElement;
+              var themes = ((root.getAttribute('data-theme') || '') + ' ' + saved).split(/\s+/)
+                  .filter(function (theme, i, all) { return theme && all.indexOf(theme) === i; });
+              root.setAttribute('data-theme', themes.join(' '));
+          }
+      })();
+      (function () {
+          // The side menu rail's stored fold, so the first paint is already folded.
+          var fold; try { fold = localStorage.getItem('nds-sidemenu-collapsed'); } catch (e) {}
+          if (fold) document.documentElement.setAttribute('data-nds-sidemenu-fold', fold);
+      })();
+      (function () {
+          document.querySelectorAll('link[rel="preload"][data-nds-defer]').forEach(function (preload) {
+              preload.rel = 'stylesheet';
+          });
+      })();
+    </script>
+    <link rel="stylesheet" href="dist/css/pci.min.css">
+    <link rel="stylesheet" href="site/site.css">
+  </head>
+<body>
+  <a class="nds-skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav class="nds-main-nav nds-content-wrapper" id="nds-main-nav" aria-label="Primary navigation" data-i18n-aria-label="main-nav.primary_navigation">
+      <div class="nds-nav-container">
+        <a href="./" class="nds-brand">
+          <span class="nds-brand-name">Platforms Code Icons Font
+            <span class="nds-brand-slogan">By NDS Vanilla</span>
+          </span>
+        </a>
+        <ul class="nds-nav-minimal" hidden>
+          <li class="nds-nav-toggler nds-nav-item">
+            <button type="button" class="nds-nav-link nds-btn nds-subtle nds-indicator" aria-label="Toggle navigation menu" data-i18n-aria-label="main-nav.toggle_menu" aria-expanded="false" aria-controls="nds-nav-collapse">
+              <i class="nds-icon nds-hgi-menu-01" aria-hidden="true"></i>
+            </button>
+          </li>
+        </ul>
+        <div class="nds-nav-collapse" id="nds-nav-collapse" hidden>
+          <div class="nds-nav-collapse-content">
+            <ul class="nds-nav-primary">
+          <li class="nds-nav-item">
+            <a href="#icons" class="nds-nav-link nds-btn nds-subtle nds-indicator">
+              <span class="nds-label">Icons</span>
+            </a>
+          </li>
+          <li class="nds-nav-item">
+            <a href="#usage" class="nds-nav-link nds-btn nds-subtle nds-indicator">
+              <span class="nds-label">Usage</span>
+            </a>
+          </li>
+          <li class="nds-nav-item">
+            <a href="#about" class="nds-nav-link nds-btn nds-subtle nds-indicator">
+              <span class="nds-label">About</span>
+            </a>
+          </li>
+            </ul>
+            <ul class="nds-nav-actions">
+              <li class="nds-nav-item nds-icon-only nds-pinned">
+                <button type="button" class="nds-nav-link nds-btn nds-subtle nds-indicator nds-tooltip" data-tooltip-hover="500" data-theme-toggle title="Toggle dark mode" data-i18n-title="topbar.toggle_dark_mode" aria-label="Toggle dark mode" data-i18n-aria-label="topbar.toggle_dark_mode">
+                  <i class="nds-icon nds-hgi-moon-02" aria-hidden="true"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="nds-hero-section nds-sub">
+      <div class="nds-section-wrapper">
+        <div class="nds-section-head">
+          <h1 class="nds-section-title">Platforms Code Icons Font</h1>
+          <p class="nds-section-description">The Platforms Code icon set of the Digital Government Authority (DGA) as a web font: 4,407 icons, each in a line and a solid style.</p>
+        </div>
+      </div>
+    </section>
+    <div class="nds-content-layout">
+      <div class="nds-content" id="main-content">
+        <section id="icons" class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title">Icons</h2>
+              <p class="nds-section-description">Search by name or filter by group, then select an icon to copy its HTML.</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-toolbar">
+                <div class="nds-toolbar-row">
+                  <div class="nds-form-container nds-search-box">
+                    <div class="nds-search-content">
+                      <div class="nds-form-control">
+                        <i class="nds-icon nds-hgi-search-01" aria-hidden="true"></i>
+                        <input type="text" id="icon-search" class="nds-search-input" placeholder="Search by name..." aria-label="Search icons" autocomplete="off">
+                        <div class="nds-form-action">
+                          <button class="nds-btn nds-subtle nds-clear nds-icon-only" type="button" hidden aria-label="Clear search" data-i18n-aria-label="form.clear_search">
+                            <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="nds-toolbar-row">
+                  <div class="nds-toolbar-start">
+                    <span class="nds-toolbar-text" id="icon-count" role="status"></span>
+                  </div>
+                  <div class="nds-toolbar-end">
+                    <div class="nds-form-container nds-select icon-group">
+                      <div class="nds-form-control">
+                        <select id="icon-group" class="nds-input" aria-label="Icon group">
+                          <option value="">All groups</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="nds-btn-group" id="icon-look" role="group" aria-label="Icon style">
+                      <button type="button" class="nds-btn nds-secondary-outline" value="stroke" data-state="selected" aria-pressed="true">
+                        <span class="nds-label">Line</span>
+                      </button>
+                      <button type="button" class="nds-btn nds-secondary-outline" value="solid" aria-pressed="false">
+                        <span class="nds-label">Solid</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="nds-grid icon-grid nds-empty" id="icon-grid" data-empty-message="No icons match. Try another name or group." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+              <nav class="nds-pagination" id="icon-pages" data-total-pages="46" aria-label="Pagination" data-i18n-aria-label="pagination.pagination" data-pagination-no-scroll></nav>
+            </div>
+          </div>
+        </section>
+        <section id="usage" class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title">Usage</h2>
+              <p class="nds-section-description">Link one stylesheet, then add an icon anywhere in the page.</p>
+            </div>
+            <div class="nds-section-body">
+            <div class="nds-block">
+              <h3 class="nds-block-title">Stylesheet</h3>
+              <p>Copy the <code class="nds-inline-code">dist</code> folder into your project, and link the stylesheet in the head of the page.</p>
+              <div class="nds-code">
+                <div class="nds-code-action">
+                  <button class="nds-btn nds-subtle nds-copy nds-icon-only" aria-label="Copy code" data-i18n-aria-label="copy.copy_code">
+                    <i class="nds-icon nds-hgi-copy-01"></i>
+                  </button>
+                </div>
+                <code class="lang-html">
+&lt;link rel="stylesheet" href="dist/css/pci.min.css"&gt;</code>
+              </div>
+            </div>
+            <div class="nds-block">
+              <h3 class="nds-block-title">Icon Markup</h3>
+              <p>An icon takes three classes: <code class="nds-inline-code">pci</code>, a style (<code class="nds-inline-code">pci-stroke</code> for line or <code class="nds-inline-code">pci-solid</code> for solid), and the icon name. <code class="nds-inline-code">aria-hidden</code> hides a decorative icon from screen readers.</p>
+              <div class="nds-code">
+                <div class="nds-code-action">
+                  <button class="nds-btn nds-subtle nds-copy nds-icon-only" aria-label="Copy code" data-i18n-aria-label="copy.copy_code">
+                    <i class="nds-icon nds-hgi-copy-01"></i>
+                  </button>
+                </div>
+                <code class="lang-html">
+&lt;i class="pci pci-stroke pci-dallah-01" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pci pci-solid pci-dallah-01" aria-hidden="true"&gt;&lt;/i&gt;</code>
+              </div>
+            </div>
+            <div class="nds-block">
+              <h3 class="nds-block-title">Size and Color</h3>
+              <p>An icon takes the size and color of the text around it. To change them, set <code class="nds-inline-code">font-size</code> and <code class="nds-inline-code">color</code>.</p>
+              <div class="nds-code">
+                <div class="nds-code-action">
+                  <button class="nds-btn nds-subtle nds-copy nds-icon-only" aria-label="Copy code" data-i18n-aria-label="copy.copy_code">
+                    <i class="nds-icon nds-hgi-copy-01"></i>
+                  </button>
+                </div>
+                <code class="lang-html">
+&lt;i class="pci pci-solid pci-dallah-01" style="font-size: 32px; color: teal;" aria-hidden="true"&gt;&lt;/i&gt;</code>
+              </div>
+            </div>
+            <div class="nds-block">
+              <h3 class="nds-block-title">Font Files</h3>
+              <p>The font is split into files of 25 icons, and the browser downloads only the files a page uses. To load one complete font file for each style instead, link <code class="nds-inline-code">pci-full.min.css</code>.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+        <section id="about" class="nds-content-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-head">
+              <h2 class="nds-section-title">About The Project</h2>
+              <p class="nds-section-description">Where the icons come from, and who maintains the font.</p>
+            </div>
+            <div class="nds-section-body">
+              <div class="nds-block nds-prose">
+                <p>The icons are part of Platforms Code, the design system for Saudi government websites and services. The Digital Government Authority (DGA) designs them, publishes them on <a href="https://www.figma.com/@sdga" target="_blank">Figma</a>, and holds all rights to them.</p>
+                <p>This project makes the same icons available as a web font. The names follow the Figma file, and an automated check compares each icon in the font with its Figma drawing.</p>
+                <p><a href="https://www.linkedin.com/in/mazin-musleh/" target="_blank">Mazin Musleh</a>, the developer of <a href="https://ndsvanilla.dev/" target="_blank">NDS Vanilla</a>, builds and maintains the font, its tools and this website. The website uses the NDS Vanilla Template.</p>
+              </div>
+              <div class="nds-block">
+                <div class="nds-alert nds-card nds-inline" data-status="neutral" role="alert">
+                  <span class="nds-feedback nds-alert-icon">
+                    <span class="nds-feedback-icon">
+                      <i class="nds-icon" aria-hidden="true"></i>
+                    </span>
+                  </span>
+                  <div class="nds-alert-content">
+                    <div class="nds-alert-text">
+                      <span class="nds-alert-title">Disclaimer</span>
+                      <p class="nds-alert-description">This is an independent community font of the Platforms Code icons (<bdi lang="ar">كود المنصات</bdi>), not affiliated with, endorsed by, or maintained by the Digital Government Authority (DGA) or the Government of Saudi Arabia.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="nds-footer nds-content-wrapper" data-theme="dark oncolor primary" role="contentinfo" aria-label="Site Footer" data-i18n-aria-label="footer.site_footer">
+    <nav class="nds-footer-content" aria-label="Footer navigation" data-i18n-aria-label="footer.footer_navigation">
+      <div class="nds-footer-column">
+        <span class="nds-footer-heading" id="footer-col-1">NDS Vanilla</span>
+        <ul class="nds-footer-list" aria-labelledby="footer-col-1">
+        <li>
+          <a class="nds-link nds-footer-link nds-external" href="https://ndsvanilla.dev/" target="_blank">
+            <span class="nds-label">Website</span>
+          </a>
+        </li>
+        <li>
+          <a class="nds-link nds-footer-link nds-external" href="https://github.com/mazin-musleh/NDS-vanilla" target="_blank">
+            <span class="nds-label">GitHub</span>
+          </a>
+        </li>
+        </ul>
+      </div>
+      <div class="nds-footer-column">
+        <span class="nds-footer-heading" id="footer-col-2">DGA</span>
+        <ul class="nds-footer-list" aria-labelledby="footer-col-2">
+        <li>
+          <a class="nds-link nds-footer-link nds-external" href="https://dga.gov.sa/" target="_blank">
+            <span class="nds-label">Digital Government Authority</span>
+          </a>
+        </li>
+        <li>
+          <a class="nds-link nds-footer-link nds-external" href="https://www.figma.com/@sdga" target="_blank">
+            <span class="nds-label">Figma</span>
+          </a>
+        </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="nds-footer-bottom">
+      <div class="nds-footer-meta">
+        <div class="nds-footer-legal">
+          <div class="nds-footer-copyright">
+            <span>Icons by the Digital Government Authority. Font and website by <a class="nds-link nds-underline" href="https://www.linkedin.com/in/mazin-musleh/" target="_blank"><span class="nds-label">Mazin Musleh</span></a>, NDS Vanilla.</span>
+          </div>
+          <div class="nds-footer-policy">
+            <button type="button" class="nds-link" data-cookies-toggle>
+              <span class="nds-label">Cookie settings</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+    <button class="nds-btn nds-primary nds-circle nds-icon-only nds-fab nds-accessibility-toggle"
+        type="button"
+        aria-label="Accessibility settings"
+        data-i18n-aria-label="accessibility.panel_label"
+        aria-expanded="false"
+        data-fab-side="auto"
+        data-panel-side="end"
+        data-panel-toggle="nds-accessibility-panel"
+        data-accessibility-toggle
+        hidden>
+      <i class="nds-icon nds-hgi-accessibility" aria-hidden="true"></i>
+    </button>
+    <script defer src="site/nds/js/nds-main.min.js?ver=2.3.1.fb487abf"></script>
+    <script type="module" src="site/site.js"></script>
+</body>
+</html>

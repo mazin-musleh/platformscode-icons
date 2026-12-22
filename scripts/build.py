@@ -1,0 +1,242 @@
+"""Build the Platforms Code icon fonts and CSS from src/svg.
+
+    python scripts/build.py
+
+Writes dist/fonts/pci-{stroke,solid}.woff2 (full), dist/fonts/{stroke,solid}/N.woff2 (SIZE
+icons each), dist/css/pci.css (loads the slices a page needs) and dist/css/pci-full.css (loads the full
+fonts), each with a .min.css beside it. The names and codes come from icons.json, which update.py writes.
+Run `npm run verify` after it: that compares every glyph with its SVG.
+"""
+import base64
+import glob
+import io
+import json
+import os
+import re
+import shutil
+import xml.etree.ElementTree as ET
+from multiprocessing import Pool
+
+import pathops
+from fontTools.fontBuilder import FontBuilder
+from fontTools.misc.psCharStrings import T2CharString
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.svgLib.path import parse_path
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC, DIST = os.path.join(ROOT, 'src', 'svg'), os.path.join(ROOT, 'dist')
+LOCK = os.path.join(ROOT, 'icons.json')
+LOOKS = ('stroke', 'solid')
+SIZE = 25
+EM = 1000  # ascent 1000, descent 0, as in the HGI font: same box, same alignment
+# Skia merges these wrong at 1x; verify.mjs finds such icons, and another scale fixes most. No one scale suits all.
+MERGE_AT = {'bookshelf-03-stroke': 5, 'bookshelf-03-solid': 5, 'parabola-02-stroke': 0.7}
+SOLID = {'angle-01-solid'}  # wrong at every scale; it has no real holes, so only its outer edge is kept
+CAP = {'butt': pathops.LineCap.BUTT_CAP, 'round': pathops.LineCap.ROUND_CAP, 'square': pathops.LineCap.SQUARE_CAP}
+JOIN = {'miter': pathops.LineJoin.MITER_JOIN, 'round': pathops.LineJoin.ROUND_JOIN, 'bevel': pathops.LineJoin.BEVEL_JOIN}
+KNOWN = {'svg', 'g', 'path', 'defs', 'clipPath', 'mask', 'use', 'rect'}
+
+
+def union(paths):
+    out = pathops.Path()
+    pathops.union([p for p in paths], out.getPen())
+    return out
+
+
+def outline(file):
+    """One SVG -> one filled path in font units, holes wound for the nonzero rule."""
+    icon = os.path.basename(file)[:-4]
+    scale = MERGE_AT.get(icon, 1)
+    root = ET.parse(file).getroot()
+    x, y, w, h = map(float, root.get('viewBox').split())
+    k = EM * scale / max(w, h)  # a non-square viewBox is centred, as an <svg> does
+    em = EM * scale
+    to_em = (k, 0, 0, -k, (em - w * k) / 2 - x * k, em - (em - h * k) / 2 + y * k)
+    ids = {e.get('id'): e for e in root.iter() if e.get('id')}
+
+    def shapes(el, style, region=False, at=(0, 0)):
+        tag = el.tag.split('}')[-1]
+        move = re.fullmatch(r'translate\((\S+) (\S+)\)', el.get('transform', 'translate(0 0)'))
+        if tag not in KNOWN or not move or el.get('style'):
+            raise ValueError('%s: <%s> or its attributes are not supported' % (file, tag))
+        at = (at[0] + float(move[1]), at[1] + float(move[2]))
+        style = {**style, **{a: v for a, v in el.attrib.items() if a not in ('d', 'id', 'clip-path', 'mask')}}
+        found = []
+        if tag == 'use':
+            found = shapes(ids[el.get('{http://www.w3.org/1999/xlink}href')[1:]], style, region, at)
+        if tag in ('path', 'rect'):
+            d = el.get('d') or 'M%s %sh%sv%sh-%sz' % (el.get('x', 0), el.get('y', 0), el.get('width'), el.get('height'), el.get('width'))
+            def raw(even):
+                p = pathops.Path(fillType=pathops.FillType.EVEN_ODD if even else pathops.FillType.WINDING)
+                parse_path(d, TransformPen(TransformPen(p.getPen(), to_em), (1, 0, 0, 1, *at)))
+                return p
+            if region or style.get('fill') != 'none':
+                p = raw(style.get('clip-rule' if region else 'fill-rule') == 'evenodd')
+                p.simplify(fix_winding=True)
+                found.append(p)
+            if not region and style.get('stroke', 'none') != 'none':
+                p = raw(False)
+                p.stroke(float(style.get('stroke-width', 1)) * k, CAP[style.get('stroke-linecap', 'butt')],
+                         JOIN[style.get('stroke-linejoin', 'miter')], float(style.get('stroke-miterlimit', 4)))
+                p.convertConicsToQuads()  # simplify takes no conics
+                p.simplify(fix_winding=True)
+                found.append(p)
+        for child in el:
+            if child.tag.split('}')[-1] not in ('defs', 'clipPath', 'mask'):
+                found += shapes(child, style, region, at)
+        for ref in (el.get('clip-path'), el.get('mask')):
+            if ref and found:
+                box = ids[ref[5:-1]]
+                area = union([s for c in box for s in shapes(c, {}, True, at)])
+                found = [pathops.op(union(found), area, pathops.PathOp.INTERSECTION, fix_winding=True)]
+        return found
+
+    out = union(shapes(root, {}))
+    if icon in SOLID:
+        edge = max(out.contours, key=lambda c: abs(c.area))
+        out = pathops.Path()
+        edge.draw(out.getPen())
+    l, b, r, t = out.bounds
+    if min(l, b) < -scale or max(r, t) > em + scale:  # an <svg> cuts at its viewBox
+        frame = pathops.Path()
+        pen = frame.getPen()
+        x0, y0 = (em - w * k) / 2, (em - h * k) / 2
+        pen.moveTo((x0, y0)); pen.lineTo((em - x0, y0)); pen.lineTo((em - x0, em - y0)); pen.lineTo((x0, em - y0))
+        pen.closePath()
+        out = pathops.op(out, frame, pathops.PathOp.INTERSECTION, fix_winding=True)
+    pen = TTGlyphPen(None)
+    out.draw(TransformPen(Cu2QuPen(pen, 0.6), (1 / scale, 0, 0, 1 / scale, 0, 0)))
+    return pen.glyph()
+
+
+def save(path, family, icons):
+    """icons: [(codepoint, glyph)]. The same drawing is stored once, under every codepoint."""
+    order, glyphs, cmap, seen = ['.notdef'], {'.notdef': TTGlyphPen(None).glyph()}, {}, {}
+    for cp, g in icons:
+        key = (tuple(g.coordinates), tuple(g.endPtsOfContours), bytes(g.flags)) if g.numberOfContours else ()
+        if key not in seen:
+            seen[key] = 'u%X' % cp
+            order.append(seen[key])
+            glyphs[seen[key]] = g
+        cmap[cp] = seen[key]
+    fb = FontBuilder(EM, isTTF=True)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap(cmap)
+    fb.setupGlyf(glyphs)
+    fb.setupHorizontalMetrics({n: (EM, getattr(glyphs[n], 'xMin', 0) or 0) for n in order})
+    fb.setupHorizontalHeader(ascent=EM, descent=0)
+    fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0)
+    fb.setupNameTable({'familyName': family, 'styleName': 'Regular',
+                       'copyright': 'Icons by the Digital Government Authority (DGA), Saudi Arabia. Font built by NDS Vanilla, not an official DGA font.',
+                       'manufacturer': 'NDS Vanilla', 'vendorURL': 'https://ndsvanilla.dev/'})
+    fb.setupPost(keepGlyphNames=False)
+    fb.font['head'].created = fb.font['head'].modified = 3850070400  # fixed (2026-01-01): same input, same bytes
+    fb.font.recalcTimestamp = False
+    fb.font.flavor = 'woff2'
+    fb.save(path)
+    return len(order) - 1
+
+
+def blank():
+    """An empty 1em glyph for the space and every icon code, as a data URL.
+
+    The browser sizes a line by the first font that has a space. The icon fonts have none, so without
+    this face the line takes a text font's height and the icon box is no square. It also holds the
+    box while an icon font loads. CFF: Chrome refuses a glyf table with no outlines."""
+    fb = FontBuilder(EM, isTTF=False)
+    fb.setupGlyphOrder(['.notdef', 'blank'])
+    fb.setupCharacterMap({})
+    empty = T2CharString(program=[EM, 'endchar'])
+    fb.setupCFF('pci-blank', {'FullName': 'pci-blank'}, {'.notdef': empty, 'blank': empty}, {})
+    fb.setupHorizontalMetrics({'.notdef': (EM, 0), 'blank': (EM, 0)})
+    fb.setupHorizontalHeader(ascent=EM, descent=0)
+    fb.setupNameTable({'familyName': 'pci-blank', 'styleName': 'Regular'})
+    fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0)
+    fb.setupPost()
+    tables = []
+    for kind, encoding, codes in ((4, 1, [0x20]), (13, 10, range(0xF0000, 0xFFFFE))):  # 13: many codes, one glyph
+        t = CmapSubtable.newSubtable(kind)
+        t.platformID, t.platEncID, t.language = 3, encoding, 0
+        t.cmap = {cp: 'blank' for cp in codes}
+        tables.append(t)
+    fb.font['cmap'].tables = tables
+    fb.font['head'].created = fb.font['head'].modified = 3850070400
+    fb.font.recalcTimestamp = False
+    fb.font.flavor = 'woff2'
+    out = io.BytesIO()
+    fb.save(out)
+    return 'data:font/woff2;base64,' + base64.b64encode(out.getvalue()).decode()
+
+
+def minify(css):
+    """Keeps the credit comment on top. ponytail: right only for the CSS this file writes; for hand-written CSS use a real minifier."""
+    credit, rules = re.fullmatch(r'(/\*.*?\*/)(.*)', css, re.S).groups()
+    rules = re.sub(r'\s*([{};,])\s*', r'\1', rules).replace(';}', '}').replace(' !important', '!important')
+    return credit + '\n' + re.sub(r'(?<=[a-z-]): ', ':', rules).strip() + '\n'
+
+
+def write(name, css):
+    """name.css to read, and name.min.css to load."""
+    for file, text in ((name + '.css', css), (name + '.min.css', minify(css))):
+        with open(os.path.join(DIST, 'css', file), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+
+
+def main():
+    files = {look: {} for look in LOOKS}
+    for f in sorted(glob.glob(os.path.join(SRC, '*.svg'))):
+        m = re.fullmatch(r'([a-z0-9]+(?:-[a-z0-9]+)*)-(stroke|solid)\.svg', os.path.basename(f))
+        if not m or m[1] in LOOKS:
+            raise SystemExit('Bad icon name: ' + f)
+        files[m[2]][m[1]] = f
+    icons = json.load(open(LOCK, encoding='utf-8'))['icons']
+    codes = {n: i['code'] for n, i in icons.items()}
+    for look in LOOKS:
+        if set(files[look]) != set(codes):
+            raise SystemExit('src/svg and icons.json differ (%s): %s. Run update.py.' % (look, sorted(set(files[look]) ^ set(codes))[:10]))
+
+    jobs = [(look, codes[n], p) for look in LOOKS for n, p in files[look].items()]
+    with Pool(max(1, min(6, os.cpu_count() // 2))) as pool:
+        drawn = pool.map(outline, [j[2] for j in jobs], chunksize=64)
+
+    if os.path.isdir(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(os.path.join(DIST, 'css'))
+    empty, sliced, whole = blank(), '', ''
+    for look in LOOKS:
+        family = 'pci-' + look
+        os.makedirs(os.path.join(DIST, 'fonts', look))
+        glyphs = sorted(((cp, g) for (l, cp, _), g in zip(jobs, drawn) if l == look), key=lambda i: i[0])
+        full = os.path.join(DIST, 'fonts', family + '.woff2')
+        n = save(full, family, glyphs)
+        # Safari sizes the line by the icon family alone, so that family needs the space too, after the icon faces.
+        rule = ('@font-face { font-family: "%s"; unicode-range: U+20; src: url("%s") format("woff2"); }\n'
+                '.%s { font-family: "%s", "pci-blank" !important; }\n' % (family, empty, family, family))
+        faces, total = [], 0
+        for i in range(0, len(glyphs), SIZE):
+            part = glyphs[i:i + SIZE]
+            path = os.path.join(DIST, 'fonts', look, '%d.woff2' % (i // SIZE))
+            save(path, family, part)
+            total += os.path.getsize(path)
+            faces.append('@font-face { font-family: "%s"; font-display: swap; unicode-range: U+%X-%X; src: url("../fonts/%s/%d.woff2") format("woff2"); }\n'
+                         % (family, part[0][0], part[-1][0], look, i // SIZE))
+        sliced += ''.join(faces) + rule
+        whole += '@font-face { font-family: "%s"; font-display: swap; src: url("../fonts/%s.woff2") format("woff2"); }\n' % (family, family) + rule
+        print('%s: %d names, %d drawings; full %d KB; %d slices, %d KB in all'
+              % (look, len(glyphs), n, os.path.getsize(full) // 1024, len(faces), total // 1024))
+    top = ('/* Platforms Code Icons Font. Icons: Digital Government Authority (DGA), Saudi Arabia.\n'
+           '   Font: Mazin Musleh, NDS Vanilla (https://ndsvanilla.dev/). Not an official DGA font. */\n'
+           '@font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: url("' + empty + '") format("woff2"); }\n'
+           '.pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; line-height: 1; '
+           'text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }\n')
+    names = ''.join('%s { content: "\\%x"; }\n' % (', '.join('.pci-%s::before' % x for x in [n, *i.get('was', [])]), i['code'])
+                    for n, i in sorted(icons.items()))
+    write('pci', top + sliced + names)
+    write('pci-full', top + whole + names)
+
+
+if __name__ == '__main__':
+    main()

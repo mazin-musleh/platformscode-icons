@@ -20,7 +20,7 @@ The Platforms Code (كود المنصات) icons as a web font, in a line and a 
 
 `pci-stroke` is the line style, and `pci-solid` the solid one. An icon takes the size and color of the text around it: set `font-size` and `color` to change them.
 
-Find the icon names at https://mazin-musleh.github.io/platformscode-icons/
+Find the icon names at https://icons.ndsvanilla.dev/
 
 ## Files
 

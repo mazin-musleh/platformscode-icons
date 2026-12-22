@@ -15,7 +15,7 @@ Each icon is drawn in `currentColor`. In inline SVG, it takes the color of the t
 
 DGA uses one drawing for several names, such as `book-01` to `book-04`, so some files look the same.
 
-Search the icons at https://mazin-musleh.github.io/platformscode-icons/
+Search the icons at https://icons.ndsvanilla.dev/
 
 ## Credits
 

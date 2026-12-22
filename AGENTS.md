@@ -106,6 +106,8 @@ The Skia path library merges a few shapes wrong. `verify` names them.
 
 ## The Preview Page
 
+GitHub Pages serves the repo root of `main` at https://icons.ndsvanilla.dev/: a push changes the live page. `CNAME` holds the address, and `.nojekyll` makes Pages serve the files as they are. The page is about `pci` only: no other icon set goes on it.
+
 It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
 - **Never guess a component's markup.** Copy it from the component's page on ndsvanilla.dev. `site/site.css` holds only what NDS has no option for.

@@ -1,4 +1,4 @@
-# Platforms Code Icons Font
+# Platforms Code Icons
 
 The Platforms Code (كود المنصات) icon set as an icon font: 3,223 icons under 4,407 names, each in a line and a solid style.
 
@@ -32,7 +32,7 @@ Size and color follow the text: set `font-size` and `color`.
 
 `pci.min.css` splits the font into files of 25 icons, and a page downloads only the files it needs. For one font file with every icon of a style, load `pci-full.min.css` instead, never both. Each has a readable copy without `.min`.
 
-Open `index.html` through a local server to search the icons and copy their markup. The page uses the NDS Vanilla Template 2.3.1: its files are in `site/nds/`, under their own `LICENSE`.
+Open `index.html` through a local server to search the icons, copy their markup and download an SVG. The page uses the NDS Vanilla Template 2.3.1: its files are in `site/nds/`, under their own `LICENSE`.
 
 There are more names than icons: DGA uses one drawing for several names, such as `book-01` to `book-04`. Every name works. A copy is a placeholder until DGA draws it, so your page then shows the new drawing with no change to your code. [GAPS.md](GAPS.md) lists them all.
 

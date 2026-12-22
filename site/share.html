@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- The picture of a shared link: a 1200 x 630 screenshot of this page, saved as share.png. It shows the icons as type. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="../dist/css/pci.min.css">
+<style>
+  @font-face { font-family: "Plex"; font-weight: 700; src: url("nds/fonts/IBMPlexSans-Bold-Latin1.woff2"); }
+  @font-face { font-family: "Plex"; font-weight: 400; src: url("nds/fonts/IBMPlexSans-Regular-Latin1.woff2"); }
+  body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 56px 72px 48px; background: #14573a; color: #fff; font: 400 26px "Plex", system-ui, sans-serif; display: flex; flex-direction: column; justify-content: space-between; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  h1 { font-size: 68px; line-height: 1; margin: 0; }
+  .tag { font-weight: 700; font-size: 28px; color: #14573a; background: #fff; border-radius: 999px; padding: 10px 28px; }
+  /* A type specimen: letters and icons on one baseline, with the top and the baseline of the em box drawn. */
+  .line { position: relative; font-size: 168px; line-height: 1; display: flex; align-items: baseline; justify-content: space-between; margin: 0 -72px; padding: 0 72px; }
+  .line::before { content: ""; position: absolute; inset: 0 0 auto; height: 166px; border-block: 2px dashed rgb(255 255 255 / .4); }
+  .line b { height: 168px; line-height: 168px; }
+  .code { align-self: start; font: 700 30px Consolas, monospace; background: #0c3a26; border-radius: 12px; padding: 20px 28px; }
+  .code span { color: #8fe0b5; }
+  .use { display: flex; align-items: center; gap: 28px; font-size: 40px; }
+  .use .pci { font-size: 80px; }
+  footer { font-size: 22px; opacity: .85; }
+</style>
+<header><h1>Platforms Code Icons</h1><span class="tag">Icon Font</span></header>
+<div class="line"><b>Aa</b><i class="pci pci-stroke pci-dallah-01"></i><i class="pci pci-stroke pci-camel"></i><i class="pci pci-stroke pci-falcon"></i><i class="pci pci-stroke pci-oud"></i><i class="pci pci-stroke pci-al-masmak-palace-02"></i></div>
+<div class="use"><div class="code">&lt;i class="<span>pci pci-stroke pci-camel</span>"&gt;&lt;/i&gt;</div><i class="pci pci-stroke pci-arrow-right-02" style="font-size: 48px; opacity: .7;"></i><i class="pci pci-stroke pci-camel"></i></div>
+<footer>By NDS Vanilla. Icons by DGA, CC BY 4.0. Not an official DGA project.</footer>

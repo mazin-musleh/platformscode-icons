@@ -1,4 +1,4 @@
-const PER_PAGE = 96;
+const PER_PAGE = 96, STYLES = ['stroke', 'solid'];
 const { icons } = await (await fetch('icons.json')).json();
 const groups = Object.fromEntries(Object.entries(icons).filter(([, i]) => !i.retired).map(([n, i]) => [n, i.group]));
 const names = Object.keys(groups);
@@ -8,63 +8,97 @@ for (const set of (await (await fetch('same.json')).json()).sets) {
   const live = set.filter((n) => n in groups);
   for (const n of live) same.set(n, live);
 }
-const [grid, pages, count, search, group, look] = ['icon-grid', 'icon-pages', 'icon-count', 'icon-search', 'icon-group', 'icon-look'].map((id) => document.getElementById(id));
+const [pages, count, search, group, tabs, modal] = ['icon-pages', 'icon-count', 'icon-search', 'icon-group', 'icon-style', 'icon-modal'].map((id) => document.getElementById(id));
+const grids = document.querySelectorAll('.icon-grid');
 let found = names, page = 1, style = 'stroke';
 
-group.append(...[...new Set(Object.values(groups))].sort().map((g) => new Option(g, g)));
+const markup = (name, look) => `<i class="pci pci-${look} pci-${name}" aria-hidden="true"></i>`;
+const others = (name) => (same.get(name) || []).filter((n) => n !== name);
 
 function tile(name) {
-  const icon = `<i class="pci pci-${style} pci-${name}" aria-hidden="true"></i>`;
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'nds-btn nds-subtle nds-copy';
-  button.dataset.copy = icon;
-  button.dataset.copyAnnounce = `${name} icon copied`;
-  button.innerHTML = `${icon}<span class="nds-label">${name}</span>`;
-  const others = (same.get(name) || []).filter((n) => n !== name);
-  if (others.length) {
-    button.title = `Same picture: ${others.join(', ')}`;
-    button.insertAdjacentHTML('beforeend', `<span class="icon-same">+${others.length} ${others.length === 1 ? 'name' : 'names'}</span>`);
-  }
+  button.className = 'nds-btn nds-subtle';
+  button.dataset.icon = name;
+  button.innerHTML = `${markup(name, style)}<span class="nds-label">${name}</span>`;
+  const more = others(name).length;
+  if (more) button.insertAdjacentHTML('beforeend', `<span class="icon-same">+${more} ${more === 1 ? 'name' : 'names'}</span>`);
   return button;
 }
 
 function draw() {
   const start = (page - 1) * PER_PAGE, shown = found.slice(start, start + PER_PAGE);
-  grid.replaceChildren(...shown.map(tile));
+  grids.forEach((grid, i) => grid.replaceChildren(...(STYLES[i] === style ? shown.map(tile) : [])));
   count.textContent = shown.length
     ? `Icons ${(start + 1).toLocaleString('en')} to ${(start + shown.length).toLocaleString('en')} of ${found.length.toLocaleString('en')}`
     : '0 icons';
-}
-
-function filter() {
-  const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
-  found = names.filter((n) => (!group.value || groups[n] === group.value) && words.every((w) => n.includes(w)));
-  const seen = new Set();  // one tile a picture, under the first name that matches
-  found = found.filter((n) => !seen.has(same.get(n)) && (!same.has(n) || seen.add(same.get(n))));
-  page = 1;
-  draw();
-  window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), 1);
-}
-
-search.addEventListener('input', filter);
-group.addEventListener('change', filter);
-look.addEventListener('click', (e) => {
-  const picked = e.target.closest('button');
-  if (!picked) return;
-  style = picked.value;
-  for (const b of look.children) {
-    b.setAttribute('aria-pressed', b === picked);
-    b.toggleAttribute('data-state', b === picked);
-    if (b === picked) b.dataset.state = 'selected';
+  // The address holds the search, so a shared link opens the same list.
+  const url = new URL(location);
+  for (const [key, value] of [['q', search.value.trim()], ['group', group.value], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
+    if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
   }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+}
+
+const setPages = () => window.NDS?.Pagination?.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), page);
+
+function filter(first = 1) {
+  const words = search.value.toLowerCase().split(/[\s-]+/).filter(Boolean);
+  const seen = new Set();  // one tile a picture, under the first name that matches
+  found = names.filter((n) => (!group.value || groups[n] === group.value) && words.every((w) => n.includes(w)))
+    .filter((n) => !seen.has(same.get(n)) && (!same.has(n) || seen.add(same.get(n))));
+  page = Math.min(Math.max(1, first), Math.max(1, Math.ceil(found.length / PER_PAGE)));
   draw();
-});
+  setPages();
+}
+
+function show(name) {
+  document.getElementById('icon-modal-title').textContent = name;
+  document.getElementById('icon-modal-group').textContent = groups[name];
+  for (const look of STYLES) {
+    modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}`;
+    modal.querySelector(`[data-copy-html="${look}"]`).dataset.copy = markup(name, look);
+    const svg = modal.querySelector(`[data-svg="${look}"]`);
+    svg.href = `src/svg/${name}-${look}.svg`;
+    svg.setAttribute('aria-label', `Download the ${look === 'stroke' ? 'line' : 'solid'} SVG of ${name}`);
+  }
+  const box = document.getElementById('icon-modal-names');
+  box.hidden = !others(name).length;
+  box.querySelector('.nds-chips').replaceChildren(...others(name).map((n) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'nds-chip nds-neutral nds-rounded';
+    chip.innerHTML = `<span class="nds-label">${n}</span>`;
+    chip.addEventListener('click', () => { show(n); modal.querySelector('.nds-modal-close').focus(); });
+    return chip;
+  }));
+}
+
+group.append(...[...new Set(Object.values(groups))].sort().map((g) => new Option(g, g)));
+const asked = new URLSearchParams(location.search);
+search.value = asked.get('q') || '';
+group.value = asked.get('group') || '';
+if (group.selectedIndex < 0) group.value = '';
+
+search.addEventListener('input', () => filter());
+group.addEventListener('change', () => filter());
+tabs.addEventListener('nds:tabs:change', (e) => { style = STYLES[e.detail.tabIndex]; draw(); });
+grids.forEach((grid) => grid.addEventListener('click', (e) => {
+  const name = e.target.closest('[data-icon]')?.dataset.icon;
+  if (!name) return;
+  show(name);
+  window.NDS?.Modal?.open(modal);
+}));
 pages.addEventListener('nds:pagination:change', (e) => {
   page = e.detail.page;
   draw();
   document.getElementById('icons').scrollIntoView();
 });
-filter();
-// A search typed before NDS loads leaves the page buttons at the full count.
-window.NDS?.init.ready.then(() => NDS.Pagination.setTotalPages(pages, Math.ceil(found.length / PER_PAGE), page));
+show(names[0]);  // the audit reads a copy button with no text as broken
+filter(Number(asked.get('page')) || 1);
+// The page buttons, the tabs and the clear button of the search start with NDS.
+window.NDS?.init.ready.then(() => {
+  setPages();
+  if (asked.get('style') === 'solid') tabs.ndsTabs.goTo(1);
+  if (search.value) NDS.Form?.refresh?.(search);
+});

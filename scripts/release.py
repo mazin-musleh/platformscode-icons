@@ -17,7 +17,7 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = 'platformscode-icons-font'
+NAME = 'platformscode-icons-font'  # the zip: the repo, platformscode-icons, can ship more than the font
 SHIPPED = ['dist', 'LICENSE', 'README.md', 'CHANGELOG.md']
 
 

@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-**Platforms Code Icons Font**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, `index.html`, searches the icons and copies their markup. No framework and no site build step.
+**Platforms Code Icons**: the icons of Platforms Code, the design system of the Saudi Digital Government Authority (DGA), as an icon font in two looks, stroke and solid. One static page, `index.html`, searches the icons and copies their markup. No framework and no site build step.
 
 **DGA's Figma file, [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), is the only source of names and shapes.** Its page lists each update. The npm package `@platformscode/icons` is older: never take a name or a drawing from it.
 
@@ -17,6 +17,8 @@ The owner does only this:
 - answers a choice that changes names, the license, the credits or the public page
 
 ### "Check for updates"
+
+By hand, with no scheduled job (owner, 2026-12-22): when the owner asks, and at each NDS Vanilla release. Figma refuses scripts (403), so read the page in the owner's Chrome. Never work around the block.
 
 1. Open DGA's Community page, linked above, and read its Updates list and its license.
 2. Compare the newest date with `exported` in `icons.json`. Report: nothing new, or what changed.
@@ -67,6 +69,7 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
 | `scripts/` | Export, update, build, verify | Yes |
 | `index.html`, `site/site.css`, `site/site.js` | The preview page | Yes, but not between its `release` comments: `build.py` writes those |
+| `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
 
 **Do not read into context:** `dist/`, `src/svg/`, `icons.json` or `site/nds/` as a whole. Search them, or read one icon.
@@ -75,7 +78,7 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 
 Sites use the class names in their markup, and CSS files in caches hold the codes.
 
-- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons Font", never "PCI" alone.
+- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons", never "PCI" alone.
 - **Never change an icon's code, and never reuse one.**
 - **Never remove a class.** A renamed icon keeps its old name in `was`. An icon that Figma removed stays, as `retired`.
 - A class is the Figma name. It differs only when the Figma name is no safe class name, or is used twice: add it to `RENAME` or `BY_ID` in `update.py`, and to the table in `README.md`.

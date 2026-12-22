@@ -31,7 +31,7 @@ SRC, DIST = os.path.join(ROOT, 'src', 'svg'), os.path.join(ROOT, 'dist')
 LOCK = os.path.join(ROOT, 'icons.json')
 LOOKS = ('stroke', 'solid')
 SIZE = 25
-REPO = 'https://github.com/mazin-musleh/platformscode-icons-font'
+REPO = 'https://github.com/mazin-musleh/platformscode-icons'
 EM = 1000  # ascent 1000, descent 0, as in the HGI font: same box, same alignment
 # Skia merges these wrong at 1x; verify.mjs finds such icons, and another scale fixes most. No one scale suits all.
 MERGE_AT = {'bookshelf-03-stroke': 5, 'bookshelf-03-solid': 5, 'parabola-02-stroke': 0.7}
@@ -257,7 +257,7 @@ def main():
               % (look, len(glyphs), n, os.path.getsize(full) // 1024, len(faces), total // 1024))
     version = json.load(open(os.path.join(ROOT, 'package.json')))['version']
     exported = json.load(open(LOCK, encoding='utf-8'))['exported']
-    top = ('/*!\n * Platforms Code Icons Font\n * Version: ' + version + '\n * Figma export: ' + exported + '\n'
+    top = ('/*!\n * Platforms Code Icons\n * Version: ' + version + '\n * Figma export: ' + exported + '\n'
            ' * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font\n'
            ' *        https://creativecommons.org/licenses/by/4.0/\n'
            ' *        https://www.figma.com/community/file/1392269191144731080\n'

@@ -1,3 +1,3 @@
-# Platforms Code Icons Font
+# Platforms Code Icons
 
 @AGENTS.md

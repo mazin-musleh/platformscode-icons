@@ -4,3 +4,7 @@
 .nds-toolbar .icon-group { flex: 0 1 200px; width: 200px; }
 #usage .nds-code { margin-block-start: var(--spacing-lg); }
 .icon-same { color: var(--text-secondary-paragraph); font-size: var(--typo-text-xs-FS); font-weight: 400; }
+.icon-preview { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); }
+.icon-preview > .pci { font-size: 96px; }
+#icon-modal-names { margin-block-start: var(--spacing-3xl); }
+#icon-modal-names .nds-chips { margin-block-start: var(--spacing-lg); }

@@ -1,46 +1,77 @@
-# Platforms Code Icons
+# Platforms Code Icons: Web Font and SVG
 
-The Platforms Code (كود المنصات) icon set as a web font and SVG files: 3,223 icons under 4,407 names, each in a line and a solid style.
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+[![Icons: CC BY 4.0](https://img.shields.io/badge/Icons-CC%20BY%204.0-green.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![Release](https://img.shields.io/github/v/release/mazin-musleh/platformscode-icons?include_prereleases&display_name=tag&sort=semver)](https://github.com/mazin-musleh/platformscode-icons/releases)
+[![Last commit](https://img.shields.io/github/last-commit/mazin-musleh/platformscode-icons)](https://github.com/mazin-musleh/platformscode-icons/commits/main)
+[![Issues](https://img.shields.io/github/issues/mazin-musleh/platformscode-icons)](https://github.com/mazin-musleh/platformscode-icons/issues)
 
-**Search and download: https://icons.ndsvanilla.dev/** ([بالعربية](https://icons.ndsvanilla.dev/ar/))
+<p dir="rtl"><strong>خط أيقونات كود المنصات</strong>: مشروع مفتوح المصدر يوفر أيقونات كود المنصات، من تصميم هيئة الحكومة الرقمية، في خط ويب جاهز للاستخدام وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. <a href="https://icons.ndsvanilla.dev/ar/">الموقع بالعربية</a></p>
 
-**This is a beta.** Test it before you use it on a live site: class names can still change before version 1.0.0.
+[![Platforms Code Icons: an icon font and SVG files, beside a wall of Saudi line icons](site/share.png)](https://icons.ndsvanilla.dev/)
 
-## Credits
+The Saudi [Digital Government Authority (DGA)](https://dga.gov.sa/) publishes the icons of Platforms Code (كود المنصات), the National Design System, as a [Figma file](https://www.figma.com/community/file/1392269191144731080). This independent project builds them into a web font, so a page shows an icon with one line of HTML.
 
-- **Icons:** the [Digital Government Authority (DGA)](https://dga.gov.sa/) of Saudi Arabia, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: this project builds the drawings into a font, sets their color to the text color, and adjusts the few names listed under Use.
-- **Font, build tools and site:** Mazin Musleh, [NDS Vanilla](https://ndsvanilla.dev/).
+**Highlights:**
+- **The full set.** 3,223 icons under 4,407 names, each in a line and a solid style.
+- **Saudi icons.** The set has a Saudi Culture group, such as `dallah-01`, `bisht` and `al-masmak-palace-01`.
+- **Any website.** The font is plain CSS and font files. It needs no framework and no JavaScript.
+- **Small downloads.** The font is split into files of 25 icons, and a page downloads only the files it needs.
+- **Checked drawings.** A script compares every icon with its Figma drawing in Chrome, Firefox and WebKit, the engine of Safari.
 
-**This is not an official DGA project.** The source of the names and the shapes is DGA's Figma file [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), Major Update 2.0 of 25 October 2026, exported 2026-12-22. The npm package `@platformscode/icons` 0.0.11 is older.
+> **Beta:** Test the font before you use it on a live site. Class names can still change before version 1.0.0.
 
-## License
+### → [**Icon search & downloads**](https://icons.ndsvanilla.dev/)
 
-The scripts, the page, the CSS and the font build are under the [MIT License](LICENSE). The icon drawings, in `src/svg` and inside the font files, are the work of DGA under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Quick links:
+[Arabic site](https://icons.ndsvanilla.dev/ar/) ·
+[Saudi Culture icons](https://icons.ndsvanilla.dev/icons/saudi-culture/) ·
+[Download](https://github.com/mazin-musleh/platformscode-icons/releases) ·
+[Changelog](CHANGELOG.md) ·
+[NDS Vanilla](https://ndsvanilla.dev/) ·
+[Report issue](https://github.com/mazin-musleh/platformscode-icons/issues/new)
 
-You may use, change and share both, also in commercial work. When you share the font or the icons, keep the credit to DGA and the link to CC BY 4.0. The comment at the top of each CSS file has both.
+---
 
-Brand logos, such as those in the Brands group, are trademarks of their owners. CC BY 4.0 does not cover trademarks: check the owner's rules before you use a logo.
+## Downloads
+
+Each [release](https://github.com/mazin-musleh/platformscode-icons/releases) has two zips:
+
+| Zip | What you get |
+|---|---|
+| **Font** | The CSS and the font files. |
+| **SVG** | Every icon as an SVG in both styles, with a folder for each group, such as `saudi-culture/dallah-01-stroke.svg`. |
+
+To get one icon as an SVG, open it on the [site](https://icons.ndsvanilla.dev/).
 
 ## Use
 
-Each release has two downloads: the font, and all the SVG files. The SVG files are in a folder for each group, such as `saudi-culture/dallah-01-stroke.svg` and `saudi-culture/dallah-01-solid.svg`.
+1. Copy the `css` and `fonts` folders from `dist` into your project, and keep them side by side.
+2. Link one stylesheet, with your own path:
 
-For the font, copy the `css` and `fonts` folders from `dist` into your project, and keep them side by side. Then load one stylesheet, with your own path:
+   ```html
+   <link rel="stylesheet" href="css/pci.min.css">
+   ```
 
-```html
-<link rel="stylesheet" href="css/pci.min.css">
+3. Add an icon:
 
-<i class="pci pci-stroke pci-home-01" aria-hidden="true"></i>
-<i class="pci pci-solid pci-home-01" aria-hidden="true"></i>
-```
+   ```html
+   <i class="pci pci-stroke pci-home-01" aria-hidden="true"></i>
+   <i class="pci pci-solid pci-home-01" aria-hidden="true"></i>
+   ```
 
 Size and color follow the text: set `font-size` and `color`.
 
-`pci.min.css` splits the font into files of 25 icons, and a page downloads only the files it needs. For one font file with every icon of a style, load `pci-full.min.css` instead, never both. Each has a readable copy without `.min`.
+| Stylesheet | What it loads |
+|---|---|
+| `pci.min.css` | Only the font files that the page needs. |
+| `pci-full.min.css` | One complete font file for each style. Link it instead of `pci.min.css`, never both. |
 
-Open `index.html` through a local server to search the icons, copy their markup and download an SVG. The page uses the NDS Vanilla Template 2.3.1: its files are in `site/nds/`, under their own `LICENSE`.
+Each has a readable copy without `.min`.
 
-There are more names than icons: DGA uses one drawing for several names, such as `book-01` to `book-04`. Every name works. A copy is a placeholder until DGA draws it, so your page then shows the new drawing with no change to your code. [GAPS.md](GAPS.md) lists them all.
+### Icon Names
+
+DGA uses one drawing for several names, such as `book-01` to `book-04`. Every name works. When DGA draws one of them, a new release shows the new drawing, and your code stays the same. [GAPS.md](GAPS.md) lists these names.
 
 Names are the Figma names. Only these differ, because the Figma name is no safe class name or is used twice:
 
@@ -55,6 +86,8 @@ Names are the Figma names. Only these differ, because the Figma name is no safe 
 
 ## Build
 
+> **For contributors only.** To use the font, download a release. You need no build tools for that.
+
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt   # Windows path
@@ -63,6 +96,10 @@ npm install
 npm run pages    # writes the page of each icon group, which git ignores
 npm run verify   # compares every glyph with its SVG, in Chrome. ENGINE=webkit or ENGINE=firefox runs it there
 ```
+
+Open `index.html` through a local server to see the site. It uses the NDS Vanilla Template 2.3.1: its files are in `site/nds/`, under their own `LICENSE`.
+
+**Work with an AI agent:** the project rules are in [AGENTS.md](AGENTS.md).
 
 ## Releases
 
@@ -118,3 +155,26 @@ DGA's Figma file is the source. Its [Community page](https://www.figma.com/commu
 When `verify` names a wrong drawing, add the icon to `MERGE_AT` in `scripts/build.py` with another scale, such as 0.7 or 5, then build and verify again.
 
 `icons.json` holds each icon's code, group, Figma node and old names. Commit it with every update. After an edit to `update.py`, run `python scripts/test_update.py`.
+
+## Contributing
+
+Issues are welcome for bugs and feedback: [open an issue](https://github.com/mazin-musleh/platformscode-icons/issues/new). The font copies the Figma file as it is, so a change to a drawing comes from DGA.
+
+## License
+
+- **Icons:** the work of DGA, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), in `src/svg` and inside the font files. Changes: this project builds the drawings into a font, sets their color to the text color, and adjusts the few names listed under Icon Names.
+- **Scripts, site, CSS and font build:** [MIT](LICENSE) © 2026 Mazin Musleh.
+
+You may use, change and share both, also in commercial work. When you share the font or the icons, keep the credit to DGA and the link to CC BY 4.0. The comment at the top of each CSS file has both.
+
+Brand logos, such as those in the Brands group, are trademarks of their owners. CC BY 4.0 does not cover trademarks: check the owner's rules before you use a logo.
+
+## Disclaimer
+
+This is an independent community project. **It is not an official DGA project, and it is not affiliated with, endorsed by, or maintained by the Digital Government Authority (DGA) or the Government of Saudi Arabia.**
+
+The source of the names and the shapes is DGA's Figma file [Icons - Platforms Code](https://www.figma.com/community/file/1392269191144731080), Major Update 2.0 of 25 October 2026, exported 2026-12-22. The npm package `@platformscode/icons` 0.0.11 is older.
+
+## Author
+
+**Mazin Musleh** · Senior Frontend Consultant · [LinkedIn](https://www.linkedin.com/in/mazin-musleh/) · [NDS Vanilla](https://ndsvanilla.dev/)

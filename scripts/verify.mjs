@@ -91,15 +91,25 @@ async function compare({ icons, look, css, S }) {
   };
   // The icon box is 1em square and stands on the baseline, inside any text font and line height. The drawing
   // is compared from the baseline too, so it sits in the box where it sits in its Figma frame.
-  for (const text of ['font: 24px/1.5 Arial', 'font: 24px/normal Times New Roman', 'font: 24px/3 Tahoma']) {
-    const p = Object.assign(document.createElement('p'), { style: text, innerHTML: `Text <i class="pci pci-${look} pci-home-01"></i><b style="display:inline-block"></b>` });
+  for (const [text, flip] of ['font: 24px/1.5 Arial', 'font: 24px/normal Times New Roman', 'font: 24px/3 Tahoma'].flatMap((t) => [[t, ''], [t, ' pci-flip-ltr']])) {
+    const p = Object.assign(document.createElement('p'), { style: text, innerHTML: `Text <i class="pci pci-${look} pci-home-01${flip}"></i><b style="display:inline-block"></b>` });
     document.body.append(p);
     // The first use starts the font, and WebKit takes a moment even for one inside the CSS.
     await Promise.all([document.fonts.load('24px "pci-blank"', ' '), document.fonts.load(`24px "pci-${look}"`, String.fromCodePoint(icons.find(([n]) => n.startsWith('home-01-'))[1]) + ' ')]);
     await new Promise((r) => setTimeout(r, 50));
     const { width, height, bottom } = p.querySelector('i').getBoundingClientRect();
     const sink = bottom - p.lastChild.getBoundingClientRect().bottom;  // an empty inline-block marks the baseline
-    if (width !== 24 || height !== 24 || Math.abs(sink) > 0.01) bad.push({ name: `box in "${text}"`, why: `${width} x ${height}, not 24 x 24, or ${sink}px off the baseline` });
+    if (width !== 24 || height !== 24 || Math.abs(sink) > 0.01) bad.push({ name: `box in "${text}"${flip}`, why: `${width} x ${height}, not 24 x 24, or ${sink}px off the baseline` });
+  }
+  // pci-flip-rtl mirrors the drawing where the nearest dir is rtl, and pci-flip-ltr where it is ltr.
+  for (const [open, dir] of [['<p>', 'ltr'], ['<p dir="rtl">', 'rtl'], ['<p dir="rtl"><span dir="ltr">', 'ltr'], ['<p dir="ltr"><span dir="rtl">', 'rtl']]) {
+    for (const flip of ['', 'rtl', 'ltr']) {
+      const box = Object.assign(document.createElement('div'), { innerHTML: `${open}<i class="pci pci-${look} pci-home-01${flip && ` pci-flip-${flip}`}"></i>` });
+      document.body.append(box);
+      const turned = getComputedStyle(box.querySelector('i'), '::before').transform;
+      if (turned !== (flip === dir ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'none')) bad.push({ name: `flip-${flip || 'none'} in ${open}`, why: turned });
+      box.remove();
+    }
   }
   for (let i = 0; i < icons.length; i += 50) await Promise.all(icons.slice(i, i + 50).map(one));
   return { bad, near: near.sort((x, y) => y[0] - x[0]).slice(0, 5) };

@@ -20,6 +20,8 @@ The Platforms Code (كود المنصات) icons as a web font, in a line and a 
 
 `pci-stroke` is the line style, and `pci-solid` the solid one. An icon takes the size and color of the text around it: set `font-size` and `color` to change them.
 
+On a site in Arabic and English, pick the icon that looks right in one language, and add the class that mirrors it in the other: `pci-flip-rtl` mirrors it on right-to-left pages, and `pci-flip-ltr` on left-to-right pages. "Next" is `pci-arrow-right-01 pci-flip-rtl` or `pci-arrow-left-01 pci-flip-ltr`. Do not mirror letters, numbers or logos.
+
 Find the icon names at https://icons.ndsvanilla.dev/
 
 ## Files

@@ -92,6 +92,7 @@ Sites use the class names in their markup, and CSS files in caches hold the code
 - **Never change an icon's code, and never reuse one.**
 - **Never remove a class.** A renamed icon keeps its old name in `was`. An icon that Figma removed stays, as `retired`.
 - A class is the Figma name. It differs only when the Figma name is no safe class name, or is used twice: add it to `RENAME` or `BY_ID` in `update.py`, and to the table in `README.md`.
+- **Direction is a class, never a new name** (owner, 2026-12-23): `pci-flip-rtl` and `pci-flip-ltr` mirror any icon. A design system may name "next" and "prev" on top. `update.py` stops if Figma takes one of the two. The preview page offers both as a choice in the window of every icon. The visitor chooses: never guess the side from the name or the page.
 - Do not fix an odd DGA drawing. The font copies Figma.
 - **Keep every name, also when DGA gives several names one drawing.** A copy is a placeholder until DGA draws it. Only the preview page groups them, one tile a picture, from `same.json`.
 

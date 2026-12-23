@@ -42,6 +42,13 @@ EM = 1000  # ascent 1000, descent 0, as in the HGI font: same box, same alignmen
 # Skia merges these wrong at 1x; verify.mjs finds such icons, and another scale fixes most. No one scale suits all.
 MERGE_AT = {'bookshelf-03-stroke': 5, 'bookshelf-03-solid': 5, 'parabola-02-stroke': 0.7}
 SOLID = {'angle-01-solid'}  # wrong at every scale; it has no real holes, so only its outer edge is kept
+# On the drawing, not on the icon, so a transform of the site still works. :dir() knows the nearest dir, so an English
+# part of an Arabic page is right too. A browser before 2024 may lack it, and looks for any dir around the icon.
+FLIP = '''.pci-flip-rtl:dir(rtl)::before, .pci-flip-ltr:dir(ltr)::before { display: inline-block; transform: scaleX(-1); }
+@supports not selector(:dir(rtl)) {
+[dir="rtl"] .pci-flip-rtl::before, [dir="ltr"] .pci-flip-ltr::before { display: inline-block; transform: scaleX(-1); }
+}
+'''
 CAP = {'butt': pathops.LineCap.BUTT_CAP, 'round': pathops.LineCap.ROUND_CAP, 'square': pathops.LineCap.SQUARE_CAP}
 JOIN = {'miter': pathops.LineJoin.MITER_JOIN, 'round': pathops.LineJoin.ROUND_JOIN, 'bevel': pathops.LineJoin.BEVEL_JOIN}
 KNOWN = {'svg', 'g', 'path', 'defs', 'clipPath', 'mask', 'use', 'rect'}
@@ -352,8 +359,8 @@ def main():
     names = ''.join('%s { content: "\\%x"; }\n' % (', '.join('.pci-%s::before' % x for x in [n, *i.get('was', [])]), i['code'])
                     for n, i in sorted(icons.items()))
     stamp_page(version, exported)
-    write('pci', top + sliced + names)
-    write('pci-full', top + whole + names)
+    write('pci', top + sliced + names + FLIP)
+    write('pci-full', top + whole + names + FLIP)
 
 
 if __name__ == '__main__':

@@ -4423,3 +4423,7 @@
 .pci-zsh::before { content: "\f1134"; }
 .pci-zubairi-footwear::before { content: "\f1135"; }
 .pci-zzz::before { content: "\f1136"; }
+.pci-flip-rtl:dir(rtl)::before, .pci-flip-ltr:dir(ltr)::before { display: inline-block; transform: scaleX(-1); }
+@supports not selector(:dir(rtl)) {
+[dir="rtl"] .pci-flip-rtl::before, [dir="ltr"] .pci-flip-ltr::before { display: inline-block; transform: scaleX(-1); }
+}

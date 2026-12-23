@@ -84,6 +84,21 @@ Names are the Figma names. Only these differ, because the Figma name is no safe 
 | `Zakat-bag-closed` | `pci-zakat-bag-closed` |
 | `camel`, the one that looks left | `pci-camel-left` |
 
+### Icons That Follow the Page Direction
+
+On a site in Arabic and English, pick the icon that looks right in one language, and add the class that mirrors it in the other. The class follows the `dir` of the page, or of a part of it that has its own.
+
+```html
+<i class="pci pci-stroke pci-arrow-right-01 pci-flip-rtl" aria-hidden="true"></i>
+```
+
+| Class | Mirrors the icon in | Use it for |
+|---|---|---|
+| `pci-flip-rtl` | Right-to-left pages | An icon that looks right in English: `arrow-right-01` for "next", `logout-01`, `sent` |
+| `pci-flip-ltr` | Left-to-right pages | An icon that looks right in Arabic: `arrow-left-01` for "next" |
+
+Do not mirror letters, numbers or logos.
+
 ## Build
 
 > **For contributors only.** To use the font, download a release. You need no build tools for that.

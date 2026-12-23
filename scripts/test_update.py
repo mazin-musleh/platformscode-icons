@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as root:
     assert changes['back'] == ['tent'] and changes['new'] == ['mail'] and 'retired' not in three['tent']
     assert 'was' not in three['letter'] and three['mail']['code'] != three['letter']['code']
 
-    for bad in ([('a b', 1, 'A')], [('home', 1, 'A'), ('home', 2, 'B')]):  # an unsafe name; one name twice
+    for bad in ([('a b', 1, 'A')], [('home', 1, 'A'), ('home', 2, 'B')], [('flip-rtl', 1, 'A')]):  # an unsafe name; one name twice; a class of the font
         try:
             run(root, bad, '--apply')
         except SystemExit as e:

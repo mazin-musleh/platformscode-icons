@@ -19,6 +19,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST = 0xF0000
 LOOKS = ('stroke', 'solid')
+TAKEN = (*LOOKS, 'flip-rtl', 'flip-ltr')  # classes of the font that are no icons
 # Figma name -> ours, only where the Figma one is a slip or no safe class name. Keep in step with the README table.
 RENAME = {'alFaisaliyyah': 'al-faisaliyyah', 'c++': 'c-plus-plus', 're:': 're'}
 # Two icons are called "camel" in Figma. This one looks left: npm calls it camel-left.
@@ -36,7 +37,7 @@ def read_export(path):
     for i in json.load(open(path, encoding='utf-8')):
         name = BY_ID.get(i['id']) or RENAME.get(i['name'], i['name'].strip().lower())
         look = re.search(r'=(Stroke|Solid)$', i['look'])  # "Styel=Solid" and "Name=ski, Style=Solid" exist
-        if not look or not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name) or name in LOOKS:
+        if not look or not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name) or name in TAKEN:
             problems.append('%r (%s): no safe class name or look. Add it to RENAME.' % (i['name'], i['look']))
             continue
         section, part = i['group'].split(' / ', 1)  # a group on the page itself has no section

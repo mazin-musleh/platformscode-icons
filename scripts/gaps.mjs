@@ -91,7 +91,7 @@ function writeMenu(sets) {
 </li>`;
   for (const [path, all, label] of [['index.html', 'All Icons', (g) => g], ['ar/index.html', 'جميع الأيقونات', (g) => menu[g].ar]]) {
     const items = [item(all, './', 'grid-view', live.length, true),
-      ...groups.map((g) => item(label(g), `icons/${slug(g)}/`, menu[g].icon, live.filter((s) => s.some((n) => icons[n].group === g)).length, false, g))];
+      ...groups.map((g) => item(label(g), `groups/${slug(g)}/`, menu[g].icon, live.filter((s) => s.some((n) => icons[n].group === g)).length, false, g))];
     const file = join(ROOT, path), page = readFileSync(file, 'utf8');
     const next = page.replace(/( *)(<!-- groups -->\n)[\s\S]*?( *<!-- \/groups -->)/, (_, pad, open, close) => pad + open + items.join('\n').split('\n').map((l) => pad + l + '\n').join('') + close);
     if (!/<!-- groups -->/.test(page)) throw new Error(`${path}: no groups part to fill`);

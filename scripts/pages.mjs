@@ -1,12 +1,14 @@
-// Writes a page for each icon group in both languages, icons/{group}/ and ar/icons/{group}/, and sitemap.xml.
+// Writes the site to _site/, as GitHub serves it: the main pages and their files, a page for each icon group
+// in both languages, groups/{group}/ and ar/groups/{group}/, and sitemap.xml. To look at it here, serve _site/.
+// icons/{group}/ was the first address: a page there sends the visitor on, for links made before.
 //   npm run pages      after build.py or an edit to index.html, ar/index.html or groups.json; npm run gaps runs it too
 // Search engines read the icon names here: the main page gets its icons from JavaScript.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slug } from './gaps.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), SITE = 'https://icons.ndsvanilla.dev/', PER_PAGE = 96;
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, '_site'), SITE = 'https://icons.ndsvanilla.dev/', PER_PAGE = 96;
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
 const { icons } = JSON.parse(read('icons.json')), menu = JSON.parse(read('site/groups.json'));
 const names = Object.keys(icons).filter((n) => !icons[n].retired);
@@ -38,7 +40,7 @@ function tilesOf(group) {
 }
 
 function write(lang, group) {
-  const { dir } = lang, tiles = tilesOf(group), path = `${dir}icons/${slug(group)}/`, title = lang.title(group);
+  const { dir } = lang, tiles = tilesOf(group), path = `${dir}groups/${slug(group)}/`, title = lang.title(group);
   // Icon names in the search result only: on the page, the icons are right below.
   const words = [...new Map(tiles.map((n) => [n.replace(/-.*/, ''), n]).reverse()).values()].reverse().slice(0, 5);
   let page = read(`${dir}index.html`);
@@ -48,7 +50,8 @@ function write(lang, group) {
   for (const id of ['usage', 'changelog']) page = page.replace(new RegExp(` *<section id="${id}"[\\s\\S]*?</section>\n`), '');
   page = cut(page, / *<section id="about"[\s\S]*?<\/section>\n/, `        <section class="nds-content-section">\n          <div class="nds-section-wrapper">\n            <div class="nds-section-body">\n                ${note}\n            </div>\n          </div>\n        </section>\n`);
   page = cut(page, / *<div class="nds-section-meta">[\s\S]*?(?= *<p class="nds-section-description">)/);
-  page = cut(page, /(?<=<section id="icons"[\s\S]*?) *<div class="nds-section-head">[\s\S]*?<\/div>\n/);
+  // No lookbehind over the whole section: it took 3 seconds a page.
+  page = cut(page, /<section id="icons"[\s\S]*?<div class="nds-section-head">[\s\S]*?<\/div>\n/, page.match(/<section id="icons"[\s\S]*?(?= *<div class="nds-section-head">)/)?.[0]);
 
   page = cut(page, /<title>.*<\/title>/, `<title>${text(title)} | ${lang.site}</title>`);
   page = cut(page, /(?<=<meta property="og:title" content=")[^"]*/, text(title));
@@ -57,7 +60,7 @@ function write(lang, group) {
   page = cut(page, /(?<=<p class="nds-section-description">)[^<]*/, text(lang.about(group, tiles.length)));
   page = swap(page, `rel="canonical" href="${SITE}${dir}"`, `rel="canonical" href="${SITE}${path}"`, 'canonical');
   page = swap(page, `property="og:url" content="${SITE}${dir}"`, `property="og:url" content="${SITE}${path}"`, 'og:url');
-  for (const [code, d] of [['en', ''], ['ar', 'ar/'], ['x-default', '']]) page = swap(page, `hreflang="${code}" href="${SITE}${d}"`, `hreflang="${code}" href="${SITE}${d}icons/${slug(group)}/"`, code);
+  for (const [code, d] of [['en', ''], ['ar', 'ar/'], ['x-default', '']]) page = swap(page, `hreflang="${code}" href="${SITE}${d}"`, `hreflang="${code}" href="${SITE}${d}groups/${slug(group)}/"`, code);
 
   page = swap(page, '<body>', `<body data-group="${text(group)}">`, 'body');
   page = swap(page, '<li data-state="active">', '<li>', 'active row');
@@ -75,17 +78,33 @@ function write(lang, group) {
   page = page.replace(/(href|src)="(?!https?:|#|data:)([^"]*)"/g, (_, a, href) => `${a}="${move(href)}"`)
     .replace(/link\.href = '([^']*)'/, (_, href) => `link.href = '${move(href)}'`)
     .replace(/href="#(usage|changelog|about)"/g, (_, id) => `href="${up}${dir}#${id}"`);
-  page = cut(page, /(?<=<li class="nds-nav-item nds-icon-only nds-pinned lang">\s*<a href=")[^"]*/, `${up}${dir ? '' : 'ar/'}icons/${slug(group)}/`);
+  page = cut(page, /(?<=<li class="nds-nav-item nds-icon-only nds-pinned lang">\s*<a href=")[^"]*/, `${up}${dir ? '' : 'ar/'}groups/${slug(group)}/`);
 
-  mkdirSync(join(ROOT, path), { recursive: true });
-  writeFileSync(join(ROOT, path, 'index.html'), page.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n<!-- Written by scripts/pages.mjs: do not edit -->\n'));
+  if (existsSync(join(OUT, path))) throw new Error(`${path} is taken: the group ${group} needs another address`);
+  mkdirSync(join(OUT, path), { recursive: true });
+  writeFileSync(join(OUT, path, 'index.html'), page.replace('<!DOCTYPE html>\n', `<!DOCTYPE html>\n${MARK}\n`));
+
+  const old = `${dir}icons/${slug(group)}/`;
+  mkdirSync(join(OUT, old), { recursive: true });
+  writeFileSync(join(OUT, old, 'index.html'), `<!DOCTYPE html>\n${MARK}\n<html lang="${dir ? 'ar' : 'en'}"><head><meta charset="utf-8"><title>${text(title)}</title><link rel="canonical" href="${SITE}${path}"><meta http-equiv="refresh" content="0; url=../../groups/${slug(group)}/"></head><body><a href="../../groups/${slug(group)}/">${text(title)}</a></body></html>\n`);
   return path;
 }
 
+const MARK = '<!-- Written by scripts/pages.mjs: do not edit -->';
 const groups = Object.keys(menu).filter((g) => names.some((n) => icons[n].group === g)), urls = ['', 'ar/'];
-for (const lang of LANGS) {
-  rmSync(join(ROOT, lang.dir, 'icons'), { recursive: true, force: true });
-  for (const group of groups) urls.push(write(lang, group));
+// The SVG files stay from the last run: a virus scanner makes thousands of copies take minutes.
+mkdirSync(join(OUT, 'src/svg'), { recursive: true });
+for (const f of readdirSync(OUT)) if (f !== 'src') rmSync(join(OUT, f), { recursive: true });
+const svgs = new Set(readdirSync(join(ROOT, 'src/svg'))), old = new Set(readdirSync(join(OUT, 'src/svg')));
+for (const f of old) if (!svgs.has(f)) rmSync(join(OUT, 'src/svg', f));
+for (const f of svgs) {
+  const from = join(ROOT, 'src/svg', f), to = join(OUT, 'src/svg', f);
+  // Size and date, not the content: opening a file is the slow part.
+  const a = statSync(from), b = old.has(f) && statSync(to);
+  if (!b || a.size !== b.size || a.mtimeMs > b.mtimeMs) copyFileSync(from, to);
 }
-writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+// What the site serves from the repo: a new file for the site goes here.
+for (const f of ['index.html', 'ar/index.html', 'site', 'dist', 'icons.json', 'same.json', 'robots.txt', 'CNAME']) cpSync(join(ROOT, f), join(OUT, f), { recursive: true });
+for (const lang of LANGS) for (const group of groups) urls.push(write(lang, group));
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${urls.length - 2} group pages, ${urls.length} addresses in sitemap.xml`);

@@ -25,7 +25,7 @@ The Saudi [Digital Government Authority (DGA)](https://dga.gov.sa/) publishes th
 
 Quick links:
 [Arabic site](https://icons.ndsvanilla.dev/ar/) ·
-[Saudi Culture icons](https://icons.ndsvanilla.dev/icons/saudi-culture/) ·
+[Saudi Culture icons](https://icons.ndsvanilla.dev/groups/saudi-culture/) ·
 [Download](https://github.com/mazin-musleh/platformscode-icons/releases) ·
 [Changelog](CHANGELOG.md) ·
 [NDS Vanilla](https://ndsvanilla.dev/) ·

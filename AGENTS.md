@@ -50,7 +50,7 @@ python scripts/update.py pci-figma.json                     # report what change
 python scripts/update.py pci-figma.json --apply             # write src/svg and icons.json
 .venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json, CHANGELOG.md or build.py
 npm run gaps                                                # REQUIRED after a change to src/svg: writes GAPS.md and same.json
-npm run pages                                               # writes the group pages and sitemap.xml, to look at them here. gaps runs it too
+npm run pages                                               # writes the whole site to _site/, with the group pages and sitemap.xml. Serve _site/ to look at them. gaps runs it too
 npm run verify                                              # REQUIRED after every build: each glyph against its SVG. Needs Chrome
 ENGINE=webkit npm run verify                                # the same in Safari's engine. ENGINE=firefox: the installed Firefox. Run both before a release
 npm run verify -- 480                                       # the same at 480px, for the edges
@@ -72,8 +72,8 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `index.html`, `ar/index.html`, `site/site.css`, `site/site.js` | The preview page, in English and Arabic | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
 | `site/groups.json` | The menu icon and the Arabic name of each Figma group, and `arTitle` when "أيقونات" plus the name is no good title. `npm run gaps` stops on a new group with no entry | Yes |
 | `downloads/font/`, `downloads/svg/` | The README and LICENSE inside each zip: only what its user needs. No build steps | Yes |
-| `icons/`, `ar/icons/`, `sitemap.xml` | A page for each group, so that search engines find its icons by name. Not in git | Never: `pages.mjs` writes them from the two main pages |
-| `.github/workflows/pages.yml` | Runs `pages.mjs` and publishes the site at each push. A new file that the site serves goes in its list | Yes |
+| `_site/` | The site as GitHub serves it: the files it needs, a page for each group at `groups/{group}/` and `ar/groups/{group}/` so that search engines find its icons by name, a page at the old `icons/{group}/` that sends links on, and `sitemap.xml`. Not in git | Never: `pages.mjs` writes it. A new file that the site serves goes in its list |
+| `.github/workflows/pages.yml` | Runs `pages.mjs` and publishes `_site/` at each push | Yes |
 | `robots.txt` | Where search engines find the sitemap | Yes |
 | `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |

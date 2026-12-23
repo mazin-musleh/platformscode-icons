@@ -23,13 +23,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Write the group pages and the sitemap
+      - name: Write the site to _site
         run: node scripts/pages.mjs
-      - name: Take only what the site serves
-        run: |
-          mkdir -p _site/src
-          cp -r index.html ar icons site dist icons.json same.json robots.txt sitemap.xml CNAME _site/
-          cp -r src/svg _site/src/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deploy

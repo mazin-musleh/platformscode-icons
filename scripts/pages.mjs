@@ -1,5 +1,5 @@
 // Writes the site to _site/, as GitHub serves it: the main pages and their files, a page for each icon group
-// in both languages, groups/{group}/ and ar/groups/{group}/, and sitemap.xml. To look at it here, serve _site/.
+// in both languages, groups/{group}/ and ar/groups/{group}/, 404.html, ar/404.html and sitemap.xml. To look at it here, serve _site/.
 // icons/{group}/ was the first address: a page there sends the visitor on, for links made before.
 //   npm run pages      after build.py or an edit to index.html, ar/index.html or groups.json; npm run gaps runs it too
 // Search engines read the icon names here: the main page gets its icons from JavaScript.
@@ -16,11 +16,11 @@ const setOf = new Map(JSON.parse(read('same.json')).sets.flatMap((s) => { const 
 const text = (t) => t.replace(/&/g, '&amp;');
 
 const LANGS = [{
-  dir: '', site: 'Platforms Code Icons', home: 'Home', trail: 'Breadcrumb', more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
+  dir: '', site: 'Platforms Code Icons', home: 'Home', trail: 'Breadcrumb', lost: ['Page not found', 'The page you are looking for was moved or does not exist.', 'Back to Home'], more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
   title: (g) => `${g.replace(/ Icons$/, '')} Icons`,
   about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the design system of the Digital Government Authority (DGA) of Saudi Arabia, as a web font and SVG files, each in a line and a solid style.${some ? ` Some of them: ${some.join(', ')}.` : ''}`,
 }, {
-  dir: 'ar/', site: 'أيقونات كود المنصات', home: 'الرئيسية', trail: 'مسار التنقل', more: (n) => `أسماء أخرى: ${n}`,
+  dir: 'ar/', site: 'أيقونات كود المنصات', home: 'الرئيسية', trail: 'مسار التنقل', lost: ['الصفحة غير موجودة', 'الصفحة التي تبحث عنها نُقلت أو أنها غير موجودة.', 'العودة إلى الرئيسية'], more: (n) => `أسماء أخرى: ${n}`,
   title: (g) => menu[g].arTitle || `أيقونات ${menu[g].ar}`,
   about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الموحد الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}${some ? `، ومنها: ${some.join('، ')}` : ''}.`,
 }];
@@ -80,7 +80,7 @@ function write(lang, group) {
     const more = (setOf.get(n)?.length || 1) - 1;
     return `<button type="button" class="nds-btn nds-subtle" data-icon="${n}"><i class="pci pci-stroke pci-${n}" aria-hidden="true"></i><span class="nds-label" dir="ltr">${n}</span>${more ? `<span class="icon-same">${lang.more(more)}</span>` : ''}</button>`;
   }).join('\n');
-  page = cut(page, /(<div class="nds-grid icon-grid nds-empty") aria-busy="true"([^>]*>)(?=<\/div>)/, page.match(/<div class="nds-grid icon-grid nds-empty" aria-busy="true"([^>]*>)/)[0].replace(' aria-busy="true"', '') + `\n${html}\n`);
+  page = cut(page, /(<div class="nds-grid icon-grid nds-empty") aria-busy="true"([^>]*>)<div class="nds-loading[^>]*><\/div>(?=<\/div>)/, page.match(/<div class="nds-grid icon-grid nds-empty" aria-busy="true"([^>]*>)/)[0].replace(' aria-busy="true"', '') + `\n${html}\n`);
 
   // The page is deeper than its model, so each relative link starts from the root again.
   const up = '../'.repeat(path.split('/').length - 1);
@@ -100,6 +100,43 @@ function write(lang, group) {
   return path;
 }
 
+/** GitHub Pages shows 404.html at any wrong address, in any folder: so the links start from the root, and a script sends /ar/ to the Arabic page. */
+function notFound({ dir, site, lost: [title, about, back] }) {
+  const send = dir ? '' : `\n    <script>if (/^\\/ar\\/(?!404\\.html$)/.test(location.pathname)) location.replace('/ar/404.html');</script>`;
+  let page = read(`${dir}index.html`);
+  page = cut(page, /<title>.*<\/title>/, `<title>${title} | ${site}</title>\n    <meta name="robots" content="noindex">${send}`);
+  page = page.replace(/ *<(?:link rel="(?:canonical|alternate)"|meta (?:property="og:|name="(?:twitter:|description)))[^>]*>\n/g, '');
+  // Copied from the NDS 404 template.
+  page = cut(page, /<main>[\s\S]*<\/main>/, `<main>
+    <div class="nds-content-layout">
+      <div class="nds-content" id="main-content">
+        <section id="404" class="nds-content-section nds-status-section">
+          <div class="nds-section-wrapper">
+            <div class="nds-section-image">
+              <img src="/site/nds/img/404.svg" width="458" height="324" alt="">
+            </div>
+            <div class="nds-section-head">
+              <h1 class="nds-section-title">${title}</h1>
+              <p class="nds-section-description">${about}</p>
+            </div>
+            <div class="nds-section-action">
+              <a href="./" class="nds-btn nds-primary">
+                <span class="nds-label">${back}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>`);
+  page = cut(page, / *<dialog id="icon-modal"[\s\S]*?<\/dialog>\n/);
+  page = cut(page, / *<script type="module" src="[^"]*site\.js"><\/script>\n/);
+  page = swap(page, ' data-state="current" aria-current="true"', '', 'current link');
+  const root = (href) => { const u = new URL(href, `http://x/${dir}`); return u.pathname + u.search + u.hash; };
+  page = page.replace(/(href|src)="(?!https?:|#main-content|data:)([^"]*)"/g, (_, a, href) => `${a}="${root(href)}"`).replace(/link\.href = '([^']*)'/, (_, href) => `link.href = '${root(href)}'`);
+  writeFileSync(join(OUT, dir, '404.html'), page.replace('<!DOCTYPE html>\n', `<!DOCTYPE html>\n${MARK}\n`));
+}
+
 const MARK = '<!-- Written by scripts/pages.mjs: do not edit -->';
 const groups = Object.keys(menu).filter((g) => names.some((n) => icons[n].group === g)), urls = ['', 'ar/'];
 // The SVG files stay from the last run: a virus scanner makes thousands of copies take minutes.
@@ -116,5 +153,6 @@ for (const f of svgs) {
 // What the site serves from the repo: a new file for the site goes here.
 for (const f of ['index.html', 'ar/index.html', 'site', 'dist', 'icons.json', 'same.json', 'robots.txt', 'CNAME']) cpSync(join(ROOT, f), join(OUT, f), { recursive: true });
 for (const lang of LANGS) for (const group of groups) urls.push(write(lang, group));
+LANGS.forEach(notFound);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${urls.length - 2} group pages, ${urls.length} addresses in sitemap.xml`);

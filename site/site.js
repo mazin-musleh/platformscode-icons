@@ -28,12 +28,21 @@ for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventLis
 addEventListener('scroll', () => requestAnimationFrame(follow), { passive: true });
 follow();
 
-const { icons } = await (await fetch(new URL('icons.json', ROOT))).json();
+// Without the list nothing here works: the page says so, keeps the names a group page has in its HTML, and offers a reload.
+function fail() {
+  const alert = document.getElementById('icons-failed');
+  alert.querySelector('button').addEventListener('click', () => location.reload());
+  alert.hidden = false;
+  document.querySelectorAll('.nds-toolbar, .icon-views .nds-tab-list, .icon-grid[aria-busy], #icon-pages').forEach((part) => { part.hidden = true; });
+  return new Promise(() => {});  // the rest of this script never runs
+}
+const load = async (file) => (await NDS.request(new URL(file, ROOT).href, { json: true })).data;
+const [{ icons }, { sets }] = await Promise.all(['icons.json', 'same.json'].map(load)).catch(fail);
 const groups = Object.fromEntries(Object.entries(icons).filter(([, i]) => !i.retired).map(([n, i]) => [n, i.group]));
 const names = Object.keys(groups);
 // Icons that look the same share one tile. Each name still works in the font.
 const same = new Map();
-for (const set of (await (await fetch(new URL('same.json', ROOT))).json()).sets) {
+for (const set of sets) {
   const live = set.filter((n) => n in groups);
   for (const n of live) same.set(n, live);
 }

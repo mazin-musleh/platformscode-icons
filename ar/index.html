@@ -692,6 +692,24 @@
                   </div>
                 </div>
               </div>
+              <div class="nds-alert nds-card" id="icons-failed" data-status="error" role="alert" hidden>
+                <span class="nds-feedback nds-alert-icon nds-outline">
+                  <span class="nds-feedback-icon">
+                    <i class="nds-icon" aria-hidden="true"></i>
+                  </span>
+                </span>
+                <div class="nds-alert-content">
+                  <div class="nds-alert-text">
+                    <span class="nds-alert-title">تعذّر تحميل قائمة الأيقونات</span>
+                    <p class="nds-alert-description">يعتمد عليها البحث والنسخ وتنزيل ملفات SVG. تحقق من الاتصال ثم حاول مرة أخرى.</p>
+                  </div>
+                  <div class="nds-alert-actions">
+                    <button type="button" class="nds-btn nds-primary nds-sm">
+                      <span class="nds-label">إعادة المحاولة</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
               <div class="icon-views">
                 <button type="button" class="nds-btn nds-secondary-outline" id="icon-groups-open" data-hidden="lg">
                   <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
@@ -708,10 +726,10 @@
                   </div>
                   <div class="nds-tab-content">
                     <div class="nds-tab-panel" role="tabpanel" id="icons-stroke" aria-labelledby="tab-stroke" tabindex="0">
-                      <div class="nds-grid icon-grid nds-empty" aria-busy="true" data-empty-message="لا توجد نتائج. جرّب كلمة إنجليزية أخرى." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+                      <div class="nds-grid icon-grid nds-empty" aria-busy="true" data-empty-message="لا توجد نتائج. جرّب كلمة إنجليزية أخرى." data-empty-icon="nds-icon nds-hgi-search-01"><div class="nds-loading nds-2xl icon-wait"></div></div>
                     </div>
                     <div class="nds-tab-panel" role="tabpanel" id="icons-solid" aria-labelledby="tab-solid" tabindex="-1" hidden>
-                      <div class="nds-grid icon-grid nds-empty" aria-busy="true" data-empty-message="لا توجد نتائج. جرّب كلمة إنجليزية أخرى." data-empty-icon="nds-icon nds-hgi-search-01"></div>
+                      <div class="nds-grid icon-grid nds-empty" aria-busy="true" data-empty-message="لا توجد نتائج. جرّب كلمة إنجليزية أخرى." data-empty-icon="nds-icon nds-hgi-search-01"><div class="nds-loading nds-2xl icon-wait"></div></div>
                     </div>
                   </div>
                 </div>
@@ -836,7 +854,7 @@
         <div class="icon-preview">
           <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
           <span class="nds-label">خطي</span>
-          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy-label>
+          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy="&lt;i class=&quot;pci pci-stroke pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
             <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
             <span class="nds-label">نسخ HTML</span>
           </button>
@@ -848,7 +866,7 @@
         <div class="icon-preview">
           <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
           <span class="nds-label">ممتلئ</span>
-          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy-label>
+          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy="&lt;i class=&quot;pci pci-solid pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
             <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
             <span class="nds-label">نسخ HTML</span>
           </button>

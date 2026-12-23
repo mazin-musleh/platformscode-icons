@@ -1,0 +1,95 @@
+Managed by NDS IQ
+
+# NDS Plan: Platforms Code Icons
+
+- **Work mode:** changes to existing, conformant NDS pages, and maybe one new page. No port and no rebuild.
+- **Runtime:** 2.3.1 in `site/nds/`, the latest release. It has the same content as the release: 10 files differ in line endings only. `NDS_ROOT` is 2.3.1 too.
+- **Rules:** NDS IQ v4.1.
+- **Host:** static pages on GitHub Pages. `scripts/pages.mjs` writes the site to `_site/`.
+- **Legacy UI libraries:** none.
+- **CSP:** no CSP. GitHub Pages sends none, and the pages have no CSP tag.
+- **Page shape:** side menu as a rail, full width, with the hero in `nds-content`: `layout-console` in `layout/page-layout.md` and `sidemenu-rail` in `ui-shell/sidemenu.md`. Built reference: `examples/console-demo.html`.
+
+## Pages
+
+| Page | Route | Legacy libraries | NDS target | Status |
+|---|---|---|---|---|
+| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Built and Verified |
+| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Built and Verified |
+| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Built and Verified |
+| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Built and Verified |
+| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Built and Verified |
+| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Built and Verified |
+
+`site/share.html` is the source of a picture, not a page. The `/icons/{group}/` pages only redirect.
+
+## Assessment, 2026-12-23
+
+`nds-verify.mjs` ran on `/`, `/ar/`, `/groups/ai/` and `/ar/groups/ai/`, at 1280 and 390 px, with dark mode at 1280 px.
+States: default, no results, solid, icon window and failed load on `/`; default and icon window on `/ar/`; default on the group pages.
+
+- Every state passed the audit with no console errors, except the failed load.
+- The critical CSS in the head is the same as in the release.
+
+### Gaps
+
+- [x] **Failed load has no message.** When `icons.json` or `same.json` does not load, the home page shows an empty area with no text. → Alert, status `error`, with a "Try again" button.
+- [x] **Copy buttons in the icon window have no `data-copy` in the HTML.** `site.js` adds it, so the audit fails when the script stops. → Copy.
+- [x] **No loading state.** The icon area is blank until the icons arrive. → Loading.
+- [x] **No page for a wrong address.** GitHub shows its own 404 page. A renamed group gets a new address, so old links can break. → 404 Template.
+- [x] **`AGENTS.md` conflicts with NDS IQ.** It says to copy markup from ndsvanilla.dev. NDS IQ allows only the docs in `NDS_ROOT`, which match the runtime version.
+
+## Parts, Home
+
+| Part | Component | Use limits |
+|---|---|---|
+| Head | Document Head | Rewrite asset URLs only |
+| Header, section links | Main Navigation | Mark the current link with `data-state="current"` |
+| Icon groups | Side Menu (rail) | No color classes on the menu button |
+| Title area | Hero (sub) | |
+| Trail, group pages | Breadcrumb | Current page as plain text |
+| Share | Share | |
+| Version labels | Tags | Read only, never clickable |
+| Search box | Text Inputs | |
+| Count and search row | Toolbar | No toolbar inside a toolbar |
+| Line and Solid | Content Switcher | A failed load in a panel takes an Alert or Empty, never a Status Section |
+| Icon tiles | Buttons in a Grid | No catalog entry for an icon tile: button knobs in `site.css` |
+| No match | Empty | No own "no results" markup in the container |
+| Loading icons | Loading | |
+| Failed load | Alert | Not a toast: the user must act on it |
+| Pages of icons | Pagination | No nav for a single page |
+| Icon details | Modal, Scroll More | No modal from a modal |
+| Copy HTML | Copy | Show the value beside an icon-only button |
+| Code samples | Code | A `lang-*` class on every `code` |
+| Versions | Accordion | No `role="region"` on the panels |
+| Disclaimer | Alert (inline, neutral) | |
+| Footer | Footer | |
+| Accessibility button | Accessibility | |
+
+## Parts, Not Found
+
+| Part | Component | Use limits |
+|---|---|---|
+| Header, footer, accessibility button | same as Home | No current link |
+| Message | Status Section (image), from the 404 Template | Never without a link. An illustration only on a page with its own artwork, with an empty `alt` |
+| Home link | Buttons | One primary |
+
+GitHub Pages shows `/404.html` at every wrong address. A script in its head sends an address under `/ar/` to `/ar/404.html`. With scripts off, the visitor sees the English page.
+
+## Evidence, 2026-12-23
+
+- **Script:** `nds-verify.mjs` found no problems on `/`, `/ar/`, `/groups/ai/`, `/ar/groups/ai/`, `/404.html` and `/ar/404.html`, at 1280 and 390 px, light, with dark at 1280 px. Failed load is a state on the first four.
+- **References:** `examples/console-demo.html` and `templates/404-template.html`.
+- **Behavior:** the spinner shows until the icons arrive. A 500 on either JSON file shows the alert, and "Try again" recovers. Copy gives the markup of the open icon. A wrong address two folders deep loads every file, and one under `/ar/` opens the Arabic page. The menu test still passes.
+- **Looked at:** failed load on a home page and a group page, loading, no results, icon window and default in both languages, and both 404 pages at desktop and phone width.
+- **Not checked:** the other 60 groups were built by the same script, but not opened one by one.
+
+## Decisions
+
+- Digital stamp: never. `AGENTS.md` rules it out: this is not a government site.
+- Page feedback: left out. The side menu shape does not carry it, and the site has no server to receive answers.
+- [x] `NDS_ASSETS`: keep `site/nds/`, served at `/site/nds/` (owner, 2026-12-23)
+- [x] Gaps to close: all of them (owner, 2026-12-23)
+- [x] 404 page: yes. First one page in both languages, then changed to one page for each language (owner, 2026-12-23)
+- [x] Pacing: `whole plan` (owner, 2026-12-23)
+- [x] All pages confirmed (owner, 2026-12-23)

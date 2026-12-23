@@ -2,8 +2,8 @@
 .pci { display: inline-block; width: 1em; height: 1em; line-height: 1; }
 .icon-grid { --min-width: 150px; --gap: var(--spacing-lg); }
 /* Until the first icons are drawn: room for them, so the page below does not jump, and no "No icons match". */
-.icon-grid[aria-busy="true"] { min-height: 100vh; }
-.icon-grid[aria-busy="true"] > * { visibility: hidden; }
+.icon-grid[aria-busy="true"] { min-height: 100vh; align-content: start; }
+.icon-wait { grid-column: 1 / -1; min-height: 200px; }
 /* A group page has all its tiles in the HTML, and site.js shows 96 at a time. */
 .icon-grid > :nth-child(n + 97) { display: none; }
 /* Arabic page: a typed name reads left to right, so 3-d-view is not d-view-3, but stays on the right side. */

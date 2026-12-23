@@ -72,10 +72,14 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `index.html`, `ar/index.html`, `site/site.css`, `site/site.js` | The preview page, in English and Arabic | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
 | `site/groups.json` | The menu icon and the Arabic name of each Figma group, and `arTitle` when "أيقونات" plus the name is no good title. `npm run gaps` stops on a new group with no entry | Yes |
 | `downloads/font/`, `downloads/svg/` | The README and LICENSE inside each zip: only what its user needs. No build steps | Yes |
-| `_site/` | The site as GitHub serves it: the files it needs, a page for each group at `groups/{group}/` and `ar/groups/{group}/` so that search engines find its icons by name, a page at the old `icons/{group}/` that sends links on, and `sitemap.xml`. Not in git | Never: `pages.mjs` writes it. A new file that the site serves goes in its list |
+| `_site/` | The site as GitHub serves it: the files it needs, a page for each group at `groups/{group}/` and `ar/groups/{group}/` so that search engines find its icons by name, a page at the old `icons/{group}/` that sends links on, `404.html` and `ar/404.html` for a wrong address, and `sitemap.xml`. Not in git | Never: `pages.mjs` writes it. A new file that the site serves goes in its list |
 | `.github/workflows/pages.yml` | Runs `pages.mjs` and publishes `_site/` at each push | Yes |
 | `robots.txt` | Where search engines find the sitemap | Yes |
 | `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
+| `NDS-IQ.md` | The rules for all NDS work | Never: replace it whole, as its last section says |
+| `NDS-PLAN.md` | The NDS work that is planned, open and done | Yes |
+| `NDS-REPORT.md` | What is wrong in NDS itself, for its maintainer | Yes |
+| `.nds/` | One NDS release and its docs, to read. Not in git: the Setup section of `NDS-IQ.md` restores it | Never |
 | `site/nds/` | The NDS Vanilla Template runtime, copied whole from a release | Never: replace the whole folder to upgrade |
 
 **Do not read into context:** `dist/`, `src/svg/`, `icons.json` or `site/nds/` as a whole. Search them, or read one icon.
@@ -119,10 +123,26 @@ It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 - A group page is a main page with less in it. It keeps the Disclaimer and the credits. Its address comes from the Figma group name, so a renamed group gets a new address.
 - Text that `site.js` writes is in its `TEXT`, in both languages. `build.py` writes the version parts of both pages, and `gaps.mjs` their menu and counts.
 - Icon and class names stay in English and left to right: give the element that shows one `dir="ltr"`.
-- **Never guess a component's markup.** Copy it from the component's page on ndsvanilla.dev. `site/site.css` holds only what NDS has no option for.
+- **Never guess a component's markup.** Copy it from its doc in `.nds/_source/`, as `NDS-IQ.md` says. `site/site.css` holds only what NDS has no option for.
 - Use NDS tokens for color, space and type, so dark mode keeps working.
 - Check a change in both languages, in light and dark, at desktop and phone width.
 - Serve the folder over HTTP. The page fetches `icons.json`, so `file://` does not work.
+
+## NDS — National Design System (UI layer)
+
+- `NDS_ROOT` = `.nds/`
+- `NDS_ASSETS` = `site/nds/`
+
+All UI in this project is built with NDS. Before any UI, page, component, styling,
+or asset work — or when unsure whether a task touches NDS — read `NDS-IQ.md` at this
+project's root, top to bottom, once per session. Do no NDS work before that read.
+A compacted or summarized context starts a new session: read the file again before
+more NDS work.
+If the file is missing, stop and ask the dev.
+
+These hold even before the read:
+- Never edit anything under `NDS_ROOT`; never hand-edit NDS files in `NDS_ASSETS`.
+- Never write `.nds-*` markup from memory — copy from the sources `NDS-IQ.md` names.
 
 ## Releases
 

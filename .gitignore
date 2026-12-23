@@ -7,3 +7,4 @@ changes.html
 pci-figma.json
 # npm run pages writes the site here; GitHub does it at each push
 /_site/
+/.nds/

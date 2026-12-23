@@ -16,11 +16,11 @@ const setOf = new Map(JSON.parse(read('same.json')).sets.flatMap((s) => { const 
 const text = (t) => t.replace(/&/g, '&amp;');
 
 const LANGS = [{
-  dir: '', site: 'Platforms Code Icons', more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
+  dir: '', site: 'Platforms Code Icons', home: 'Home', trail: 'Breadcrumb', more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
   title: (g) => `${g.replace(/ Icons$/, '')} Icons`,
   about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the design system of the Digital Government Authority (DGA) of Saudi Arabia, as a web font and SVG files, each in a line and a solid style.${some ? ` Some of them: ${some.join(', ')}.` : ''}`,
 }, {
-  dir: 'ar/', site: 'أيقونات كود المنصات', more: (n) => `أسماء أخرى: ${n}`,
+  dir: 'ar/', site: 'أيقونات كود المنصات', home: 'الرئيسية', trail: 'مسار التنقل', more: (n) => `أسماء أخرى: ${n}`,
   title: (g) => menu[g].arTitle || `أيقونات ${menu[g].ar}`,
   about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الموحد الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}${some ? `، ومنها: ${some.join('، ')}` : ''}.`,
 }];
@@ -62,6 +62,16 @@ function write(lang, group) {
   page = swap(page, `property="og:url" content="${SITE}${dir}"`, `property="og:url" content="${SITE}${path}"`, 'og:url');
   for (const [code, d] of [['en', ''], ['ar', 'ar/'], ['x-default', '']]) page = swap(page, `hreflang="${code}" href="${SITE}${d}"`, `hreflang="${code}" href="${SITE}${d}groups/${slug(group)}/"`, code);
 
+  page = cut(page, /(?<=<section class="nds-hero-section nds-sub"[^>]*>\n)/, `      <nav class="nds-breadcrumb-nav" aria-label="${lang.trail}" data-i18n-aria-label="breadcrumb.breadcrumb">
+        <ol class="nds-breadcrumb">
+          <li><a href="./">${lang.home}</a></li>
+          <li aria-current="page">${text(title)}</li>
+        </ol>
+      </nav>
+`);
+  // The same trail for search engines.
+  const trail = [[lang.home, dir], [title, path]].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + at }));
+  page = swap(page, '</head>', `  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail })}</script>\n</head>`, 'head');
   page = swap(page, '<body>', `<body data-group="${text(group)}">`, 'body');
   page = swap(page, '<li data-state="active">', '<li>', 'active row');
   page = cut(page, new RegExp(`<li>(?=\\s*<a [^>]*data-group="${text(group)}")`), '<li data-state="active">');

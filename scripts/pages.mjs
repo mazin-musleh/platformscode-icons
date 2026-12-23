@@ -12,16 +12,15 @@ const { icons } = JSON.parse(read('icons.json')), menu = JSON.parse(read('site/g
 const names = Object.keys(icons).filter((n) => !icons[n].retired);
 const setOf = new Map(JSON.parse(read('same.json')).sets.flatMap((s) => { const live = s.filter((n) => names.includes(n)); return live.map((n) => [n, live]); }));
 const text = (t) => t.replace(/&/g, '&amp;');
-const ltr = (n) => `<bdi dir="ltr">${n}</bdi>`;
 
 const LANGS = [{
   dir: '', site: 'Platforms Code Icons', more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
   title: (g) => `${g.replace(/ Icons$/, '')} Icons`,
-  about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the design system of the Digital Government Authority (DGA) of Saudi Arabia, as a web font and SVG files, each in a line and a solid style. Some of them: ${some.join(', ')}.`,
+  about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the design system of the Digital Government Authority (DGA) of Saudi Arabia, as a web font and SVG files, each in a line and a solid style.${some ? ` Some of them: ${some.join(', ')}.` : ''}`,
 }, {
   dir: 'ar/', site: 'أيقونات كود المنصات', more: (n) => `أسماء أخرى: ${n}`,
   title: (g) => menu[g].arTitle || `أيقونات ${menu[g].ar}`,
-  about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الموحد الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}، ومنها: ${some.join('، ')}.`,
+  about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الموحد الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}${some ? `، ومنها: ${some.join('، ')}` : ''}.`,
 }];
 
 /** Replaces the one match, or stops: a page must not go out half written. */
@@ -40,6 +39,7 @@ function tilesOf(group) {
 
 function write(lang, group) {
   const { dir } = lang, tiles = tilesOf(group), path = `${dir}icons/${slug(group)}/`, title = lang.title(group);
+  // Icon names in the search result only: on the page, the icons are right below.
   const words = [...new Map(tiles.map((n) => [n.replace(/-.*/, ''), n]).reverse()).values()].reverse().slice(0, 5);
   let page = read(`${dir}index.html`);
 
@@ -54,7 +54,7 @@ function write(lang, group) {
   page = cut(page, /(?<=<meta property="og:title" content=")[^"]*/, text(title));
   for (const key of ['name="description"', 'property="og:description"']) page = cut(page, new RegExp(`(?<=<meta ${key} content=")[^"]*`), text(lang.about(group, tiles.length, words)));
   page = cut(page, /(?<=<h1 class="nds-section-title">)[^<]*/, text(title));
-  page = cut(page, /(?<=<p class="nds-section-description">)[^<]*/, text(lang.about(group, tiles.length, words.map(ltr))));
+  page = cut(page, /(?<=<p class="nds-section-description">)[^<]*/, text(lang.about(group, tiles.length)));
   page = swap(page, `rel="canonical" href="${SITE}${dir}"`, `rel="canonical" href="${SITE}${path}"`, 'canonical');
   page = swap(page, `property="og:url" content="${SITE}${dir}"`, `property="og:url" content="${SITE}${path}"`, 'og:url');
   for (const [code, d] of [['en', ''], ['ar', 'ar/'], ['x-default', '']]) page = swap(page, `hreflang="${code}" href="${SITE}${d}"`, `hreflang="${code}" href="${SITE}${d}icons/${slug(group)}/"`, code);

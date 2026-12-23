@@ -3,7 +3,7 @@ Managed by NDS IQ
 # NDS Plan: Platforms Code Icons
 
 - **Work mode:** changes to existing, conformant NDS pages, and maybe one new page. No port and no rebuild.
-- **Runtime:** 2.3.x-dev.fc9e377a in `site/nds/`, a preview build after 2.3.1, for the Pagination menu fix. `NDS_ROOT` is the same build. Replace both with the next release.
+- **Runtime:** 2.3.x-dev.e38a1413 in `site/nds/`, a preview build after 2.3.1, for the Pagination menu fix and the uncut switch halo in the icon window. `NDS_ROOT` is the same build. Replace both with the next release.
 - **Rules:** NDS IQ v4.1.
 - **Host:** static pages on GitHub Pages. `scripts/pages.mjs` writes the site to `_site/`.
 - **Legacy UI libraries:** none.

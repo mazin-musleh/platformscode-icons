@@ -7,6 +7,27 @@ const TEXT = document.documentElement.lang === 'ar' ? {
   range: (a, b, all) => `Icons ${a} to ${b} of ${all}`, none: '0 icons', more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
   svg: (look, name) => `Download the ${look === 'stroke' ? 'line' : 'solid'} SVG of ${name}`,
 };
+
+// The main menu marks the section in view, as the NDS table of contents does; the HTML marks the first one.
+const spots = [...document.querySelectorAll('.nds-nav-primary a[href^="#"]')].map((link) => ({ link, section: document.querySelector(link.hash) })).filter((s) => s.section);
+let moved = false;
+let clicked = false;  // keeps the clicked item while the page scrolls to it, and when its section is too short to reach the top
+function mark(current) {
+  for (const { link } of spots) {
+    if (link !== current) { link.removeAttribute('data-state'); link.removeAttribute('aria-current'); }
+    else if (!link.dataset.state) { link.dataset.state = 'current'; link.setAttribute('aria-current', 'true'); }
+  }
+}
+function follow() {
+  if (clicked || !spots.length) return;
+  const line = document.getElementById('nds-main-nav').offsetHeight + 41, end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  mark((end && scrollY ? spots.at(-1) : spots.findLast((s) => s.section.getBoundingClientRect().top <= line) || spots[0]).link);
+}
+for (const { link } of spots) link.addEventListener('click', (e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { clicked = true; mark(link); } });
+for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => { clicked = false; moved = true; }, { passive: true, capture: true });
+addEventListener('scroll', () => requestAnimationFrame(follow), { passive: true });
+follow();
+
 const { icons } = await (await fetch(new URL('icons.json', ROOT))).json();
 const groups = Object.fromEntries(Object.entries(icons).filter(([, i]) => !i.retired).map(([n, i]) => [n, i.group]));
 const names = Object.keys(groups);
@@ -109,6 +130,9 @@ pages.addEventListener('nds:pagination:change', (e) => {
 });
 show(names[0]);  // the audit reads a copy button with no text as broken
 filter(Number(asked.get('page')) || 1);
+// The icons push down the section that the address asks for, unless the browser holds it: go there again.
+if (!moved) spots.find((s) => s.link.hash === location.hash)?.section.scrollIntoView({ behavior: 'instant' });
+follow();
 // The page buttons, the tabs and the clear button of the search start with NDS.
 window.NDS?.init.ready.then(() => {
   setPages();

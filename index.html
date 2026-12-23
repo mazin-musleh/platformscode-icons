@@ -786,6 +786,20 @@
               </div>
             </div>
             <div class="nds-block">
+              <h3 class="nds-block-title">Icons That Follow the Page Direction</h3>
+              <p>On a site in Arabic and English, pick the icon that looks right in one language, and add the class that mirrors it in the other. <code class="nds-inline-code">pci-flip-rtl</code> mirrors it on Arabic pages, and <code class="nds-inline-code">pci-flip-ltr</code> on English pages. Each line below is a “next” arrow. Icons such as <code class="nds-inline-code">logout-01</code> and <code class="nds-inline-code">sent</code> are drawn for English pages, so they take <code class="nds-inline-code">pci-flip-rtl</code>. Do not mirror letters, numbers or logos.</p>
+              <div class="nds-code">
+                <div class="nds-code-action">
+                  <button class="nds-btn nds-subtle nds-copy nds-icon-only" aria-label="Copy code" data-i18n-aria-label="copy.copy_code">
+                    <i class="nds-icon nds-hgi-copy-01"></i>
+                  </button>
+                </div>
+                <code class="lang-html">
+&lt;i class="pci pci-stroke pci-arrow-right-01 pci-flip-rtl" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pci pci-stroke pci-arrow-left-01 pci-flip-ltr" aria-hidden="true"&gt;&lt;/i&gt;</code>
+              </div>
+            </div>
+            <div class="nds-block">
               <h3 class="nds-block-title">Font Files</h3>
               <p>The font is split into files of 25 icons, and the browser downloads only the files a page uses. To load one complete font file for each style instead, link <code class="nds-inline-code">pci-full.min.css</code>.</p>
             </div>
@@ -886,34 +900,76 @@
     </div>
     <div class="nds-card-content nds-scroll-more">
       <div class="nds-scroll-more-content">
-        <div class="nds-grid" style="--max-col: 2;">
-        <div class="icon-preview">
-          <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
-          <span class="nds-label">Line</span>
-          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy="&lt;i class=&quot;pci pci-stroke pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
-            <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
-            <span class="nds-label">Copy HTML</span>
-          </button>
-          <a class="nds-btn nds-secondary-outline nds-md" data-svg="stroke" href="#" download>
-            <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
-            <span class="nds-label">Download SVG</span>
-          </a>
+        <div class="nds-form-container nds-select" id="icon-modal-flip">
+          <div class="nds-form-header">
+            <label for="icon-flip">
+              <span class="nds-label">Flip the icon</span>
+            </label>
+          </div>
+          <div class="nds-form-control">
+            <input type="text" id="icon-flip" class="nds-input nds-select-input" readonly>
+            <input type="hidden" name="icon-flip" class="nds-select-value" value="none">
+            <div class="nds-select-dropdown" hidden>
+              <div class="nds-select-options">
+                  <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="none">
+                    <i class="pci pci-stroke" data-flip="none" aria-hidden="true"></i>
+                    <span class="nds-option-text">
+                      <span class="nds-label">No flip</span>
+                      <span class="nds-description">Stays as drawn on every page</span>
+                    </span>
+                  </button>
+                  <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="rtl">
+                    <i class="pci pci-stroke" data-flip="rtl" aria-hidden="true"></i>
+                    <span class="nds-option-text">
+                      <span class="nds-label">Flip on Arabic pages (RTL)</span>
+                      <span class="nds-description">Stays as drawn on English pages</span>
+                    </span>
+                  </button>
+                  <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="ltr">
+                    <i class="pci pci-stroke" data-flip="ltr" aria-hidden="true"></i>
+                    <span class="nds-option-text">
+                      <span class="nds-label">Flip on English pages (LTR)</span>
+                      <span class="nds-description">Stays as drawn on Arabic pages</span>
+                    </span>
+                  </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="icon-preview">
-          <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
-          <span class="nds-label">Solid</span>
-          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy="&lt;i class=&quot;pci pci-solid pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
-            <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
-            <span class="nds-label">Copy HTML</span>
-          </button>
-          <a class="nds-btn nds-secondary-outline nds-md" data-svg="solid" href="#" download>
-            <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
-            <span class="nds-label">Download SVG</span>
-          </a>
-        </div>
+        <div class="nds-grid icon-previews" style="--max-col: 2;">
+          <div class="nds-card nds-stroke">
+            <div class="nds-card-content icon-preview">
+              <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
+              <span class="nds-label">Line</span>
+              <div class="icon-actions">
+                <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy="&lt;i class=&quot;pci pci-stroke pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
+                  <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
+                  <span class="nds-label">Copy HTML</span>
+                </button>
+                <a class="nds-btn nds-secondary-outline nds-md nds-icon-only nds-tooltip" data-svg="stroke" href="src/svg/home-01-stroke.svg" title="Download SVG" download>
+                  <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nds-card nds-stroke">
+            <div class="nds-card-content icon-preview">
+              <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
+              <span class="nds-label">Solid</span>
+              <div class="icon-actions">
+                <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy="&lt;i class=&quot;pci pci-solid pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
+                  <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
+                  <span class="nds-label">Copy HTML</span>
+                </button>
+                <a class="nds-btn nds-secondary-outline nds-md nds-icon-only nds-tooltip" data-svg="solid" href="src/svg/home-01-solid.svg" title="Download SVG" download>
+                  <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
         <div id="icon-modal-names" hidden>
-          <p>This icon also works under these names:</p>
+          <p>Other names:</p>
           <div class="nds-tags"></div>
         </div>
       </div>

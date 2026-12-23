@@ -51,7 +51,7 @@ const grids = document.querySelectorAll('.icon-grid');
 let found = names, page = 1, style = 'stroke';
 const group = document.body.dataset.group || '';  // a group page shows its own icons; a search looks in all of them
 
-const markup = (name, look) => `<i class="pci pci-${look} pci-${name}" aria-hidden="true"></i>`;
+const markup = (name, look, more = '') => `<i class="pci pci-${look} pci-${name}${more}" aria-hidden="true"></i>`;
 const others = (name) => (same.get(name) || []).filter((n) => n !== name);
 
 function tile(name) {
@@ -95,13 +95,27 @@ function filter(first = 1) {
   setPages();
 }
 
+const flipField = document.querySelector('#icon-modal-flip .nds-form-control');
+const flipIcons = [...flipField.querySelectorAll('[data-flip]')];  // found now: the open list moves out of the window
+let opened, flip = 'none';  // flip: the pages that mirror the icon, none, rtl or ltr
+
 function show(name) {
+  opened = name;
+  if (flip !== 'none') window.NDS?.CustomSelect?.setValue(flipField, 'none');  // each icon starts with no flip
+  flip = 'none';
+  paint();
+}
+
+function paint() {
+  const name = opened, flipClass = (to) => (to === 'none' ? '' : ` pci-flip-${to}`), more = flipClass(flip);
+  // The open list covers the previews, so each choice shows the icon as its preview will be.
+  for (const icon of flipIcons) icon.className = `pci pci-${style} pci-${name}${flipClass(icon.dataset.flip)}`;
   document.getElementById('icon-modal-title').textContent = name;
-  document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}`;
+  document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}${more}`;
   document.getElementById('icon-modal-group').textContent = menu.querySelector(`a[data-group="${groups[name]}"] .nds-label`).textContent;
   for (const look of STYLES) {
-    modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}`;
-    modal.querySelector(`[data-copy-html="${look}"]`).dataset.copy = markup(name, look);
+    modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}${more}`;
+    modal.querySelector(`[data-copy-html="${look}"]`).dataset.copy = markup(name, look, more);
     const svg = modal.querySelector(`[data-svg="${look}"]`);
     svg.href = new URL(`src/svg/${name}-${look}.svg`, ROOT);
     svg.setAttribute('aria-label', TEXT.svg(look, name));
@@ -132,6 +146,7 @@ grids.forEach((grid) => grid.addEventListener('click', (e) => {
   show(name);
   window.NDS?.Modal?.open(modal);
 }));
+flipField.addEventListener('nds:custom-select:change', (e) => { flip = e.detail.value || 'none'; paint(); });
 pages.addEventListener('nds:pagination:change', (e) => {
   page = e.detail.page;
   draw();

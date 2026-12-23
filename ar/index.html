@@ -786,6 +786,20 @@
               </div>
             </div>
             <div class="nds-block">
+              <h3 class="nds-block-title">أيقونات تتبع اتجاه الصفحة</h3>
+              <p>إذا كان الموقع بالعربية والإنجليزية، فاختر الأيقونة المناسبة لإحدى اللغتين، ثم أضف القيمة التي تعكسها في الأخرى. تعكسها <code class="nds-inline-code" dir="ltr">pci-flip-rtl</code> في الصفحات العربية، وتعكسها <code class="nds-inline-code" dir="ltr">pci-flip-ltr</code> في الصفحات الإنجليزية. وكل سطر أدناه هو سهم «التالي». أما أيقونات مثل <code class="nds-inline-code" dir="ltr">logout-01</code> و<code class="nds-inline-code" dir="ltr">sent</code> فمرسومة للصفحات الإنجليزية، لذلك استخدم معها <code class="nds-inline-code" dir="ltr">pci-flip-rtl</code>. ولا تعكس الحروف أو الأرقام أو الشعارات.</p>
+              <div class="nds-code">
+                <div class="nds-code-action">
+                  <button class="nds-btn nds-subtle nds-copy nds-icon-only" aria-label="نسخ الشيفرة" data-i18n-aria-label="copy.copy_code">
+                    <i class="nds-icon nds-hgi-copy-01"></i>
+                  </button>
+                </div>
+                <code class="lang-html">
+&lt;i class="pci pci-stroke pci-arrow-right-01 pci-flip-rtl" aria-hidden="true"&gt;&lt;/i&gt;
+&lt;i class="pci pci-stroke pci-arrow-left-01 pci-flip-ltr" aria-hidden="true"&gt;&lt;/i&gt;</code>
+              </div>
+            </div>
+            <div class="nds-block">
               <h3 class="nds-block-title">ملفات الخط</h3>
               <p>يتكون الخط من ملفات صغيرة يضم كل منها 25 أيقونة، فلا يحمّل المتصفح إلا ما تحتاجه الصفحة. وإذا كان الأنسب للمشروع ملفاً واحداً كاملاً لكل نمط، فاستخدم <code class="nds-inline-code" dir="ltr">pci-full.min.css</code> بدلاً من <code class="nds-inline-code" dir="ltr">pci.min.css</code>.</p>
             </div>
@@ -850,34 +864,76 @@
     </div>
     <div class="nds-card-content nds-scroll-more">
       <div class="nds-scroll-more-content">
-        <div class="nds-grid" style="--max-col: 2;">
-        <div class="icon-preview">
-          <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
-          <span class="nds-label">خطي</span>
-          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy="&lt;i class=&quot;pci pci-stroke pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
-            <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
-            <span class="nds-label">نسخ HTML</span>
-          </button>
-          <a class="nds-btn nds-secondary-outline nds-md" data-svg="stroke" href="#" download>
-            <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
-            <span class="nds-label">تنزيل SVG</span>
-          </a>
+        <div class="nds-form-container nds-select" id="icon-modal-flip">
+          <div class="nds-form-header">
+            <label for="icon-flip">
+              <span class="nds-label">عكس الأيقونة</span>
+            </label>
+          </div>
+          <div class="nds-form-control">
+            <input type="text" id="icon-flip" class="nds-input nds-select-input" readonly>
+            <input type="hidden" name="icon-flip" class="nds-select-value" value="none">
+            <div class="nds-select-dropdown" hidden>
+              <div class="nds-select-options">
+                  <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="none">
+                    <i class="pci pci-stroke" data-flip="none" aria-hidden="true"></i>
+                    <span class="nds-option-text">
+                      <span class="nds-label">بدون عكس</span>
+                      <span class="nds-description">تبقى كما هي في كل الصفحات</span>
+                    </span>
+                  </button>
+                  <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="rtl">
+                    <i class="pci pci-stroke" data-flip="rtl" aria-hidden="true"></i>
+                    <span class="nds-option-text">
+                      <span class="nds-label">عكس في الصفحات العربية (RTL)</span>
+                      <span class="nds-description">تبقى كما هي في الصفحات الإنجليزية</span>
+                    </span>
+                  </button>
+                  <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="ltr">
+                    <i class="pci pci-stroke" data-flip="ltr" aria-hidden="true"></i>
+                    <span class="nds-option-text">
+                      <span class="nds-label">عكس في الصفحات الإنجليزية (LTR)</span>
+                      <span class="nds-description">تبقى كما هي في الصفحات العربية</span>
+                    </span>
+                  </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="icon-preview">
-          <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
-          <span class="nds-label">ممتلئ</span>
-          <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy="&lt;i class=&quot;pci pci-solid pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
-            <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
-            <span class="nds-label">نسخ HTML</span>
-          </button>
-          <a class="nds-btn nds-secondary-outline nds-md" data-svg="solid" href="#" download>
-            <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
-            <span class="nds-label">تنزيل SVG</span>
-          </a>
-        </div>
+        <div class="nds-grid icon-previews" style="--max-col: 2;">
+          <div class="nds-card nds-stroke">
+            <div class="nds-card-content icon-preview">
+              <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
+              <span class="nds-label">خطي</span>
+              <div class="icon-actions">
+                <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy="&lt;i class=&quot;pci pci-stroke pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
+                  <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
+                  <span class="nds-label">نسخ HTML</span>
+                </button>
+                <a class="nds-btn nds-secondary-outline nds-md nds-icon-only nds-tooltip" data-svg="stroke" href="../src/svg/home-01-stroke.svg" title="تنزيل SVG" download>
+                  <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="nds-card nds-stroke">
+            <div class="nds-card-content icon-preview">
+              <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
+              <span class="nds-label">ممتلئ</span>
+              <div class="icon-actions">
+                <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy="&lt;i class=&quot;pci pci-solid pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
+                  <i class="nds-icon nds-hgi-copy-01" aria-hidden="true"></i>
+                  <span class="nds-label">نسخ HTML</span>
+                </button>
+                <a class="nds-btn nds-secondary-outline nds-md nds-icon-only nds-tooltip" data-svg="solid" href="../src/svg/home-01-solid.svg" title="تنزيل SVG" download>
+                  <i class="pci pci-stroke pci-download-01" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
         <div id="icon-modal-names" hidden>
-          <p>تعمل هذه الأيقونة أيضاً بالأسماء التالية:</p>
+          <p>أسماء أخرى:</p>
           <div class="nds-tags"></div>
         </div>
       </div>

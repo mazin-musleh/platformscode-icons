@@ -14,10 +14,10 @@ Managed by NDS IQ
 
 | Page | Route | Legacy libraries | NDS target | Status |
 |---|---|---|---|---|
-| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Built and Verified |
-| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Built and Verified |
-| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Built and Verified |
-| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Built and Verified |
+| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Awaiting Verification |
+| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Awaiting Verification |
+| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Awaiting Verification |
+| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Awaiting Verification |
 | Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Built and Verified |
 | Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Built and Verified |
 
@@ -51,6 +51,9 @@ States: default, no results, solid, icon window and failed load on `/`; default 
 | Share | Share | |
 | Version labels | Tags | Read only, never clickable |
 | Search box | Text Inputs | |
+| Flip the icon, in the icon window | Custom Select (icon and description) | An icon has `aria-hidden`. A description is one short line. Change it from a script with `setValue()` |
+| Each style, in the icon window | Card (stroke) | |
+| Download SVG, in the icon window | Button (icon only) with a Tooltip | Needs an `aria-label` |
 | Count and search row | Toolbar | No toolbar inside a toolbar |
 | Line and Solid | Content Switcher | A failed load in a panel takes an Alert or Empty, never a Status Section |
 | Icon tiles | Buttons in a Grid | No catalog entry for an icon tile: button knobs in `site.css` |
@@ -83,6 +86,12 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - **Behavior:** the spinner shows until the icons arrive. A 500 on either JSON file shows the alert, and "Try again" recovers. Copy gives the markup of the open icon. A wrong address two folders deep loads every file, and one under `/ar/` opens the Arabic page. The menu test still passes.
 - **Looked at:** failed load on a home page and a group page, loading, no results, icon window and default in both languages, and both 404 pages at desktop and phone width.
 - **Not checked:** the other 60 groups were built by the same script, but not opened one by one.
+
+## Evidence, 2026-12-23, flip options
+
+- **Script:** `nds-verify.mjs` found no problems on `/`, `/ar/`, `/groups/arrows/` and `/ar/groups/arrows/`: default, each flip option, and a failed load of either JSON file.
+- **Behavior:** each option adds its class, or none, to the copied HTML. The icon turns in the window when the class applies to that page. The name and the SVG stay.
+- **Looked at:** the window with a flip option in both languages, at both widths, and in dark mode; the default page in both languages; failed load in English.
 
 ## Decisions
 

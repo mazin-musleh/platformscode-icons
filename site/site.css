@@ -13,10 +13,15 @@
 .icon-grid .nds-label { text-align: center; white-space: normal; }
 #usage .nds-code { margin-block-start: var(--spacing-lg); }
 .icon-same { color: var(--text-secondary-paragraph); font-size: var(--typo-text-xs-FS); font-weight: 400; }
+.icon-previews { margin-block-start: var(--spacing-2xl); }
 .icon-preview { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); }
 .icon-preview > .pci { font-size: 96px; }
-#icon-modal-names { margin-block-start: var(--spacing-3xl); }
-#icon-modal-names .nds-tags { margin-block-start: var(--spacing-lg); }
+.icon-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-md); width: 100%; }
+.icon-actions .nds-copy { --btn-width: 100%; }
+/* On a phone, the two buttons fit one row only without the copy icon. */
+@media (max-width: 480px) { .icon-actions .nds-copy { --btn-padding: var(--spacing-xs); } .icon-actions .nds-copy > .nds-icon { display: none; } }
+@media (max-width: 359px) { .icon-actions { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+#icon-modal-names { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-md); margin-block-start: var(--spacing-2xl); }
 /* In dark mode the tag's own fill on top of the active row leaves its number below AA contrast. */
 [data-theme~="dark"] #icon-groups [data-state~="active"] .nds-tag { background: transparent; }
 [data-theme~="dark"] #icon-groups [data-state~="active"] .nds-tag .nds-label { color: var(--text-oncolor-primary); }

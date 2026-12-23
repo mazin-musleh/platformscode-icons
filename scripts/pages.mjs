@@ -3,6 +3,7 @@
 // icons/{group}/ was the first address: a page there sends the visitor on, for links made before.
 //   npm run pages      after build.py or an edit to index.html, ar/index.html or groups.json; npm run gaps runs it too
 // Search engines read the icon names here: the main page gets its icons from JavaScript.
+import { createHash } from 'node:crypto';
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -159,5 +160,11 @@ for (const f of svgs) {
 for (const f of ['index.html', 'ar/index.html', 'site', 'dist', 'icons.json', 'same.json', 'robots.txt', 'CNAME']) cpSync(join(ROOT, f), join(OUT, f), { recursive: true });
 for (const lang of LANGS) for (const group of groups) urls.push(write(lang, group));
 LANGS.forEach(notFound);
+// A new address for each change, as the fonts have: a page with an old stylesheet from the cache shows no new icon.
+const stamp = Object.fromEntries(['dist/css/pci.min.css', 'site/site.css', 'site/site.js'].map((f) => [f, createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8)]));
+for (const path of [...urls.map((u) => `${u}index.html`), '404.html', 'ar/404.html']) {
+  const page = readFileSync(join(OUT, path), 'utf8');
+  writeFileSync(join(OUT, path), page.replace(/(["'](?:\.\.\/|\/)*)(dist\/css\/pci\.min\.css|site\/site\.(?:css|js))(?=["'])/g, (_, start, f) => `${start}${f}?v=${stamp[f]}`));
+}
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`${urls.length - 2} group pages, ${urls.length} addresses in sitemap.xml`);

@@ -15,14 +15,19 @@ const names = Object.keys(icons).filter((n) => !icons[n].retired);
 const setOf = new Map(JSON.parse(read('same.json')).sets.flatMap((s) => { const live = s.filter((n) => names.includes(n)); return live.map((n) => [n, live]); }));
 const text = (t) => t.replace(/&/g, '&amp;');
 
+// Arabic counts 3 to 10 with the plural, and 11 to 99 with the singular.
+const arCount = (n) => `${n} ${new Intl.PluralRules('ar').select(n) === 'few' ? 'أيقونات' : 'أيقونة'}`;
+
 const LANGS = [{
   dir: '', site: 'Platforms Code Icons', home: 'Home', trail: 'Breadcrumb', lost: ['Page not found', 'The page you are looking for was moved or does not exist.', 'Back to Home'], more: (n) => `+${n} ${n === 1 ? 'name' : 'names'}`,
   title: (g) => `${g.replace(/ Icons$/, '')} Icons`,
-  about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the design system of the Digital Government Authority (DGA) of Saudi Arabia, as a web font and SVG files, each in a line and a solid style.${some ? ` Some of them: ${some.join(', ')}.` : ''}`,
+  about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the DGA design system, as a web font and SVG files: ${some.join(', ')}.`,
+  hero: (g, n) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, in line and solid styles, as a web font and SVG files.`,
 }, {
   dir: 'ar/', site: 'أيقونات كود المنصات', home: 'الرئيسية', trail: 'مسار التنقل', lost: ['الصفحة غير موجودة', 'الصفحة التي تبحث عنها نُقلت أو أنها غير موجودة.', 'العودة إلى الرئيسية'], more: (n) => `أسماء أخرى: ${n}`,
   title: (g) => menu[g].arTitle || `أيقونات ${menu[g].ar}`,
-  about: (g, n, some) => `${menu[g].arTitle || `أيقونات ${menu[g].ar}`} من كود المنصات، نظام التصميم الموحد الصادر عن هيئة الحكومة الرقمية، في خط ويب وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. عدد الأيقونات ${n}${some ? `، ومنها: ${some.join('، ')}` : ''}.`,
+  about: (g, n, some) => `${arCount(n)} من كود المنصات، نظام التصميم الموحد، في خط ويب وملفات SVG، منها: ${some.join('، ')}.`,
+  hero: (g, n) => `${arCount(n)} من كود المنصات بنمطين: خطي وممتلئ، في خط ويب وملفات SVG.`,
 }];
 
 /** Replaces the one match, or stops: a page must not go out half written. */
@@ -57,7 +62,7 @@ function write(lang, group) {
   page = cut(page, /(?<=<meta property="og:title" content=")[^"]*/, text(title));
   for (const key of ['name="description"', 'property="og:description"']) page = cut(page, new RegExp(`(?<=<meta ${key} content=")[^"]*`), text(lang.about(group, tiles.length, words)));
   page = cut(page, /(?<=<h1 class="nds-section-title">)[^<]*/, text(title));
-  page = cut(page, /(?<=<p class="nds-section-description">)[^<]*/, text(lang.about(group, tiles.length)));
+  page = cut(page, /(?<=<p class="nds-section-description">)[^<]*/, text(lang.hero(group, tiles.length)));
   page = swap(page, `rel="canonical" href="${SITE}${dir}"`, `rel="canonical" href="${SITE}${path}"`, 'canonical');
   page = swap(page, `property="og:url" content="${SITE}${dir}"`, `property="og:url" content="${SITE}${path}"`, 'og:url');
   for (const [code, d] of [['en', ''], ['ar', 'ar/'], ['x-default', '']]) page = swap(page, `hreflang="${code}" href="${SITE}${d}"`, `hreflang="${code}" href="${SITE}${d}groups/${slug(group)}/"`, code);

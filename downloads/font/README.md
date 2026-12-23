@@ -22,6 +22,8 @@ The Platforms Code (كود المنصات) icons as a web font, in a line and a 
 
 On a site in Arabic and English, pick the icon that looks right in one language, and add the class that mirrors it in the other: `pci-flip-rtl` mirrors it on right-to-left pages, and `pci-flip-ltr` on left-to-right pages. "Next" is `pci-arrow-right-01 pci-flip-rtl` or `pci-arrow-left-01 pci-flip-ltr`. Do not mirror letters, numbers or logos.
 
+The class follows the nearest `dir`, on `<html>` or on any element around the icon. CSS `direction` alone does not flip an icon. Browsers from before 2024 may flip an icon wrongly where a page mixes directions.
+
 Find the icon names at https://icons.ndsvanilla.dev/
 
 ## Files

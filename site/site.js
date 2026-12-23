@@ -108,13 +108,14 @@ function show(name) {
 
 function paint() {
   const name = opened, flipClass = (to) => (to === 'none' ? '' : ` pci-flip-${to}`), more = flipClass(flip);
-  // The open list covers the previews, so each choice shows the icon as its preview will be.
+  // Each flip choice has its own dir in the HTML, so its icon shows mirrored on both pages.
   for (const icon of flipIcons) icon.className = `pci pci-${style} pci-${name}${flipClass(icon.dataset.flip)}`;
   document.getElementById('icon-modal-title').textContent = name;
   document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}${more}`;
   document.getElementById('icon-modal-group').textContent = menu.querySelector(`a[data-group="${groups[name]}"] .nds-label`).textContent;
+  modal.querySelector('.icon-previews').toggleAttribute('data-flipped', flip !== 'none');  // both page directions, or one icon
   for (const look of STYLES) {
-    modal.querySelector(`[data-preview="${look}"]`).className = `pci pci-${look} pci-${name}${more}`;
+    for (const icon of modal.querySelectorAll(`[data-preview="${look}"]`)) icon.className = `pci pci-${look} pci-${name}${more}`;
     modal.querySelector(`[data-copy-html="${look}"]`).dataset.copy = markup(name, look, more);
     const svg = modal.querySelector(`[data-svg="${look}"]`);
     svg.href = new URL(`src/svg/${name}-${look}.svg`, ROOT);

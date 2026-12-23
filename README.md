@@ -99,6 +99,8 @@ On a site in Arabic and English, pick the icon that looks right in one language,
 
 Do not mirror letters, numbers or logos.
 
+The class follows the nearest `dir`, on `<html>` or on any element around the icon. CSS `direction` alone does not flip an icon. Browsers from before 2024 may flip an icon wrongly where a page mixes directions.
+
 ## Build
 
 > **For contributors only.** To use the font, download a release. You need no build tools for that.

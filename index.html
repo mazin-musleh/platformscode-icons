@@ -919,14 +919,14 @@
                     </span>
                   </button>
                   <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="rtl">
-                    <i class="pci pci-stroke" data-flip="rtl" aria-hidden="true"></i>
+                    <i class="pci pci-stroke" data-flip="rtl" dir="rtl" aria-hidden="true"></i>
                     <span class="nds-option-text">
                       <span class="nds-label">Flip on Arabic pages (RTL)</span>
                       <span class="nds-description">Stays as drawn on English pages</span>
                     </span>
                   </button>
                   <button type="button" class="nds-btn nds-subtle nds-select-option" data-value="ltr">
-                    <i class="pci pci-stroke" data-flip="ltr" aria-hidden="true"></i>
+                    <i class="pci pci-stroke" data-flip="ltr" dir="ltr" aria-hidden="true"></i>
                     <span class="nds-option-text">
                       <span class="nds-label">Flip on English pages (LTR)</span>
                       <span class="nds-description">Stays as drawn on Arabic pages</span>
@@ -939,7 +939,16 @@
         <div class="nds-grid icon-previews" style="--max-col: 2;">
           <div class="nds-card nds-stroke">
             <div class="nds-card-content icon-preview">
-              <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
+              <div class="icon-sides">
+                <span class="icon-side" dir="ltr">
+                  <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
+                  <span>English</span>
+                </span>
+                <span class="icon-side" dir="rtl">
+                  <i class="pci pci-stroke" data-preview="stroke" aria-hidden="true"></i>
+                  <span>Arabic</span>
+                </span>
+              </div>
               <span class="nds-label">Line</span>
               <div class="icon-actions">
                 <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="stroke" data-copy="&lt;i class=&quot;pci pci-stroke pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>
@@ -954,7 +963,16 @@
           </div>
           <div class="nds-card nds-stroke">
             <div class="nds-card-content icon-preview">
-              <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
+              <div class="icon-sides">
+                <span class="icon-side" dir="ltr">
+                  <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
+                  <span>English</span>
+                </span>
+                <span class="icon-side" dir="rtl">
+                  <i class="pci pci-solid" data-preview="solid" aria-hidden="true"></i>
+                  <span>Arabic</span>
+                </span>
+              </div>
               <span class="nds-label">Solid</span>
               <div class="icon-actions">
                 <button type="button" class="nds-btn nds-primary nds-md nds-copy" data-copy-html="solid" data-copy="&lt;i class=&quot;pci pci-solid pci-home-01&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;" data-copy-label>

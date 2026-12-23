@@ -93,6 +93,13 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - **Behavior:** each option adds its class, or none, to the copied HTML. The icon turns in the window when the class applies to that page. The name and the SVG stay.
 - **Looked at:** the window with a flip option in both languages, at both widths, and in dark mode; the default page in both languages; failed load in English.
 
+## Evidence, 2026-12-23, both directions in the icon window
+
+- **Change:** after a flip choice, each card shows the icon on an English and on an Arabic page. With no flip it shows one icon, as before. In the list, each flip option shows the mirrored icon.
+- **Script:** `nds-verify.mjs` found no problems on `/`, `/ar/`, `/groups/arrows/` and `/ar/groups/arrows/`: default, icon window, each flip option, and a failed load of either JSON file.
+- **Behavior:** each choice mirrors only its own side, also when picked with the keyboard. The copied HTML has its class. The next icon starts with no flip.
+- **Looked at:** the window in both languages at 1280 px in dark mode, and at 390 and 320 px in light mode; default and failed load in English.
+
 ## Decisions
 
 - Digital stamp: never. `AGENTS.md` rules it out: this is not a government site.

@@ -15,7 +15,12 @@
 .icon-same { color: var(--text-secondary-paragraph); font-size: var(--typo-text-xs-FS); font-weight: 400; }
 .icon-previews { margin-block-start: var(--spacing-2xl); }
 .icon-preview { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); }
-.icon-preview > .pci { font-size: 96px; }
+.icon-sides { display: flex; justify-content: center; gap: var(--spacing-lg); }
+.icon-side { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md); color: var(--text-secondary-paragraph); font-size: var(--typo-text-xs-FS); text-align: center; }
+.icon-side > .pci { color: var(--text-default); font-size: 96px; }
+.icon-previews[data-flipped] .icon-side > .pci { font-size: 56px; }
+/* With no flip both directions look the same: one icon, with no caption. */
+.icon-previews:not([data-flipped]) :is(.icon-side + .icon-side, .icon-side > span) { display: none; }
 .icon-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--spacing-md); width: 100%; }
 .icon-actions .nds-copy { --btn-width: 100%; }
 /* On a phone, the two buttons fit one row only without the copy icon. */

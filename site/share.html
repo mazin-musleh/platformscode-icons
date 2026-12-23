@@ -1,23 +1,22 @@
 <!doctype html>
 <!-- The picture of a shared link: a 1200 x 630 screenshot of this page, saved as share.png. -->
 <meta charset="utf-8">
+<link rel="stylesheet" href="nds/css/nds.critical.min.css">
 <link rel="stylesheet" href="../dist/css/pci.min.css">
 <style>
-  @font-face { font-family: "Plex"; font-weight: 700; src: url("nds/fonts/IBMPlexSans-Bold-Latin1.woff2"); }
-  @font-face { font-family: "Plex"; font-weight: 400; src: url("nds/fonts/IBMPlexSans-Regular-Latin1.woff2"); }
-  @font-face { font-family: "Plex Arabic"; font-weight: 700; src: url("nds/fonts/IBMPlexSansArabic-SemiBold.woff2"); }
-  body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; background: radial-gradient(900px 700px at 90% 40%, #e4f5ec 0%, #f6fbf8 50%, #fff 100%); color: #0f2a1e; font: 400 28px/1.4 "Plex", system-ui, sans-serif; }
-  .text { position: absolute; inset: 0 auto 56px 72px; width: 560px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
-  h1 { font-size: 80px; line-height: 1; letter-spacing: -.02em; margin: 0 0 18px; }
-  .ar { font: 700 34px/1.4 "Plex Arabic"; color: #4b6157; margin: 0 0 28px; }
-  .what { font-size: 30px; margin: 0 0 34px; }
-  code { font: 700 23px/1 Consolas, monospace; background: #0f2a1e; color: #fff; border-radius: 12px; padding: 18px 22px; white-space: nowrap; }
-  code b { color: #8ff0bd; }
-  .by { position: absolute; inset: auto auto 36px 72px; margin: 0; font-size: 18px; color: #4b6157; }
+  /* Colors, corners, spaces and fonts are NDS tokens. The text is larger than a page's: a shared picture is seen small. */
+  body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: radial-gradient(900px 700px at 90% 40%, var(--colors-primary-100) 0%, var(--colors-primary-25) 50%, var(--colors-base-white) 100%); color: var(--text-display); font: var(--font-weight-regular) 28px/1.4 var(--nds-font-family); }
+  .text { position: absolute; inset: 0 auto var(--spacing-7xl) var(--spacing-7xl); width: 580px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  h1 { font-size: 80px; font-weight: var(--font-weight-bold); line-height: 1; letter-spacing: -.02em; margin: 0 0 var(--spacing-2xl); }
+  .ar { font-size: 34px; font-weight: var(--font-weight-semibold); color: var(--text-primary-paragraph); margin: 0 0 var(--spacing-3xl); }
+  .what { font-size: 30px; margin: 0 0 var(--spacing-4xl); }
+  code { font: 700 23px/1 Consolas, monospace; background: var(--colors-primary-950); color: var(--text-oncolor-primary); border-radius: var(--radius-md); padding: var(--spacing-2xl) var(--spacing-3xl); white-space: nowrap; }
+  code b { color: var(--colors-primary-300); }
+  .by { position: absolute; inset: auto auto var(--spacing-5xl) var(--spacing-7xl); margin: 0; font-size: 18px; line-height: 1.4; color: var(--text-primary-paragraph); }
   /* The wall runs off three edges and fades toward the text. */
-  .wall { position: absolute; inset: -46px -40px -46px 660px; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 14px; mask-image: linear-gradient(90deg, transparent, #000 34%); }
-  .wall span { display: grid; place-items: center; font-size: 54px; color: #1b5e42; background: #fff; border: 1px solid #d9e8e0; border-radius: 18px; }
-  .wall .hot { background: #1b8354; color: #fff; border-color: transparent; }
+  .wall { position: absolute; inset: calc(-1 * var(--spacing-6xl)) calc(-1 * var(--spacing-5xl)) calc(-1 * var(--spacing-6xl)) 660px; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: var(--spacing-lg); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .wall span { display: grid; place-items: center; font-size: 54px; color: var(--colors-primary-800); background: var(--background-card); border: 1px solid var(--border-neutral-secondary); border-radius: var(--radius-lg); }
+  .wall .hot { background: var(--background-primary); color: var(--text-oncolor-primary); border-color: transparent; }
 </style>
 <div class="wall"><span><i class="pci pci-stroke pci-al-faisaliyyah"></i></span><span><i class="pci pci-stroke pci-dallah-01"></i></span><span><i class="pci pci-stroke pci-dates-plate"></i></span><span><i class="pci pci-stroke pci-oud"></i></span><span><i class="pci pci-stroke pci-falcon"></i></span><span><i class="pci pci-stroke pci-al-masmak-palace-02"></i></span><span><i class="pci pci-stroke pci-bisht"></i></span><span><i class="pci pci-stroke pci-mubkhara-01"></i></span><span><i class="pci pci-stroke pci-kingdom-tower"></i></span><span><i class="pci pci-stroke pci-sidra-tree"></i></span><span><i class="pci pci-stroke pci-hegra"></i></span><span><i class="pci pci-stroke pci-saudi-shemagh"></i></span><span class="hot"><i class="pci pci-stroke pci-camel"></i></span><span><i class="pci pci-stroke pci-khuzama"></i></span><span><i class="pci pci-stroke pci-riyadh-water-tower"></i></span><span><i class="pci pci-stroke pci-arabian-horse"></i></span><span><i class="pci pci-stroke pci-mosque-location"></i></span><span><i class="pci pci-stroke pci-makkah"></i></span><span><i class="pci pci-stroke pci-tafsha"></i></span><span><i class="pci pci-stroke pci-ithra-library"></i></span><span><i class="pci pci-stroke pci-najran-heritage"></i></span><span><i class="pci pci-stroke pci-nakhlah"></i></span><span><i class="pci pci-stroke pci-drum"></i></span><span><i class="pci pci-stroke pci-tent"></i></span><span><i class="pci pci-stroke pci-saudi-coffee-fenjan"></i></span><span><i class="pci pci-stroke pci-medina"></i></span><span><i class="pci pci-stroke pci-jambiya"></i></span><span><i class="pci pci-stroke pci-aramco-tower"></i></span><span><i class="pci pci-stroke pci-clock-tower"></i></span><span><i class="pci pci-stroke pci-elephant-mountain"></i></span></div>
 <div class="text">

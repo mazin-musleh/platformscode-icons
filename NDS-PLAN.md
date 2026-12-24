@@ -14,12 +14,12 @@ Managed by NDS IQ
 
 | Page | Route | Legacy libraries | NDS target | Status |
 |---|---|---|---|---|
-| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Awaiting Verification |
-| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Awaiting Verification |
-| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Awaiting Verification |
-| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Awaiting Verification |
-| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Awaiting Verification |
-| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Awaiting Verification |
+| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Built and Verified |
+| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Built and Verified |
+| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Built and Verified |
+| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Built and Verified |
+| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Built and Verified |
+| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Built and Verified |
 
 `site/share.html` is the source of a picture, not a page. The `/icons/{group}/` pages only redirect.
 
@@ -115,3 +115,4 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - [x] 404 page: yes. First one page in both languages, then changed to one page for each language (owner, 2026-12-23)
 - [x] Pacing: `whole plan` (owner, 2026-12-23)
 - [x] All pages confirmed (owner, 2026-12-23)
+- [x] All pages confirmed again, with the NDS Vanilla line (owner, 2026-12-24)

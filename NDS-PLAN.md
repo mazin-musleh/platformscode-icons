@@ -18,8 +18,8 @@ Managed by NDS IQ
 | Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Awaiting Verification |
 | Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Awaiting Verification |
 | Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Awaiting Verification |
-| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Built and Verified |
-| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Built and Verified |
+| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Awaiting Verification |
+| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Awaiting Verification |
 
 `site/share.html` is the source of a picture, not a page. The `/icons/{group}/` pages only redirect.
 
@@ -99,6 +99,12 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - **Script:** `nds-verify.mjs` found no problems on `/`, `/ar/`, `/groups/arrows/` and `/ar/groups/arrows/`: default, icon window, each flip option, and a failed load of either JSON file.
 - **Behavior:** each choice mirrors only its own side, also when picked with the keyboard. The copied HTML has its class. The next icon starts with no flip.
 - **Looked at:** the window in both languages at 1280 px in dark mode, and at 390 and 320 px in light mode; default and failed load in English.
+
+## Evidence, 2026-12-24, built with NDS Vanilla
+
+- **Change:** the footer of every page says that the website is built with NDS Vanilla, in `.nds-footer-links` from `ui-shell/footer.md`. About, on the two home pages, says it too.
+- **Script:** `nds-verify.mjs` found no problems on `/`, `/ar/`, `/groups/ai/`, `/ar/groups/ai/`, `/404.html` and `/ar/404.html`: default, and a failed load of either JSON file on the first four. One run on `/ar/groups/ai/` stopped on `ERR_NO_BUFFER_SPACE`, a limit of the test machine. The state passed when run again alone.
+- **Looked at:** About and the footer of both home pages at 1280 px, light and dark; the footer at 390 px on a group page in English and the 404 page in Arabic.
 
 ## Decisions
 

@@ -88,7 +88,7 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 
 Sites use the class names in their markup, and CSS files in caches hold the codes.
 
-- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons", never "PCI" alone. Only the page header says "PCI Font", with the full name under it.
+- The prefix is `pci`, for Platforms Code Icons: `pci pci-stroke pci-home-01`. In a title or a sentence, write "Platforms Code Icons", never "PCI" alone. The page header says "NDS-vanilla", with "Platforms Code Icons" under it (owner, 2026-12-26).
 - **Never change an icon's code, and never reuse one.**
 - **Never remove a class.** A renamed icon keeps its old name in `was`. An icon that Figma removed stays, as `retired`.
 - A class is the Figma name. It differs only when the Figma name is no safe class name, or is used twice: add it to `RENAME` or `BY_ID` in `update.py`, and to the table in `README.md`.
@@ -161,7 +161,7 @@ These hold even before the read:
 - The icons are by DGA, under CC BY 4.0, as shown on the file's Figma Community page (checked 2026-12-22). That license requires the credit, the license link and a note of the changes: never remove them. Check the license again at each Figma update.
 - The font build, the tools and the page are by Mazin Musleh, NDS Vanilla, under MIT. Keep both credits on the page, in the README, in the CSS banner and in the font's name table.
 - Keep the note that brand logos are trademarks of their owners: on the page, in the README files and in the LICENSE files. CC BY 4.0 does not cover trademarks.
-- Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. The brand uses the palm and swords mark, as the NDS Vanilla site does (owner, 2026-12-22). Never add the government digital stamp or the DGA logo.
+- Keep the Disclaimer on the page, and the README line that says this is not an official DGA project. The brand uses the NDS Vanilla logo, inline in the header and in `site/favicon.svg` (owner, 2026-12-26). Never add the government digital stamp or the DGA logo.
 
 ## Writing and Comments
 

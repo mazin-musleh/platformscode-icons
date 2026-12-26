@@ -6,7 +6,9 @@
 <style>
   /* Colors, corners, spaces and fonts are NDS tokens. The text is larger than a page's: a shared picture is seen small. */
   body { width: 1200px; height: 630px; position: relative; overflow: hidden; background: radial-gradient(900px 700px at 90% 40%, var(--colors-primary-100) 0%, var(--colors-primary-25) 50%, var(--colors-base-white) 100%); color: var(--text-display); font: var(--font-weight-regular) 28px/1.4 var(--nds-font-family); }
-  .text { position: absolute; inset: 0 auto var(--spacing-7xl) var(--spacing-7xl); width: 580px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .brand { position: absolute; inset: var(--spacing-5xl) auto auto var(--spacing-7xl); display: flex; align-items: center; gap: var(--spacing-lg); font-size: 28px; font-weight: var(--font-weight-bold); }
+  .brand img { width: 60px; height: 60px; }
+  .text { position: absolute; inset: var(--spacing-7xl) auto var(--spacing-7xl) var(--spacing-7xl); width: 580px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
   h1 { font-size: 80px; font-weight: var(--font-weight-bold); line-height: 1; letter-spacing: -.02em; margin: 0 0 var(--spacing-2xl); }
   .ar { font-size: 34px; font-weight: var(--font-weight-semibold); color: var(--text-primary-paragraph); margin: 0 0 var(--spacing-3xl); }
   .what { font-size: 30px; margin: 0 0 var(--spacing-4xl); }
@@ -19,6 +21,7 @@
   .wall .hot { background: var(--background-primary); color: var(--text-oncolor-primary); border-color: transparent; }
 </style>
 <div class="wall"><span><i class="pci pci-stroke pci-al-faisaliyyah"></i></span><span><i class="pci pci-stroke pci-dallah-01"></i></span><span><i class="pci pci-stroke pci-dates-plate"></i></span><span><i class="pci pci-stroke pci-oud"></i></span><span><i class="pci pci-stroke pci-falcon"></i></span><span><i class="pci pci-stroke pci-al-masmak-palace-02"></i></span><span><i class="pci pci-stroke pci-bisht"></i></span><span><i class="pci pci-stroke pci-mubkhara-01"></i></span><span><i class="pci pci-stroke pci-kingdom-tower"></i></span><span><i class="pci pci-stroke pci-sidra-tree"></i></span><span><i class="pci pci-stroke pci-hegra"></i></span><span><i class="pci pci-stroke pci-saudi-shemagh"></i></span><span class="hot"><i class="pci pci-stroke pci-camel"></i></span><span><i class="pci pci-stroke pci-khuzama"></i></span><span><i class="pci pci-stroke pci-riyadh-water-tower"></i></span><span><i class="pci pci-stroke pci-arabian-horse"></i></span><span><i class="pci pci-stroke pci-mosque-location"></i></span><span><i class="pci pci-stroke pci-makkah"></i></span><span><i class="pci pci-stroke pci-tafsha"></i></span><span><i class="pci pci-stroke pci-ithra-library"></i></span><span><i class="pci pci-stroke pci-najran-heritage"></i></span><span><i class="pci pci-stroke pci-nakhlah"></i></span><span><i class="pci pci-stroke pci-drum"></i></span><span><i class="pci pci-stroke pci-tent"></i></span><span><i class="pci pci-stroke pci-saudi-coffee-fenjan"></i></span><span><i class="pci pci-stroke pci-medina"></i></span><span><i class="pci pci-stroke pci-jambiya"></i></span><span><i class="pci pci-stroke pci-aramco-tower"></i></span><span><i class="pci pci-stroke pci-clock-tower"></i></span><span><i class="pci pci-stroke pci-elephant-mountain"></i></span></div>
+<div class="brand"><img src="favicon.svg" alt="">NDS-vanilla</div>
 <div class="text">
   <h1>Platforms Code Icons</h1>
   <p class="ar" lang="ar" dir="rtl">أيقونات كود المنصات</p>

@@ -112,6 +112,7 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - **Script:** `nds-verify.mjs` found no problems in the full run on `/`, `/ar/`, `/groups/arrows/`, `/ar/groups/arrows/` and both 404 pages: default, icon window with a flip, no results, solid, accessibility panel, and a failed load of either JSON file. The changelog names components that every page has, so each page shape got the full run. `--text` on all 122 group pages found only that this run had no failed-load state, which the full run covers.
 - **Behavior:** paging, search, solid, flip and copy, Escape and focus, dark and light mode after a reload, the accessibility panel, "Try again" and the phone menu work on the four icon pages, with no console errors.
 - **Looked at:** default, icon window, no results, solid, failed load and 404, in both languages, at 1280 and 390 px, with dark mode for the default page and the 404 page.
+- **Logo and name:** the header of every page shows the NDS Vanilla logo from the release, inline, with "NDS-vanilla" over "Platforms Code Icons". The browser tab icon is `site/favicon.svg`. The full run and the behavior test were repeated on the same six pages. Looked at: the header in both languages, light and dark, at both widths.
 - [ ] **Failed load on a phone:** the Groups button touches the alert, and on a group page it covers the top of the icons. It was so before 2.4.0. Fix it?
 
 ## Decisions

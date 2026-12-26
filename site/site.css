@@ -34,3 +34,5 @@
 .icon-views { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .icon-views > .nds-tabs { grid-area: 1 / 1 / 2 / 3; }
 .icon-views > .nds-btn { grid-area: 1 / 2; align-self: start; z-index: 1; }
+/* In a Windows contrast theme an inline SVG keeps its own colors, so the dark petals could vanish. */
+@media (forced-colors: active) { .site-logo path:first-of-type { fill: CanvasText; } }

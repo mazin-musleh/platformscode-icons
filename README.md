@@ -114,7 +114,7 @@ npm run pages    # writes the page of each icon group, which git ignores
 npm run verify   # compares every glyph with its SVG, in Chrome. ENGINE=webkit or ENGINE=firefox runs it there
 ```
 
-Open `index.html` through a local server to see the site. It uses the NDS Vanilla Template 2.3.x-dev.e38a1413, a preview build: its files are in `site/nds/`, under their own `LICENSE`.
+Open `index.html` through a local server to see the site. It uses the NDS Vanilla Template 2.4.0: its files are in `site/nds/`, under their own `LICENSE`.
 
 **Work with an AI agent:** the project rules are in [AGENTS.md](AGENTS.md).
 

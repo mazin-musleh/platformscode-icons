@@ -1,6 +1,6 @@
 # NDS Report
 
-Findings about NDS itself, for its maintainer. NDS 2.3.1, instructions v4.1.
+Findings about NDS itself, for its maintainer. NDS 2.4.0, instructions v4.2.
 
 ## Status Section: the 404 template and the component doc give the image a different `alt`
 
@@ -11,7 +11,7 @@ Findings about NDS itself, for its maintainer. NDS 2.3.1, instructions v4.1.
 
 ## Custom Select: the description of the picked option is hard to read
 
-- **Kind:** bug, contrast below WCAG AA. Seen in 2.3.x-dev.e38a1413.
+- **Kind:** bug, contrast below WCAG AA. Seen in 2.3.x-dev.e38a1413, and still in 2.4.0.
 - **Where:** `components/custom-select.md`, canon `#custom-select-rich`: `.nds-description` in the option with `data-state="selected"`.
 - **Repro:** pick an option with a description, and open the list again. The gray text stays the same on the darker fill of the picked option: about 3.9:1 in light mode and 2.2:1 in dark mode. AA asks for 4.5:1.
 - **Used here:** the canon as it is, with no fix of our own.

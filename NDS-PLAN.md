@@ -3,8 +3,8 @@ Managed by NDS IQ
 # NDS Plan: Platforms Code Icons
 
 - **Work mode:** changes to existing, conformant NDS pages, and maybe one new page. No port and no rebuild.
-- **Runtime:** 2.3.x-dev.e38a1413 in `site/nds/`, a preview build after 2.3.1, for the Pagination menu fix and the uncut switch halo in the icon window. `NDS_ROOT` is the same build. Replace both with the next release.
-- **Rules:** NDS IQ v4.1.
+- **Runtime:** 2.4.0 in `site/nds/`. `NDS_ROOT` is the same release.
+- **Rules:** NDS IQ v4.2.
 - **Host:** static pages on GitHub Pages. `scripts/pages.mjs` writes the site to `_site/`.
 - **Legacy UI libraries:** none.
 - **CSP:** no CSP. GitHub Pages sends none, and the pages have no CSP tag.
@@ -14,12 +14,12 @@ Managed by NDS IQ
 
 | Page | Route | Legacy libraries | NDS target | Status |
 |---|---|---|---|---|
-| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Built and Verified |
-| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Built and Verified |
-| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Built and Verified |
-| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Built and Verified |
-| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Built and Verified |
-| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Built and Verified |
+| Home, English (`index.html`) | `/` | none | Archetype: rail side menu, sub hero, 4 sections | Awaiting Verification |
+| Home, Arabic (`ar/index.html`) | `/ar/` | none | same as Home, English. No changelog section | Awaiting Verification |
+| Group page, English (`scripts/pages.mjs`), 61 pages | `/groups/{group}/` | none | same as Home, English, with a breadcrumb and one section | Awaiting Verification |
+| Group page, Arabic, 61 pages | `/ar/groups/{group}/` | none | same as Group page, English | Awaiting Verification |
+| Not found, English (`404.html`), new | any wrong address | none | `templates/404-template.md` | Awaiting Verification |
+| Not found, Arabic (`ar/404.html`), new | any wrong address under `/ar/` | none | same as Not found, English | Awaiting Verification |
 
 `site/share.html` is the source of a picture, not a page. The `/icons/{group}/` pages only redirect.
 
@@ -105,6 +105,14 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - **Change:** the footer of every page says that the website is built with NDS Vanilla, in `.nds-footer-links` from `ui-shell/footer.md`. About, on the two home pages, says it too.
 - **Script:** `nds-verify.mjs` found no problems on `/`, `/ar/`, `/groups/ai/`, `/ar/groups/ai/`, `/404.html` and `/ar/404.html`: default, and a failed load of either JSON file on the first four. One run on `/ar/groups/ai/` stopped on `ERR_NO_BUFFER_SPACE`, a limit of the test machine. The state passed when run again alone.
 - **Looked at:** About and the footer of both home pages at 1280 px, light and dark; the footer at 390 px on a group page in English and the 404 page in Arabic.
+
+## Evidence, 2026-12-26, NDS 2.4.0
+
+- **Change:** the runtime, and the style block and theme script in the head, copied from the release. No migration row names anything the pages or `site.js` use.
+- **Script:** `nds-verify.mjs` found no problems in the full run on `/`, `/ar/`, `/groups/arrows/`, `/ar/groups/arrows/` and both 404 pages: default, icon window with a flip, no results, solid, accessibility panel, and a failed load of either JSON file. The changelog names components that every page has, so each page shape got the full run. `--text` on all 122 group pages found only that this run had no failed-load state, which the full run covers.
+- **Behavior:** paging, search, solid, flip and copy, Escape and focus, dark and light mode after a reload, the accessibility panel, "Try again" and the phone menu work on the four icon pages, with no console errors.
+- **Looked at:** default, icon window, no results, solid, failed load and 404, in both languages, at 1280 and 390 px, with dark mode for the default page and the 404 page.
+- [ ] **Failed load on a phone:** the Groups button touches the alert, and on a group page it covers the top of the icons. It was so before 2.4.0. Fix it?
 
 ## Decisions
 

@@ -113,7 +113,7 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - **Behavior:** paging, search, solid, flip and copy, Escape and focus, dark and light mode after a reload, the accessibility panel, "Try again" and the phone menu work on the four icon pages, with no console errors.
 - **Looked at:** default, icon window, no results, solid, failed load and 404, in both languages, at 1280 and 390 px, with dark mode for the default page and the 404 page.
 - **Logo and name:** the header of every page shows the NDS Vanilla logo from the release, inline, with "NDS-vanilla" over "Platforms Code Icons". The browser tab icon is `site/favicon.svg`. The full run and the behavior test were repeated on the same six pages. Looked at: the header in both languages, light and dark, at both widths.
-- [ ] **Failed load on a phone:** the Groups button touches the alert, and on a group page it covers the top of the icons. It was so before 2.4.0. Fix it?
+- [x] **Failed load on a phone:** the Groups button touched the alert, and on a group page it covered the top of the icons. It was our own CSS, from before 2.4.0. It now has a row of its own in `site.css`. The full run and the behavior test were repeated on the same six pages.
 
 ## Decisions
 

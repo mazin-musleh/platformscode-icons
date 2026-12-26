@@ -34,5 +34,8 @@
 .icon-views { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .icon-views > .nds-tabs { grid-area: 1 / 1 / 2 / 3; }
 .icon-views > .nds-btn { grid-area: 1 / 2; align-self: start; z-index: 1; }
+/* A failed load hides the switcher, so the Groups button takes a row of its own, clear of the alert and the icons. */
+.icon-views:has(.nds-tab-list[hidden]) > .nds-btn { margin-block: var(--spacing-2xl); }
+.icon-views:has(.nds-tab-list[hidden]) > .nds-tabs { grid-row: 2; }
 /* In a Windows contrast theme an inline SVG keeps its own colors, so the dark petals could vanish. */
 @media (forced-colors: active) { .site-logo path:first-of-type { fill: CanvasText; } }

@@ -904,7 +904,7 @@
   </main>
   <dialog id="icon-modal" class="nds-modal nds-card nds-stroke" aria-labelledby="icon-modal-title">
     <div class="nds-card-header">
-      <div class="nds-card-featured-icon">
+      <div class="nds-card-featured-icon" data-hidden="sm">
         <span class="nds-featured-icon nds-circle">
           <i class="pci pci-stroke" id="icon-modal-icon" aria-hidden="true"></i>
         </span>
@@ -913,9 +913,15 @@
         <span class="nds-card-title"><bdi dir="ltr" id="icon-modal-title"></bdi></span>
         <p class="nds-card-description" id="icon-modal-group"></p>
       </div>
-      <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="Close" data-i18n-aria-label="modal.close">
-        <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
-      </button>
+      <div class="nds-btn-group nds-seamless">
+        <button type="button" class="nds-btn nds-subtle nds-copy" id="icon-modal-link" data-copy="https://icons.ndsvanilla.dev/?icon=home-01" data-copy-label>
+          <i class="nds-icon nds-hgi-link-04" aria-hidden="true"></i>
+          <span class="nds-label" data-hidden="sm sr" data-i18n="share.copy_link">Copy Link</span>
+        </button>
+        <button type="button" class="nds-close nds-modal-close nds-btn nds-subtle nds-icon-only" aria-label="Close" data-i18n-aria-label="modal.close">
+          <i class="nds-icon nds-hgi-cancel-01" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
     <div class="nds-card-content nds-scroll-more">
       <div class="nds-scroll-more-content">
@@ -1013,12 +1019,6 @@
       <button type="button" class="nds-btn nds-subtle nds-md nds-show-more">
         <span class="nds-label" data-i18n="scroll-more.show_more">Show more</span>
         <i class="nds-icon nds-hgi-arrow-down-01" aria-hidden="true"></i>
-      </button>
-    </div>
-    <div class="nds-card-actions nds-col-sm">
-      <button type="button" class="nds-btn nds-secondary-outline nds-lg nds-copy" id="icon-modal-link" data-copy="https://icons.ndsvanilla.dev/?icon=home-01" data-copy-label>
-        <i class="nds-icon nds-hgi-link-04" aria-hidden="true"></i>
-        <span class="nds-label" data-i18n="share.copy_link">Copy Link</span>
       </button>
     </div>
   </dialog>

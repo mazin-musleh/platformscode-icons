@@ -79,10 +79,11 @@
           var id = 'G-QD3NP292F2', events = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel', 'mousemove'], timer;
           window.dataLayer = window.dataLayer || [];
           function gtag() { dataLayer.push(arguments); }
+          // First: after 'js', the first hit has no consent state and GA splits the visit in two.
+          gtag('consent', 'default', { analytics_storage: 'granted', functionality_storage: 'denied', personalization_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
           // Before 'js': this kind of tag ignores the cookie settings of 'config'.
           gtag('set', { cookie_prefix: 'pci', cookie_domain: 'icons.ndsvanilla.dev' });
           gtag('js', new Date());
-          gtag('consent', 'default', { analytics_storage: 'granted', functionality_storage: 'denied', personalization_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
           gtag('config', id);
           // Loads on the first gesture, or after 10 seconds, so it does not slow the first paint.
           function load() {

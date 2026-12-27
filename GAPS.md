@@ -6,7 +6,7 @@ What to check in DGA's Figma file. `npm run gaps` writes this file after each up
 
 One row for each Figma export. A lower number is better.
 
-| Export | Names | Different pictures | Copies under another word | Copies under another number | Names we adjust | Drawings off center |
+| Export | Names | Different pictures | Copies under another word | Copies under another number | Adjusted names | Drawings off center |
 |---|---|---|---|---|---|---|
 | 2026-12-22 | 4407 | 3223 | 612 | 572 | 7 | 39 |
 
@@ -629,7 +629,7 @@ A numbered name with no drawing of its own yet, such as `book-02`. 377 pictures,
 - **2** `yoga-02`, `yoga-03`
 - **2** `zip-01`, `zip-02`
 
-## Names We Adjust
+## Adjusted Names
 
 The Figma name is no safe class name, or two icons have it.
 

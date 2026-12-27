@@ -27,7 +27,7 @@ Quick links:
 [Arabic site](https://icons.ndsvanilla.dev/ar/) ·
 [Saudi Culture icons](https://icons.ndsvanilla.dev/groups/saudi-culture/) ·
 [Download](https://github.com/mazin-musleh/platformscode-icons/releases) ·
-[Changelog](CHANGELOG.md) ·
+[Changelog](CHANGELOG.md) ([Arabic](CHANGELOG.ar.md)) ·
 [NDS Vanilla](https://ndsvanilla.dev/) ·
 [Report issue](https://github.com/mazin-musleh/platformscode-icons/issues/new)
 
@@ -69,7 +69,7 @@ Size and color follow the text: set `font-size` and `color`.
 
 Each has a readable copy without `.min`.
 
-If your site has a Content Security Policy, use `font-src 'self' data:`. A small font inside the CSS holds each icon's place while its file loads. Without `data:`, the icons still work, but they can move a little while they load, and the console shows a message.
+If your site has a Content Security Policy, allow `font-src 'self' data:`. The CSS holds a small font of its own that keeps each icon's place, so nothing on the page moves while the icons load.
 
 ### Icon Names
 
@@ -124,7 +124,7 @@ Open `index.html` through a local server to see the site. It uses the NDS Vanill
 
 `package.json` holds the version, and `build.py` writes it at the top of each CSS file with the date of the Figma export.
 
-1. Set the new version in `package.json`, add its section to `CHANGELOG.md`, run `build.py`, and commit.
+1. Set the new version in `package.json`, add its section to `CHANGELOG.md` and `CHANGELOG.ar.md`, run `build.py`, and commit.
 2. Pack it:
 
    ```bash

@@ -31,11 +31,11 @@ By hand, with no scheduled job (owner, 2026-12-22): when the owner asks, and at 
 3. Run the report of `update.py`, and look at `changes.html` yourself. Tell the owner the new, renamed, reshaped and removed icons.
 4. After a yes: `update.py --apply`, `build.py`, `npm run gaps`, which also writes the group pages, `npm run verify`, `npm run verify -- 480`, then `verify` with `ENGINE=webkit` and `ENGINE=firefox`. Fix a wrong drawing as Glyph Problems says.
 5. Compare the new History row in `GAPS.md` with the row before it, and report which gaps closed.
-6. Add the changes to `CHANGELOG.md`, check the page, and propose the commit.
+6. Add the changes to `CHANGELOG.md` and `CHANGELOG.ar.md`, check the page, and propose the commit.
 
 ### "Release"
 
-1. Set the version, date its section in `CHANGELOG.md`, build, and propose the commit.
+1. Set the version, date its section in `CHANGELOG.md` and `CHANGELOG.ar.md`, build, and propose the commit.
 2. Run `release.py`. Then ask for a yes before each command that it prints.
 3. After it is online, open the page and the release, download the zip, and run `release.py --trace` on it.
 
@@ -48,7 +48,7 @@ npm install                                                 # once
 
 python scripts/update.py pci-figma.json                     # report what changed in Figma, and write changes.html
 python scripts/update.py pci-figma.json --apply             # write src/svg and icons.json
-.venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json, CHANGELOG.md or build.py
+.venv/Scripts/python scripts/build.py                       # REQUIRED after any change to src/svg, icons.json, a changelog or build.py
 npm run gaps                                                # REQUIRED after a change to src/svg: writes GAPS.md and same.json
 npm run pages                                               # writes the whole site to _site/, with the group pages and sitemap.xml. Serve _site/ to look at them. gaps runs it too
 npm run verify                                              # REQUIRED after every build: each glyph against its SVG. Needs Chrome
@@ -120,7 +120,7 @@ A push to `main` publishes the site at https://icons.ndsvanilla.dev/ with `.gith
 
 It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 
-- **Change both pages together**, `index.html` and `ar/index.html`: the same sections, ids and markup. Only the changelog is in English alone, and the Arabic page links to it.
+- **Change both pages together**, `index.html` and `ar/index.html`: the same sections, ids and markup.
 - A group page is a main page with less in it. It keeps the Disclaimer and the credits. Its address comes from the Figma group name, so a renamed group gets a new address.
 - Text that `site.js` writes is in its `TEXT`, in both languages. `build.py` writes the version parts of both pages, and `gaps.mjs` their menu and counts.
 - Icon and class names stay in English and left to right: give the element that shows one `dir="ltr"`.
@@ -153,7 +153,7 @@ These hold even before the read:
 - Never move a tag or replace the zip of a published version. Release a new version.
 - A beta is `1.0.0-beta.1`, then `-beta.2`. A class name can still change in a beta, never after 1.0.0 without a major version.
 - Patch: a corrected drawing or a build fix. Minor: new icons, new names or new shapes from Figma. Major: anything that breaks a page that uses the font.
-- `CHANGELOG.md` is for people who use the font. Add a line in the same commit as the change: one short line, in plain words. After a release, new lines go under `## [Unreleased]`, in Added, Changed or Fixed. List each renamed icon with its old name. Leave out changes to the tools or the rules that no user sees.
+- `CHANGELOG.md` is for people who use the font, and `CHANGELOG.ar.md` says the same in Arabic: `build.py` stops when a version, a date or the number of lines differs. Add a line in the same commit as the change: one short line, in plain words. After a release, new lines go under `## [Unreleased]`, in Added, Changed or Fixed. List each renamed icon with its old name. Leave out changes to the tools or the rules that no user sees.
 - A bug that no release ever had gets no line.
 
 ## Credits and License

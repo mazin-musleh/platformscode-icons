@@ -1,6 +1,6 @@
 /*!
  * Platforms Code Icons
- * Version: 1.0.0-beta.2
+ * Version: 1.0.0-beta.3
  * Figma export: 2026-12-22
  * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font
  *        https://creativecommons.org/licenses/by/4.0/
@@ -10,10 +10,10 @@
  */
 @font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAB4HuZnpKm5iOuE9Hr7G2vu7e5hHvF9jSBYqQygikrwRC6EyXRNJLESxdBCur0XIdcff4Xgw//7dLv4kpEiTsgDTQkksvWF7KI8ESXIbhxIiomF7bqV6B6Lrxo/uVKurjst2KaKmNetlBXEuWWq/jph+5fweVRCMT9H//5/fQZkz9IMkC3TJGjCk6EdRRBfFd/8PAjSDbkBoRev/L0IguHB/N9U6cl3O7/ByuHLGDwGyBIJJKVBE9vIECcWwAKEeAZJa9bIo9UKHNr8mLQY3bW+kNmybs6Jq1roZm9ZMWrDkINawKwMA") format("woff2"), url("../fonts/pci-blank.woff2?v=39bbb9f1") format("woff2"); }
 .pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; font-weight: 400; line-height: 1; letter-spacing: normal; text-indent: 0; -webkit-text-stroke: 0; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-@font-face { font-family: "pci-stroke"; font-display: swap; src: url("../fonts/pci-stroke.woff2?v=2266674e") format("woff2"); }
+@font-face { font-family: "pci-stroke"; font-display: swap; src: url("../fonts/pci-stroke.woff2?v=47642dc9") format("woff2"); }
 @font-face { font-family: "pci-stroke"; unicode-range: U+20; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAB4HuZnpKm5iOuE9Hr7G2vu7e5hHvF9jSBYqQygikrwRC6EyXRNJLESxdBCur0XIdcff4Xgw//7dLv4kpEiTsgDTQkksvWF7KI8ESXIbhxIiomF7bqV6B6Lrxo/uVKurjst2KaKmNetlBXEuWWq/jph+5fweVRCMT9H//5/fQZkz9IMkC3TJGjCk6EdRRBfFd/8PAjSDbkBoRev/L0IguHB/N9U6cl3O7/ByuHLGDwGyBIJJKVBE9vIECcWwAKEeAZJa9bIo9UKHNr8mLQY3bW+kNmybs6Jq1roZm9ZMWrDkINawKwMA") format("woff2"), url("../fonts/pci-blank.woff2?v=39bbb9f1") format("woff2"); }
 .pci-stroke { font-family: "pci-stroke", "pci-blank" !important; }
-@font-face { font-family: "pci-solid"; font-display: swap; src: url("../fonts/pci-solid.woff2?v=b3f4d731") format("woff2"); }
+@font-face { font-family: "pci-solid"; font-display: swap; src: url("../fonts/pci-solid.woff2?v=90eb0529") format("woff2"); }
 @font-face { font-family: "pci-solid"; unicode-range: U+20; src: url("data:font/woff2;base64,d09GMk9UVE8AAAEsAAkAAAAAAogAAADpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADUYGYABQATYCJAMGBAYFZgcgG+EBAB4HuZnpKm5iOuE9Hr7G2vu7e5hHvF9jSBYqQygikrwRC6EyXRNJLESxdBCur0XIdcff4Xgw//7dLv4kpEiTsgDTQkksvWF7KI8ESXIbhxIiomF7bqV6B6Lrxo/uVKurjst2KaKmNetlBXEuWWq/jph+5fweVRCMT9H//5/fQZkz9IMkC3TJGjCk6EdRRBfFd/8PAjSDbkBoRev/L0IguHB/N9U6cl3O7/ByuHLGDwGyBIJJKVBE9vIECcWwAKEeAZJa9bIo9UKHNr8mLQY3bW+kNmybs6Jq1roZm9ZMWrDkINawKwMA") format("woff2"), url("../fonts/pci-blank.woff2?v=39bbb9f1") format("woff2"); }
 .pci-solid { font-family: "pci-solid", "pci-blank" !important; }
 .pci-1st-bracket::before { content: "\f0000"; }

@@ -125,7 +125,7 @@ def outline(file):
     return pen.glyph()
 
 
-def save(path, family, icons, note=''):
+def save(path, family, icons, version):
     """icons: [(codepoint, glyph)]. The same drawing is stored once, under every codepoint."""
     order, glyphs, cmap, seen = ['.notdef'], {'.notdef': TTGlyphPen(None).glyph()}, {}, {}
     for cp, g in icons:
@@ -144,7 +144,7 @@ def save(path, family, icons, note=''):
     fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0,
                 fsType=0)  # may be embedded anywhere, as the licenses allow; the default forbids it
     fb.setupNameTable({'familyName': family, 'styleName': 'Regular', 'uniqueFontIdentifier': 'NDS Vanilla: ' + family,
-                       'fullName': family, 'psName': family, 'version': 'Version 1.0' + note,
+                       'fullName': family, 'psName': family, 'version': version,
                        'copyright': 'Icons by the Digital Government Authority (DGA), CC BY 4.0. Font built by Mazin Musleh, NDS Vanilla, not an official DGA font.',
                        'manufacturer': 'NDS Vanilla', 'vendorURL': 'https://ndsvanilla.dev/',
                        'licenseDescription': 'Icons: CC BY 4.0. Font build: MIT.',
@@ -221,9 +221,14 @@ def inline(text):
                   % (m[2] if '://' in m[2] else REPO + '/blob/main/' + m[2], m[1]), text)
 
 
-def changelog(log):
-    """The newest versions of CHANGELOG.md as accordion items, the first one open."""
-    items = []
+def outline_of(log):
+    """Each version of a changelog with its date and its number of lines, which both languages share."""
+    return [(version, date, len(re.findall('^- ', body, re.M))) for version, date, body in re.findall(r'^## \[(.+?)\]([^\n]*)\n(.*?)(?=^## |\Z)', log, re.M | re.S)]
+
+
+def changelog(log, months=MONTHS, comma=','):
+    """The newest versions of a changelog as accordion items, the first one open."""
+    items, name = [], 'v%s' if months is MONTHS else '<bdi dir="ltr">v%s</bdi>'  # else the day joins the version number
     for version, date, body in re.findall(r'^## \[(\d.*?)\] - (\S+)\n(.*?)(?=^## |\Z)', log, re.M | re.S)[:VERSIONS]:
         rows, listed = [], False
         for line in filter(None, map(str.strip, body.split('\n'))):
@@ -236,7 +241,7 @@ def changelog(log):
         items.append("""<div class="nds-accordion-item">
   <h3 class="nds-accordion-header" id="version-heading-%d">
     <button type="button" class="nds-btn nds-subtle nds-menu-btn nds-accordion-btn" aria-expanded="%s"%s aria-controls="version-panel-%d">
-      <span class="nds-accordion-title">v%s, %s</span>
+      <span class="nds-accordion-title">%s%s %s</span>
     </button>
   </h3>
   <div class="nds-accordion-collapse" id="version-panel-%d"%s>
@@ -246,9 +251,10 @@ def changelog(log):
       </div>
     </div>
   </div>
-</div>""" % (n, 'false' if items else 'true', state, n, version.replace('-beta.', ' Beta '), long_date(date), n, state,
+</div>""" % (n, 'false' if items else 'true', state, n, name % version.replace('-beta.', ' Beta '), comma, long_date(date, months), n, state,
              '\n'.join('        ' + r for r in rows + ['</ul>'] * listed)))
-    return '\n'.join(items)
+    page = '\n'.join(items)
+    return page if months is MONTHS else page.replace('<code class="nds-inline-code">', '<code class="nds-inline-code" dir="ltr">')
 
 
 def long_date(iso, months=MONTHS):
@@ -261,6 +267,10 @@ def stamp_page(version, exported):
     number, _, beta = version.partition('-beta.')
     with open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8') as f:
         log = f.read()
+    with open(os.path.join(ROOT, 'CHANGELOG.ar.md'), encoding='utf-8') as f:
+        log_ar = f.read()
+    if outline_of(log) != outline_of(log_ar):
+        raise SystemExit('CHANGELOG.md and CHANGELOG.ar.md differ in a version, a date or the number of lines:\n  %s\n  %s' % (outline_of(log), outline_of(log_ar)))
     released = re.search(r'^## \[.+?\] - (\d{4}-\d\d-\d\d)$', log, re.M)[1]  # the newest dated section
     en = {
         'download': """<a class="nds-btn nds-primary nds-md" data-no-external href="%s/releases/download/v%s/platformscode-icons-font-v%s.zip">
@@ -285,13 +295,13 @@ def stamp_page(version, exported):
     ar['icons'] = ('<p>يحوّل هذا المشروع رسومات الأيقونات إلى خط ويب، ليصبح استخدام أي أيقونة في الموقع بسطر HTML واحد. '
                    'وتطابق الأسماء والأشكال ملف Figma بتاريخ %s، وتخضع كل أيقونة لفحص يؤكد مطابقتها للرسم الأصلي.</p>' % long_date(exported, MONTHS_AR))
     fill('index.html', {**en, 'changelog': changelog(log)})
-    fill('ar/index.html', ar)
+    fill('ar/index.html', {**ar, 'changelog': changelog(log_ar, MONTHS_AR, '،')})
 
 
 def translate(text):
     """The buttons, tags and date of a release part in Arabic."""
     for a, b in (('Download the font', 'تنزيل الخط'), ('Download all SVGs', 'تنزيل جميع ملفات SVG'), ('Last Modified Date', 'تاريخ آخر تعديل'),
-                 ('Test it before you use it on a live site. Class names can still change before version ', 'إصدار Beta، ينصح باختباره قبل استخدامه في موقع فعلي. وقد يتغير اسم الـ class لبعض الأيقونات قبل الإصدار ')):
+                 ('Test it before you use it on a live site. Class names can still change before version ', 'هذا إصدار Beta، فاختبره قبل استخدامه في موقع فعلي. وقد يتغير اسم الـ class لبعض الأيقونات قبل الإصدار ')):
         text = text.replace(a, b)
     return text
 
@@ -332,13 +342,16 @@ def main():
     os.makedirs(os.path.join(DIST, 'fonts'))
     empty, sliced, whole = blank(), '', ''
     exported = json.load(open(LOCK, encoding='utf-8'))['exported']
+    version = json.load(open(os.path.join(ROOT, 'package.json')))['version']
+    # 1.0 beta.3, then 1.0 for every 1.x: with the full version, or a date in the slices, each release
+    # would change every file, and browsers would load them all again.
+    font = 'Version %s.0%s' % (version.split('.')[0], version.partition('-')[2] and ' ' + version.partition('-')[2])
     for look in LOOKS:
         family = 'pci-' + look
         os.makedirs(os.path.join(DIST, 'fonts', look))
         glyphs = sorted(((cp, g) for (l, cp, _), g in zip(jobs, drawn) if l == look), key=lambda i: i[0])
         full = os.path.join(DIST, 'fonts', family + '.woff2')
-        # Not in the slices: with a date, every slice would change at each export, and browsers would load them all again.
-        n = save(full, family, glyphs, '; Figma export ' + exported)
+        n = save(full, family, glyphs, font + '; Figma export ' + exported)
         # Safari sizes the line by the icon family alone, so that family needs the space too, after the icon faces.
         rule = ('@font-face { font-family: "%s"; unicode-range: U+20; src: %s; }\n'
                 '.%s { font-family: "%s", "pci-blank" !important; }\n' % (family, empty, family, family))
@@ -346,7 +359,7 @@ def main():
         for i in range(0, len(glyphs), SIZE):
             part = glyphs[i:i + SIZE]
             path = os.path.join(DIST, 'fonts', look, '%d.woff2' % (i // SIZE))
-            save(path, family, part)
+            save(path, family, part, font)
             total += os.path.getsize(path)
             faces.append('@font-face { font-family: "%s"; font-display: swap; unicode-range: U+%X-%X; src: url("../fonts/%s/%d.woff2%s") format("woff2"); }\n'
                          % (family, part[0][0], part[-1][0], look, i // SIZE, tag(path)))
@@ -354,7 +367,6 @@ def main():
         whole += '@font-face { font-family: "%s"; font-display: swap; src: url("../fonts/%s.woff2%s") format("woff2"); }\n' % (family, family, tag(full)) + rule
         print('%s: %d names, %d drawings; full %d KB; %d slices, %d KB in all'
               % (look, len(glyphs), n, os.path.getsize(full) // 1024, len(faces), total // 1024))
-    version = json.load(open(os.path.join(ROOT, 'package.json')))['version']
     top = ('/*!\n * Platforms Code Icons\n * Version: ' + version + '\n * Figma export: ' + exported + '\n'
            ' * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font\n'
            ' *        https://creativecommons.org/licenses/by/4.0/\n'

@@ -4,13 +4,15 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0-beta.3] - 2026-12-27
+
+A test release. Class names can still change before 1.0.0.
 
 ### Fixed
 - **Bold text** — An icon in a bold title keeps its own line width.
-- **Text styles** — Letter spacing, indent and text outline of the text around an icon no longer change it.
-- **Strict sites** — An icon keeps its place on a site whose security policy blocks fonts inside CSS.
-- **Font files** — They hold their license, and may be embedded in documents and apps.
+- **Text styles** — An icon keeps its shape in text that has letter spacing, an indent or an outline.
+- **Content Security Policy** — An icon keeps its place on a site whose policy blocks fonts inside CSS.
+- **Font files** — Each file holds its license, and you may embed it in documents and apps.
 
 ## [1.0.0-beta.2] - 2026-12-23
 

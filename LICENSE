@@ -24,8 +24,9 @@ SOFTWARE.
 What this license covers
 
 The MIT License above covers the work of this project: the build and check
-scripts (scripts/), the page (index.html, site/site.css, site/site.js), the CSS
-in dist/css/, and the work of building the font files in dist/fonts/.
+scripts (scripts/), the site pages (index.html, ar/index.html, site/site.css,
+site/site.js), the CSS in dist/css/, and the work of building the font files in
+dist/fonts/.
 
 It does not cover the icons. The icon drawings, in src/svg/ and as the shapes
 inside the font files, are the work of the Digital Government Authority (DGA) of

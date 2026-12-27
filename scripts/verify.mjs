@@ -19,8 +19,10 @@ let onResult;
 const server = createServer(async (req, res) => {
   const path = normalize(join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname)));
   const html = (body) => res.setHeader('content-type', 'text/html').end('<!doctype html>' + body);
-  const [, page, i] = req.url.match(/^\/(blank|frames|frame|result)(?:\/(\d+))?$/) || [];
+  const [, page, i] = req.url.match(/^\/(blank|frames|frame|result|csp)(?:\/(\d+))?$/) || [];
   if (page === 'blank') return html('');
+  // A strict site: it blocks the font inside the CSS.
+  if (page === 'csp') return res.setHeader('content-security-policy', "default-src 'self'; style-src 'self' 'unsafe-inline'"), html('');
   if (page === 'frames') return html(runs.map((_, n) => `<iframe src="/frame/${n}" width="600" height="300"></iframe>`).join(''));
   if (page === 'frame') return html(`<body><script>${compare}
     compare(${JSON.stringify(runs[i])}).catch((e) => ({ error: String(e) }))
@@ -101,6 +103,27 @@ async function compare({ icons, look, css, S }) {
     const sink = bottom - p.lastChild.getBoundingClientRect().bottom;  // an empty inline-block marks the baseline
     if (width !== 24 || height !== 24 || Math.abs(sink) > 0.01) bad.push({ name: `box in "${text}"${flip}`, why: `${width} x ${height}, not 24 x 24, or ${sink}px off the baseline` });
   }
+  // The styles of the text around an icon change neither its box nor its strokes.
+  for (const text of ['font-weight: 700', 'letter-spacing: 4px', 'letter-spacing: -2px', 'text-indent: 30px', '-webkit-text-stroke: 1px red']) {
+    const p = Object.assign(document.createElement('p'), { style: `font-size: 24px; ${text}`, innerHTML: `<i class="pci pci-${look} pci-home-01"></i>` });
+    document.body.append(p);
+    const { width, height } = p.firstChild.getBoundingClientRect(), s = getComputedStyle(p.firstChild, '::before');
+    const got = [width, height, s.fontWeight, s.letterSpacing, s.textIndent, s.webkitTextStrokeWidth].join(' ');
+    if (got !== '24 24 400 normal 0px 0px') bad.push({ name: `icon in "${text}"`, why: got });
+    p.remove();
+  }
+  // Under a policy that blocks data: fonts, the icon still stands on the baseline.
+  const strict = Object.assign(document.createElement('iframe'), { src: '/csp' });
+  await new Promise((ok) => { strict.onload = ok; document.body.append(strict); });
+  const inside = strict.contentDocument, sheet = Object.assign(inside.createElement('link'), { rel: 'stylesheet', href: `/dist/css/${css}` });
+  await new Promise((ok, no) => { sheet.onload = ok; sheet.onerror = no; inside.head.append(sheet); });
+  inside.body.innerHTML = `<p style="font: 24px/1.5 Arial">Text <i class="pci pci-${look} pci-home-01"></i><b style="display:inline-block"></b></p>`;
+  // Measured after the fonts settle: before that, the icon can stand right for a moment.
+  await Promise.allSettled([`24px "pci-blank"`, `24px "pci-${look}"`].map((f) => inside.fonts.load(f, String.fromCodePoint(icons.find(([n]) => n.startsWith('home-01-'))[1]) + ' ')));
+  await new Promise((r) => setTimeout(r, 500));
+  const low = inside.querySelector('i').getBoundingClientRect().bottom - inside.querySelector('b').getBoundingClientRect().bottom;
+  if (Math.abs(low) > 0.01) bad.push({ name: 'icon under a strict policy', why: `${low}px off the baseline` });
+  strict.remove();
   // pci-flip-rtl mirrors the drawing where the nearest dir is rtl, and pci-flip-ltr where it is ltr.
   for (const [open, dir] of [['<p>', 'ltr'], ['<p dir="rtl">', 'rtl'], ['<p dir="rtl"><span dir="ltr">', 'ltr'], ['<p dir="ltr"><span dir="rtl">', 'rtl']]) {
     for (const flip of ['', 'rtl', 'ltr']) {

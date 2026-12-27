@@ -69,6 +69,8 @@ Size and color follow the text: set `font-size` and `color`.
 
 Each has a readable copy without `.min`.
 
+If your site has a Content Security Policy, use `font-src 'self' data:`. A small font inside the CSS holds each icon's place while its file loads. Without `data:`, the icons still work, but they can move a little while they load, and the console shows a message.
+
 ### Icon Names
 
 DGA uses one drawing for several names, such as `book-01` to `book-04`. Every name works. When DGA draws one of them, a new release shows the new drawing, and your code stays the same. [GAPS.md](GAPS.md) lists these names.

@@ -12,7 +12,6 @@ import datetime
 import glob
 import hashlib
 import html
-import io
 import json
 import os
 import re
@@ -126,7 +125,7 @@ def outline(file):
     return pen.glyph()
 
 
-def save(path, family, icons):
+def save(path, family, icons, note=''):
     """icons: [(codepoint, glyph)]. The same drawing is stored once, under every codepoint."""
     order, glyphs, cmap, seen = ['.notdef'], {'.notdef': TTGlyphPen(None).glyph()}, {}, {}
     for cp, g in icons:
@@ -142,10 +141,14 @@ def save(path, family, icons):
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({n: (EM, getattr(glyphs[n], 'xMin', 0) or 0) for n in order})
     fb.setupHorizontalHeader(ascent=EM, descent=0)
-    fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0)
-    fb.setupNameTable({'familyName': family, 'styleName': 'Regular',
-                       'copyright': 'Icons by the Digital Government Authority (DGA), CC BY 4.0. Font built by NDS Vanilla, not an official DGA font.',
-                       'manufacturer': 'NDS Vanilla', 'vendorURL': 'https://ndsvanilla.dev/'})
+    fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0,
+                fsType=0)  # may be embedded anywhere, as the licenses allow; the default forbids it
+    fb.setupNameTable({'familyName': family, 'styleName': 'Regular', 'uniqueFontIdentifier': 'NDS Vanilla: ' + family,
+                       'fullName': family, 'psName': family, 'version': 'Version 1.0' + note,
+                       'copyright': 'Icons by the Digital Government Authority (DGA), CC BY 4.0. Font built by Mazin Musleh, NDS Vanilla, not an official DGA font.',
+                       'manufacturer': 'NDS Vanilla', 'vendorURL': 'https://ndsvanilla.dev/',
+                       'licenseDescription': 'Icons: CC BY 4.0. Font build: MIT.',
+                       'licenseInfoURL': 'https://creativecommons.org/licenses/by/4.0/'})
     fb.setupPost(keepGlyphNames=False)
     fb.font['head'].created = fb.font['head'].modified = 3850070400  # fixed (2026-01-01): same input, same bytes
     fb.font.recalcTimestamp = False
@@ -161,11 +164,13 @@ def tag(path):
 
 
 def blank():
-    """An empty 1em glyph for the space and every icon code, as a data URL.
+    """An empty 1em glyph for the space and every icon code, as the src of a font face.
 
     The browser sizes a line by the first font that has a space. The icon fonts have none, so without
     this face the line takes a text font's height and the icon box is no square. It also holds the
-    box while an icon font loads. CFF: Chrome refuses a glyf table with no outlines."""
+    box while an icon font loads. CFF: Chrome refuses a glyf table with no outlines.
+
+    Inside the CSS, so it is there at once. A site whose security policy blocks data: fonts takes the file."""
     fb = FontBuilder(EM, isTTF=False)
     fb.setupGlyphOrder(['.notdef', 'blank'])
     fb.setupCharacterMap({})
@@ -174,7 +179,7 @@ def blank():
     fb.setupHorizontalMetrics({'.notdef': (EM, 0), 'blank': (EM, 0)})
     fb.setupHorizontalHeader(ascent=EM, descent=0)
     fb.setupNameTable({'familyName': 'pci-blank', 'styleName': 'Regular'})
-    fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0)
+    fb.setupOS2(sTypoAscender=EM, sTypoDescender=0, sTypoLineGap=0, usWinAscent=EM, usWinDescent=0, fsType=0)
     fb.setupPost()
     tables = []
     for kind, encoding, codes in ((4, 1, [0x20]), (13, 10, range(0xF0000, 0xFFFFE))):  # 13: many codes, one glyph
@@ -186,9 +191,11 @@ def blank():
     fb.font['head'].created = fb.font['head'].modified = 3850070400
     fb.font.recalcTimestamp = False
     fb.font.flavor = 'woff2'
-    out = io.BytesIO()
-    fb.save(out)
-    return 'data:font/woff2;base64,' + base64.b64encode(out.getvalue()).decode()
+    path = os.path.join(DIST, 'fonts', 'pci-blank.woff2')
+    fb.save(path)
+    with open(path, 'rb') as f:
+        data = base64.b64encode(f.read()).decode()
+    return 'url("data:font/woff2;base64,%s") format("woff2"), url("../fonts/pci-blank.woff2%s") format("woff2")' % (data, tag(path))
 
 
 def minify(css):
@@ -322,15 +329,18 @@ def main():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, 'css'))
+    os.makedirs(os.path.join(DIST, 'fonts'))
     empty, sliced, whole = blank(), '', ''
+    exported = json.load(open(LOCK, encoding='utf-8'))['exported']
     for look in LOOKS:
         family = 'pci-' + look
         os.makedirs(os.path.join(DIST, 'fonts', look))
         glyphs = sorted(((cp, g) for (l, cp, _), g in zip(jobs, drawn) if l == look), key=lambda i: i[0])
         full = os.path.join(DIST, 'fonts', family + '.woff2')
-        n = save(full, family, glyphs)
+        # Not in the slices: with a date, every slice would change at each export, and browsers would load them all again.
+        n = save(full, family, glyphs, '; Figma export ' + exported)
         # Safari sizes the line by the icon family alone, so that family needs the space too, after the icon faces.
-        rule = ('@font-face { font-family: "%s"; unicode-range: U+20; src: url("%s") format("woff2"); }\n'
+        rule = ('@font-face { font-family: "%s"; unicode-range: U+20; src: %s; }\n'
                 '.%s { font-family: "%s", "pci-blank" !important; }\n' % (family, empty, family, family))
         faces, total = [], 0
         for i in range(0, len(glyphs), SIZE):
@@ -345,7 +355,6 @@ def main():
         print('%s: %d names, %d drawings; full %d KB; %d slices, %d KB in all'
               % (look, len(glyphs), n, os.path.getsize(full) // 1024, len(faces), total // 1024))
     version = json.load(open(os.path.join(ROOT, 'package.json')))['version']
-    exported = json.load(open(LOCK, encoding='utf-8'))['exported']
     top = ('/*!\n * Platforms Code Icons\n * Version: ' + version + '\n * Figma export: ' + exported + '\n'
            ' * Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0, built into a font\n'
            ' *        https://creativecommons.org/licenses/by/4.0/\n'
@@ -353,8 +362,10 @@ def main():
            ' * Font: Mazin Musleh, NDS Vanilla, MIT. Not an official DGA font\n'
            ' *       https://ndsvanilla.dev/\n'
            ' */\n'
-           '@font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: url("' + empty + '") format("woff2"); }\n'
-           '.pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; line-height: 1; '
+           '@font-face { font-family: "pci-blank"; font-display: block; unicode-range: U+20, U+F0000-FFFFD; src: ' + empty + '; }\n'
+           # An icon in a bold title or in spaced text would take its weight, spacing, indent and outline.
+           '.pci { position: relative; display: inline-block; font-style: normal; font-variant: normal; font-weight: 400; line-height: 1; '
+           'letter-spacing: normal; text-indent: 0; -webkit-text-stroke: 0; '
            'text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }\n')
     names = ''.join('%s { content: "\\%x"; }\n' % (', '.join('.pci-%s::before' % x for x in [n, *i.get('was', [])]), i['code'])
                     for n, i in sorted(icons.items()))

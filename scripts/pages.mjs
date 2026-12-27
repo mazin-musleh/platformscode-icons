@@ -80,7 +80,7 @@ function write(lang, group) {
   page = swap(page, '</head>', `  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail })}</script>\n</head>`, 'head');
   page = swap(page, '<body>', `<body data-group="${text(group)}">`, 'body');
   page = swap(page, '<li data-state="active">', '<li>', 'active row');
-  page = cut(page, new RegExp(`<li>(?=\\s*<a [^>]*data-group="${text(group)}")`), '<li data-state="active">');
+  page = cut(page, new RegExp(`<li(?=[^>]*>\\s*<a [^>]*data-group="${text(group)}")`), '<li data-state="active"');
   page = cut(page, /data-total-pages="\d+"/, `data-total-pages="${Math.ceil(tiles.length / PER_PAGE)}"`);
   const html = tiles.map((n) => {
     const more = (setOf.get(n)?.length || 1) - 1;

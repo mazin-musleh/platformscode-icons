@@ -82,7 +82,8 @@ function writeMenu(sets) {
   const lost = groups.filter((g) => !icons[menu[g]?.icon] || !menu[g].ar);
   if (lost.length) throw new Error(`site/groups.json: pick an icon and an Arabic name for ${lost.join(', ')}`);
   const text = (t) => t.replace(/&/g, '&amp;');
-  const item = (label, href, name, count, active, group) => `<li${active ? ' data-state="active"' : ''}>
+  // The Arabic menu's search finds a group by its English name too, as the icon names are English.
+  const item = (label, href, name, count, active, group) => `<li${active ? ' data-state="active"' : ''}${group && group !== label ? ` data-search-value="${text(group)}"` : ''}>
   <a class="nds-btn nds-subtle nds-indicator" href="${href}"${group ? ` data-group="${text(group)}"` : ''}>
     <i class="pci pci-stroke pci-${name}" aria-hidden="true"></i>
     <span class="nds-label">${text(label)}</span>

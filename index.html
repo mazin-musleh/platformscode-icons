@@ -49,6 +49,12 @@
     </script>
     <link rel="stylesheet" href="site/site.css">
     <script>
+      // The box above the icon groups says what it searches: the one beside the icons looks in all icons.
+      window.NDS_I18N_LANGS = Object.assign(window.NDS_I18N_LANGS || {}, {
+          en: { drawer: { search: 'Search in groups', search_placeholder: 'Search in groups...' } }
+      });
+    </script>
+    <script>
       // The icon CSS comes after the NDS main CSS, as NDS does with its own icon font: the page shows first,
       // and the many small font files do not hold it back. site.css keeps each icon's box until then.
       (function () {
@@ -153,7 +159,7 @@
   <main>
     <div class="nds-content-layout nds-has-sidemenu nds-rail nds-full-width icon-layout">
       <aside class="nds-sidemenu" aria-label="Icon groups">
-        <nav class="nds-drawer nds-divided" aria-label="Icon groups">
+        <nav class="nds-drawer nds-divided" aria-label="Icon groups" data-search>
           <button class="nds-sidemenu-toggle nds-btn nds-peek" aria-label="Icon groups" hidden>
             <i class="nds-icon nds-hgi-menu-02" aria-hidden="true"></i>
             <span class="nds-label nds-truncate">Icon groups</span>

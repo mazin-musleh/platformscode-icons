@@ -74,9 +74,13 @@ function draw() {
   count.textContent = shown.length
     ? TEXT.range(...[start + 1, start + shown.length, found.length].map((n) => n.toLocaleString('en')))
     : TEXT.none;
-  // The address holds the search, so a shared link opens the same list.
+  address({ q: search.value.trim(), style: style === 'solid' ? style : '', page: page > 1 ? page : '' });
+}
+
+// The address holds the search and the open icon, so a shared link opens the same view.
+function address(parts) {
   const url = new URL(location);
-  for (const [key, value] of [['q', search.value.trim()], ['style', style === 'solid' ? style : ''], ['page', page > 1 ? page : '']]) {
+  for (const [key, value] of Object.entries(parts)) {
     if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
   }
   // Analytics wraps history.replaceState and counts each search as a page view; the prototype's own does not.
@@ -106,6 +110,12 @@ function show(name) {
   paint();
 }
 
+function open(name) {
+  show(name);
+  address({ icon: name });
+  window.NDS?.Modal?.open(modal);
+}
+
 function paint() {
   const name = opened, flipClass = (to) => (to === 'none' ? '' : ` pci-flip-${to}`), more = flipClass(flip);
   // Each flip choice has its own dir in the HTML, so its icon shows mirrored on both pages.
@@ -113,6 +123,7 @@ function paint() {
   document.getElementById('icon-modal-title').textContent = name;
   document.getElementById('icon-modal-icon').className = `pci pci-${style} pci-${name}${more}`;
   document.getElementById('icon-modal-group').textContent = menu.querySelector(`a[data-group="${groups[name]}"] .nds-label`).textContent;
+  document.getElementById('icon-modal-link').dataset.copy = new URL(`?icon=${name}`, location).href;  // the icon alone, with no search
   modal.querySelector('.icon-previews').toggleAttribute('data-flipped', flip !== 'none');  // both page directions, or one icon
   for (const look of STYLES) {
     for (const icon of modal.querySelectorAll(`[data-preview="${look}"]`)) icon.className = `pci pci-${look} pci-${name}${more}`;
@@ -144,9 +155,9 @@ tabs.addEventListener('nds:tabs:change', (e) => { style = STYLES[e.detail.tabInd
 grids.forEach((grid) => grid.addEventListener('click', (e) => {
   const name = e.target.closest('[data-icon]')?.dataset.icon;
   if (!name) return;
-  show(name);
-  window.NDS?.Modal?.open(modal);
+  open(name);
 }));
+modal.addEventListener('nds:modal:closed', () => address({ icon: '' }));
 flipField.addEventListener('nds:custom-select:change', (e) => { flip = e.detail.value || 'none'; paint(); });
 pages.addEventListener('nds:pagination:change', (e) => {
   page = e.detail.page;
@@ -163,4 +174,7 @@ window.NDS?.init.ready.then(() => {
   setPages();
   if (asked.get('style') === 'solid') tabs.ndsTabs.goTo(1);
   if (search.value) NDS.Form?.refresh?.(search);
+  // A shared link can hold a name that Figma changed since.
+  const icon = asked.get('icon'), name = names.find((n) => n === icon) || names.find((n) => icons[n].was?.includes(icon));
+  if (name) open(name); else if (icon !== null) address({ icon: '' });
 });

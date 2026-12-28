@@ -8,7 +8,7 @@
 
 <p dir="rtl"><strong>خط أيقونات كود المنصات</strong>: مشروع مفتوح المصدر يوفر أيقونات كود المنصات، من تصميم هيئة الحكومة الرقمية، في خط ويب جاهز للاستخدام وملفات SVG، ولكل أيقونة نمطان: خطي وممتلئ. <a href="https://icons.ndsvanilla.dev/ar/">الموقع بالعربية</a></p>
 
-[![Platforms Code Icons: an icon font and SVG files, beside a wall of Saudi line icons](site/share.png)](https://icons.ndsvanilla.dev/)
+[![Platforms Code Icons: an icon font and SVG files, beside a wall of Saudi culture icons with the dallah in the middle](site/share.png)](https://icons.ndsvanilla.dev/)
 
 The Saudi [Digital Government Authority (DGA)](https://dga.gov.sa/) publishes the icons of Platforms Code (كود المنصات), the National Design System, as a [Figma file](https://www.figma.com/community/file/1392269191144731080). This independent project builds them into a web font, so a page shows an icon with one line of HTML.
 
@@ -56,8 +56,8 @@ To get one icon as an SVG, open it on the [site](https://icons.ndsvanilla.dev/).
 3. Add an icon:
 
    ```html
-   <i class="pci pci-stroke pci-home-01" aria-hidden="true"></i>
-   <i class="pci pci-solid pci-home-01" aria-hidden="true"></i>
+   <i class="pci pci-stroke pci-dallah-01" aria-hidden="true"></i>
+   <i class="pci pci-solid pci-dallah-01" aria-hidden="true"></i>
    ```
 
 Size and color follow the text: set `font-size` and `color`.

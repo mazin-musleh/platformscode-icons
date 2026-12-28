@@ -126,4 +126,5 @@ GitHub Pages shows `/404.html` at every wrong address. A script in its head send
 - [x] All pages confirmed (owner, 2026-12-23)
 - [x] All pages confirmed again, with the NDS Vanilla line (owner, 2026-12-24)
 - [x] Header: NDS Vanilla logo and the name "NDS-vanilla" (owner, 2026-12-26)
+- [x] Header: the name is now "NDS Vanilla" (owner, 2026-12-28)
 - [x] All pages confirmed again, with NDS 2.4.0 and the new logo (owner, 2026-12-26)

@@ -160,6 +160,17 @@ for (const f of svgs) {
 for (const f of ['index.html', 'ar/index.html', 'site', 'dist', 'icons.json', 'same.json', 'robots.txt', 'CNAME']) cpSync(join(ROOT, f), join(OUT, f), { recursive: true });
 for (const lang of LANGS) for (const group of groups) urls.push(write(lang, group));
 LANGS.forEach(notFound);
+// The main pages tell search engines what this is: a code project of its own, built from the DGA icons.
+for (const { dir, site } of LANGS) {
+  const page = read(`${dir}index.html`), repo = 'https://github.com/mazin-musleh/platformscode-icons';
+  const about = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': `${SITE}#website`, name: site, alternateName: LANGS.map((l) => l.site).filter((n) => n !== site), url: SITE, inLanguage: dir ? 'ar' : 'en' },
+    { '@type': 'SoftwareSourceCode', '@id': `${SITE}#code`, name: site, description: page.match(/<meta name="description" content="([^"]*)"/)[1], url: SITE + dir, image: `${SITE}site/share.png`, codeRepository: repo, programmingLanguage: 'CSS', license: 'https://opensource.org/license/mit', isAccessibleForFree: true,
+      author: { '@type': 'Person', name: 'Mazin Musleh', url: 'https://www.linkedin.com/in/mazin-musleh/' },
+      isBasedOn: { '@type': 'CreativeWork', name: 'Icons - Platforms Code', url: 'https://www.figma.com/community/file/1392269191144731080', license: 'https://creativecommons.org/licenses/by/4.0/', creator: { '@type': 'GovernmentOrganization', name: 'Digital Government Authority', url: 'https://dga.gov.sa/' } } },
+  ] };
+  writeFileSync(join(OUT, dir, 'index.html'), swap(page, '</head>', `  <script type="application/ld+json">${JSON.stringify(about)}</script>\n</head>`, 'head'));
+}
 // A new address for each change, as the fonts have: a page with an old stylesheet from the cache shows no new icon.
 const stamp = Object.fromEntries(['dist/css/pci.min.css', 'site/site.css', 'site/site.js'].map((f) => [f, createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex').slice(0, 8)]));
 for (const path of [...urls.map((u) => `${u}index.html`), '404.html', 'ar/404.html']) {

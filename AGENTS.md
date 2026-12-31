@@ -67,6 +67,7 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `src/svg/` | The Figma drawings, `{name}-{look}.svg` | Never: `update.py` writes it |
 | `icons.json` | Each icon's code, group, Figma node, old names (`was`) and `retired` | Never: `update.py` writes it |
 | `GAPS.md`, `same.json` | What to check in DGA's file, and the names that share one picture | Never: `gaps.mjs` writes them |
+| `FONT-TESTS.md` | Results of the small size and print tests, how to repeat them, and the feedback for DGA on its drawings | Yes |
 | `dist/` | The fonts and the CSS that users load | Never: `build.py` writes it. Commit it |
 | `scripts/` | Export, update, build, verify | Yes |
 | `index.html`, `ar/index.html`, `site/site.css`, `site/site.js` | The preview page, in English and Arabic | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |

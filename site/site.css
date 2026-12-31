@@ -4,14 +4,13 @@
 /* Until the first icons are drawn: room for them, so the page below does not jump, and no "No icons match". */
 .icon-grid[aria-busy="true"] { min-height: 100vh; align-content: start; }
 .icon-wait { grid-column: 1 / -1; min-height: 200px; }
-/* A group page has all its tiles in the HTML, and site.js shows 96 at a time. */
-.icon-grid > :nth-child(n + 97) { display: none; }
+/* A group page has all its tiles in the HTML, and site.js shows 120 at a time. */
+.icon-grid > :nth-child(n + 121) { display: none; }
 /* Arabic page: a typed name reads left to right, so 3-d-view is not d-view-3, but stays on the right side. */
 [dir="rtl"] #icon-search { unicode-bidi: plaintext; text-align: right; }
 #icon-count:empty::before { content: "\200b"; }
 .icon-grid .nds-btn { --btn-icon-size: 32px; --btn-width: 100%; --btn-height: auto; --btn-gap: var(--spacing-md); --btn-FS: var(--typo-text-xs-FS); flex-direction: column; white-space: normal; padding-block: var(--spacing-2xl); word-break: break-word; }
 .icon-grid .nds-label { text-align: center; white-space: normal; }
-#usage .nds-code { margin-block-start: var(--spacing-lg); }
 .icon-same { color: var(--text-secondary-paragraph); font-size: var(--typo-text-xs-FS); font-weight: 400; }
 .icon-previews { margin-block-start: var(--spacing-2xl); }
 .icon-preview { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-lg); }

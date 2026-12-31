@@ -8,7 +8,7 @@ Managed by NDS IQ
 - **Host:** static pages on GitHub Pages. `scripts/pages.mjs` writes the site to `_site/`.
 - **Legacy UI libraries:** none.
 - **CSP:** no CSP. GitHub Pages sends none, and the pages have no CSP tag.
-- **Page shape:** side menu as a rail, full width, with the hero in `nds-content`: `layout-console` in `layout/page-layout.md` and `sidemenu-rail` in `ui-shell/sidemenu.md`. Built reference: `examples/console-demo.html`.
+- **Page shape:** side menu as a rail, at the standard 1280px width, with the hero above the content layout (owner, 2026-12-31: a hero goes inside `nds-content` only at full width): `layout-sidemenu` in `layout/page-layout.md` and `sidemenu-rail` in `ui-shell/sidemenu.md`.
 
 ## Pages
 

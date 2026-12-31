@@ -21,7 +21,7 @@ Search the icons at https://icons.ndsvanilla.dev/
 
 Icons: Digital Government Authority (DGA), Saudi Arabia, CC BY 4.0. Collected by Mazin Musleh, NDS Vanilla: https://ndsvanilla.dev/
 
-You may use, change and share them, also in commercial work. When you share them, keep the credit to DGA and the link to the license. See `LICENSE`.
+You may use, change and share them, including in commercial work. When you share them, keep the credit to DGA and the link to the license. See `LICENSE`.
 
 Brand logos, such as those in the Brands group, are trademarks of their owners. CC BY 4.0 does not cover trademarks: check the owner's rules before you use a logo.
 

@@ -31,6 +31,7 @@ from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSIONS = 5  # in the page's changelog; the full list is on GitHub
 MONTHS = 'January February March April May June July August September October November December'.split()
+UPDATE = 'Major Update 2.0'  # DGA's name for the update in icons.json, from the Figma Community page
 MONTHS_AR = 'يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر'.split()
 SRC, DIST = os.path.join(ROOT, 'src', 'svg'), os.path.join(ROOT, 'dist')
 LOCK = os.path.join(ROOT, 'icons.json')
@@ -289,11 +290,11 @@ def stamp_page(version, exported):
 </span>""" % (number, beta) if beta else ''),
         'updated': 'Last Modified Date: <time datetime="%s">%s</time>' % (released, '/'.join(released.split('-')[::-1])),
         'icons': '<p>This project builds the drawings into a web font, so a website can use any icon with one line of HTML. '
-                 'The names and shapes follow the Figma file of %s, and each icon is checked against its drawing.</p>' % long_date(exported),
+                 'The names and shapes follow ' + UPDATE + ' of DGA\'s Figma file, as exported on %s, and each icon is checked against its drawing.</p>' % long_date(exported),
     }
     ar = {name: translate(text) for name, text in en.items()}
     ar['icons'] = ('<p>يحوّل هذا المشروع رسومات الأيقونات إلى خط ويب، ليصبح استخدام أي أيقونة في الموقع بسطر HTML واحد. '
-                   'وتطابق الأسماء والأشكال ملف Figma بتاريخ %s، وتخضع كل أيقونة لفحص يؤكد مطابقتها للرسم الأصلي.</p>' % long_date(exported, MONTHS_AR))
+                   'وتتبع الأسماء والأشكال تحديث ' + UPDATE + ' لملف Figma، بنسخته المصدّرة في %s، ويقارن فحص آلي كل أيقونة برسمها الأصلي.</p>' % long_date(exported, MONTHS_AR))
     fill('index.html', {**en, 'changelog': changelog(log)})
     fill('ar/index.html', {**ar, 'changelog': changelog(log_ar, MONTHS_AR, '،')})
 
@@ -301,7 +302,7 @@ def stamp_page(version, exported):
 def translate(text):
     """The buttons, tags and date of a release part in Arabic."""
     for a, b in (('Download the font', 'تنزيل الخط'), ('Download all SVGs', 'تنزيل جميع ملفات SVG'), ('Last Modified Date', 'تاريخ آخر تعديل'),
-                 ('Test it before you use it on a live site. Class names can still change before version ', 'هذا إصدار Beta، فاختبره قبل استخدامه في موقع فعلي. وقد يتغير اسم الـ class لبعض الأيقونات قبل الإصدار ')):
+                 ('Test it before you use it on a live site. Class names can still change before version ', 'هذا إصدار تجريبي (Beta)، والأفضل اختباره قبل استخدامه في موقع فعلي. وقد يتغير اسم الـ class لبعض الأيقونات قبل الإصدار ')):
         text = text.replace(a, b)
     return text
 

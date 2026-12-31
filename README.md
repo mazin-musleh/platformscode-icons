@@ -184,7 +184,7 @@ Issues are welcome for bugs and feedback: [open an issue](https://github.com/maz
 - **Icons:** the work of DGA, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), in `src/svg` and inside the font files. Changes: this project builds the drawings into a font, sets their color to the text color, and adjusts the few names listed under Icon Names.
 - **Scripts, site, CSS and font build:** [MIT](LICENSE) © 2026 Mazin Musleh.
 
-You may use, change and share both, also in commercial work. When you share the font or the icons, keep the credit to DGA and the link to CC BY 4.0. The comment at the top of each CSS file has both.
+You may use, change and share both, including in commercial work. When you share the font or the icons, keep the credit to DGA and the link to CC BY 4.0. The comment at the top of each CSS file has both.
 
 Brand logos, such as those in the Brands group, are trademarks of their owners. CC BY 4.0 does not cover trademarks: check the owner's rules before you use a logo.
 

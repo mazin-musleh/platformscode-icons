@@ -31,7 +31,7 @@ By hand, with no scheduled job (owner, 2026-12-22): when the owner asks, and at 
 3. Run the report of `update.py`, and look at `changes.html` yourself. Tell the owner the new, renamed, reshaped and removed icons.
 4. After a yes: `update.py --apply`, `build.py`, `npm run gaps`, which also writes the group pages, `npm run verify`, `npm run verify -- 480`, then `verify` with `ENGINE=webkit` and `ENGINE=firefox`. Fix a wrong drawing as Glyph Problems says.
 5. Compare the new History row in `GAPS.md` with the row before it, and report which gaps closed.
-6. Add the changes to `CHANGELOG.md` and `CHANGELOG.ar.md`, check the page, and propose the commit.
+6. Set DGA's name for the update in `UPDATE` in `build.py`, and build again. Add the changes to `CHANGELOG.md` and `CHANGELOG.ar.md`, check the page, and propose the commit.
 
 ### "Release"
 

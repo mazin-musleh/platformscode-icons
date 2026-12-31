@@ -75,10 +75,12 @@ async function main() {
 }
 
 // The groups in the side menu of the page, each with the number of tiles it shows.
+const FIRST = 'Saudi Culture';  // it opens the menu, as no other icon set has it. The rest are in alphabetical order
+
 function writeMenu(sets) {
   const menu = JSON.parse(readFileSync(join(ROOT, 'site/groups.json'), 'utf8'));
   const live = sets.map((s) => s.map((i) => names[i]).filter((n) => !icons[n].retired)).filter((s) => s.length);
-  const groups = [...new Set(live.flat().map((n) => icons[n].group))].sort();
+  const groups = [...new Set(live.flat().map((n) => icons[n].group))].sort((a, b) => (b === FIRST) - (a === FIRST) || (a < b ? -1 : 1));
   const lost = groups.filter((g) => !icons[menu[g]?.icon] || !menu[g].ar);
   if (lost.length) throw new Error(`site/groups.json: pick an icon and an Arabic name for ${lost.join(', ')}`);
   const text = (t) => t.replace(/&/g, '&amp;');
@@ -169,11 +171,11 @@ ${[...renamed.map((n) => `- \`${n}\`, before: ${icons[n].was.map((w) => `\`${w}\
   const liveNames = names.filter((n) => !icons[n].retired).length, count = (n) => n.toLocaleString('en');
   for (const f of ['README.md', 'index.html']) {
     const text = readFileSync(join(ROOT, f), 'utf8');
-    writeFileSync(join(ROOT, f), text.replace(/<!-- release: changelog -->.*?<!-- \/release -->|[\d,]+ icons under [\d,]+ names/gs,
-      (m) => m.startsWith('<') ? m : `${count(livePictures)} icons under ${count(liveNames)} names`));  // an old version keeps its own count
+    writeFileSync(join(ROOT, f), text.replace(/<!-- release: changelog -->.*?<!-- \/release -->|[\d,]+ icons under [\d,]+ names|All [\d,]+ Platforms Code icons/gs,
+      (m) => m.startsWith('<') ? m : m.startsWith('All') ? `All ${count(livePictures)} Platforms Code icons` : `${count(livePictures)} icons under ${count(liveNames)} names`));  // an old version keeps its own count
   }
   const ar = join(ROOT, 'ar/index.html');  // worded so that the grammar holds for any number
-  writeFileSync(ar, readFileSync(ar, 'utf8').replace(/عدد الأيقونات [\d,]+ وعدد الأسماء [\d,]+/g, `عدد الأيقونات ${count(livePictures)} وعدد الأسماء ${count(liveNames)}`));
+  writeFileSync(ar, readFileSync(ar, 'utf8').replace(/وعددها [\d,]+/g, `وعددها ${count(livePictures)}`).replace(/عدد الأيقونات [\d,]+ وعدد الأسماء [\d,]+/g, `عدد الأيقونات ${count(livePictures)} وعدد الأسماء ${count(liveNames)}`));
   console.log(`${names.length} names, ${pictures} pictures. Copies: ${extra(mixed)} under another word, ${extra(numbered)} under another number. ${slips.length} names adjusted, ${off.length} drawings off center. See GAPS.md`);
 }
 

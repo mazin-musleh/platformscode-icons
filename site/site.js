@@ -1,4 +1,4 @@
-const PER_PAGE = 96, STYLES = ['stroke', 'solid'];
+const PER_PAGE = 120, STYLES = ['stroke', 'solid'];
 const ROOT = new URL('../', import.meta.url);  // the Arabic page is one folder down
 const TEXT = document.documentElement.lang === 'ar' ? {
   range: (a, b, all) => `عرض ${a} إلى ${b} من أصل ${all}`, none: 'لا توجد نتائج', more: (n) => `أسماء أخرى: ${n}`,
@@ -39,7 +39,8 @@ function fail() {
 const load = async (file) => (await NDS.request(new URL(file, ROOT).href, { json: true })).data;
 const [{ icons }, { sets }] = await Promise.all(['icons.json', 'same.json'].map(load)).catch(fail);
 const groups = Object.fromEntries(Object.entries(icons).filter(([, i]) => !i.retired).map(([n, i]) => [n, i.group]));
-const names = Object.keys(groups);
+const first = (n) => groups[n] === 'Saudi Culture';  // these open the grid, as their group opens the menu in gaps.mjs
+const names = Object.keys(groups).sort((a, b) => first(b) - first(a));
 // Icons that look the same share one tile. Each name still works in the font.
 const same = new Map();
 for (const set of sets) {

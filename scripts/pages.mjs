@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slug } from './gaps.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, '_site'), SITE = 'https://icons.ndsvanilla.dev/', PER_PAGE = 96;
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, '_site'), SITE = 'https://icons.ndsvanilla.dev/', PER_PAGE = 120;
 const read = (file) => readFileSync(join(ROOT, file), 'utf8');
 const { icons } = JSON.parse(read('icons.json')), menu = JSON.parse(read('site/groups.json'));
 const names = Object.keys(icons).filter((n) => !icons[n].retired);
@@ -25,7 +25,7 @@ const LANGS = [{
   about: (g, n, some) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, the DGA design system, as a web font and SVG files: ${some.join(', ')}.`,
   hero: (g, n) => `${n} ${g.replace(/ Icons$/, '')} icons from Platforms Code, in line and solid styles, as a web font and SVG files.`,
 }, {
-  dir: 'ar/', site: 'أيقونات كود المنصات', home: 'الرئيسية', trail: 'مسار التنقل', lost: ['الصفحة غير موجودة', 'الصفحة التي تبحث عنها انتقلت إلى عنوان آخر أو لم تعد موجودة.', 'العودة إلى الرئيسية'], more: (n) => `أسماء أخرى: ${n}`,
+  dir: 'ar/', site: 'أيقونات كود المنصات', home: 'الرئيسية', trail: 'مسار التنقل', lost: ['الصفحة غير موجودة', 'الصفحة المطلوبة انتقلت إلى عنوان آخر أو لم تعد موجودة.', 'العودة إلى الرئيسية'], more: (n) => `أسماء أخرى: ${n}`,
   title: (g) => menu[g].arTitle || `أيقونات ${menu[g].ar}`,
   about: (g, n, some) => `${arCount(n)} من كود المنصات، نظام التصميم الموحد، في خط ويب وملفات SVG، منها: ${some.join('، ')}.`,
   hero: (g, n) => `${arCount(n)} من كود المنصات بنمطين: خطي وممتلئ، في خط ويب وملفات SVG.`,

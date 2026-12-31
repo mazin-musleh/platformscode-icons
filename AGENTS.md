@@ -73,8 +73,8 @@ Done means `verify` prints `0 wrong` on every line. The Figma update steps are i
 | `index.html`, `ar/index.html`, `site/site.css`, `site/site.js` | The preview page, in English and Arabic | Yes, but not between its `release` and `groups` comments: `build.py` and `gaps.mjs` write those |
 | `site/groups.json` | The menu icon and the Arabic name of each Figma group, and `arTitle` when "أيقونات" plus the name is no good title. `npm run gaps` stops on a new group with no entry | Yes |
 | `downloads/font/`, `downloads/svg/` | The README and LICENSE inside each zip: only what its user needs. No build steps | Yes |
-| `_site/` | The site as GitHub serves it: the files it needs, a page for each group at `groups/{group}/` and `ar/groups/{group}/` so that search engines find its icons by name, a page at the old `icons/{group}/` that sends links on, `404.html` and `ar/404.html` for a wrong address, and `sitemap.xml`. Not in git | Never: `pages.mjs` writes it. A new file that the site serves goes in its list |
-| `.github/workflows/pages.yml` | Runs `pages.mjs` and publishes `_site/` at each push | Yes |
+| `_site/` | The site as GitHub serves it: the files it needs, a page for each group at `groups/{group}/` and `ar/groups/{group}/` so that search engines find its icons by name, a page at the old `icons/{group}/` that sends links on, `404.html` and `ar/404.html` for a wrong address, and `sitemap.xml`. Not in git | Never: `pages.mjs` writes it. A new file that the site serves goes in its list, and in `paths` in `pages.yml` |
+| `.github/workflows/pages.yml` | Runs `pages.mjs` and publishes `_site/` at a push that changes a file of the site. Its `paths` list names them | Yes |
 | `robots.txt` | Where search engines find the sitemap | Yes |
 | `site/share.html`, `site/share.png` | The picture of a shared link | The page yes. The picture is its 1200 x 630 screenshot: take it again after a change |
 | `NDS-IQ.md` | The rules for all NDS work | Never: replace it whole, as its last section says |
@@ -117,7 +117,7 @@ The Skia path library merges a few shapes wrong. `verify` names them.
 
 ## The Preview Page
 
-A push to `main` publishes the site at https://icons.ndsvanilla.dev/ with `.github/workflows/pages.yml`: the Pages source is GitHub Actions. `CNAME` holds the address. The page is about `pci` only: no other icon set goes on it.
+A push to `main` that changes a file of the site publishes it at https://icons.ndsvanilla.dev/ with `.github/workflows/pages.yml`: the Pages source is GitHub Actions. `CNAME` holds the address. The page is about `pci` only: no other icon set goes on it.
 
 It is built with the [NDS Vanilla Template](https://ndsvanilla.dev/).
 

@@ -4,6 +4,20 @@ name: Publish the site
 on:
   push:
     branches: [main]
+    # Only what scripts/pages.mjs reads: a new file for the site goes here too, or its change is not published.
+    paths:
+      - index.html
+      - ar/index.html
+      - site/**
+      - dist/**
+      - src/svg/**
+      - icons.json
+      - same.json
+      - robots.txt
+      - CNAME
+      - scripts/pages.mjs
+      - scripts/gaps.mjs
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
